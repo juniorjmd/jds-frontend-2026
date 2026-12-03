@@ -1,5 +1,0 @@
-{
-  "__archived": true,
-  "__do_not_use": true,
-  "__note": "Archivo historico. La configuracion activa del frontend vive unicamente en src/assets/config.json. Referencia original archivada en src/assets/_config-archive/config.remote-carwash.legacy.json."
-}

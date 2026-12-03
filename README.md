@@ -179,25 +179,9 @@ Se alineó `Inventario` para que `ProductoService` consuma el contrato estándar
 
 ## Documentación por feature
 
-Cada cambio importante debe quedar documentado en `pr-features`.
+En el espacio de trabajo compartido, las fichas anteriores están en `../miscelaneo/documentacion/frontend/pr-features/` y las colecciones de Postman en `../miscelaneo/exportes/frontend/postman/`.
 
-Ejemplo actual:
-
-- `pr-features/01-auth-response-alignment/01-SPECS.md`
-- `pr-features/01-auth-response-alignment/02-IMPLEMENTATION.md`
-- `pr-features/01-auth-response-alignment/03-ACCEPTANCE_CRITERIA.md`
-- `pr-features/02-carwash-response-alignment/01-SPECS.md`
-- `pr-features/02-carwash-response-alignment/02-IMPLEMENTATION.md`
-- `pr-features/02-carwash-response-alignment/03-ACCEPTANCE_CRITERIA.md`
-- `pr-features/03-admin-response-alignment/01-SPECS.md`
-- `pr-features/03-admin-response-alignment/02-IMPLEMENTATION.md`
-- `pr-features/03-admin-response-alignment/03-ACCEPTANCE_CRITERIA.md`
-- `pr-features/04-datosiniciales-response-alignment/01-SPECS.md`
-- `pr-features/04-datosiniciales-response-alignment/02-IMPLEMENTATION.md`
-- `pr-features/04-datosiniciales-response-alignment/03-ACCEPTANCE_CRITERIA.md`
-- `pr-features/05-inventario-response-alignment/01-SPECS.md`
-- `pr-features/05-inventario-response-alignment/02-IMPLEMENTATION.md`
-- `pr-features/05-inventario-response-alignment/03-ACCEPTANCE_CRITERIA.md`
+Los scripts SQL de referencia están en `../base_de_datos/frontend/`. Angular arranca en `src/main.ts` y carga `src/assets/config.json` mediante `ConfigService`. Las configuraciones antiguas quedaron fuera de los assets publicados, en `../miscelaneo/historico/frontend/`.
 
 ## Desarrollo local
 
