@@ -185,6 +185,10 @@ Los scripts SQL de referencia están en `../base_de_datos/frontend/`. Angular ar
 
 ## Desarrollo local
 
+### Wamp con dominios locales
+
+`npm run build:wamp` compila Angular en `dist/jds_carwash_wamp/`. El VirtualHost `jds-carwash.test` sirve esa carpeta desde la raíz del dominio y usa la API en `http://jds-backend.test/api/`. Ambos nombres resuelven a `127.0.0.1` mediante el archivo hosts de Windows.
+
 ### Instalar dependencias
 
 ```bash

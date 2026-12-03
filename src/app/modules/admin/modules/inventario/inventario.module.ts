@@ -15,7 +15,6 @@ import { ModalCrearlotesComponent } from './component/modal-crearlotes/modal-cre
 import { ActividadesDescuentosComponent } from './pages/actividades-descuentos/actividades-descuentos.component';
 import { ApiComponent } from './pages/api/api.component';
 import { BodegasComponent } from './pages/bodegas/bodegas.component';
-import { CategoriasComponent } from './pages/categorias/categorias.component';
 import { DescuentosComponent } from './pages/descuentos/descuentos.component';
 import { ExistenciasComponent } from './pages/existencias/existencias.component';
 import { GruposComponent } from './pages/grupos/grupos.component';
@@ -33,7 +32,6 @@ import { MarcasComponent } from './pages/marcas/marcas.component';
   declarations: [
     ApiComponent,
     InventariosComponent,
-    CategoriasComponent,
     MarcasComponent,
     BodegasComponent,
     ExistenciasComponent,

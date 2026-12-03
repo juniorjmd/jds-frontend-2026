@@ -74,18 +74,18 @@ a {
 .modal_container{
     background-image: url(assets/img/home-menu-bg-overlay.svg) , linear-gradient(to right bottom, #d4cbdf, #ffe0e1) !important;
 background-size: cover;
-overflow-y: auto;max-height: 80%; padding-top: 10px; padding-bottom: 10px; 
-    min-width: 900px !important; 
+overflow-y: auto;max-height: 80%; padding-top: 10px; padding-bottom: 10px;
+    min-width: 900px !important;
 }
 .icono_aplicacion {
-    margin: auto; 
+    margin: auto;
     overflow: hidden;
     position: relative;
-    width: 40%; 
+    width: 40%;
 
     background-size: cover; /* O puedes usar 'contain' según tus necesidades */
     background-position: center;
-    background-repeat: no-repeat; 
+    background-repeat: no-repeat;
     height: 100%; /* Asegura que el div ocupe la altura máxima permitida */
     min-height: 80px;
     max-width: 80px;
@@ -108,10 +108,10 @@ overflow-y: auto;max-height: 80%; padding-top: 10px; padding-bottom: 10px;
     overflow-y: auto;
 }
 
-.container_sin_back {  
-    height: 100% !important; 
+.container_sin_back {
+    height: 100% !important;
     border: transparent !important;
-    width: 80% !important;  
+    width: 80% !important;
     min-height:555px;
     margin-left: auto;
 margin-right: auto;
@@ -130,7 +130,7 @@ margin-right: auto;
 }
 
 .container-sub{
-    background-color: transparent !important; 
+    background-color: transparent !important;
     min-height: 700px !important;
     border: transparent !important;
     width: 100% !important;
@@ -138,11 +138,11 @@ margin-right: auto;
     overflow-y: auto;
     margin: auto;
 }
-.fondoGeneral{ 
+.fondoGeneral{
     background-image: none !important;
 }
 .confondoBrillante{
-    background-color: transparent !important; 
+    background-color: transparent !important;
 }
 .body::-webkit-scrollbar-thumb {
     background: #79727e;
@@ -160,7 +160,7 @@ margin-right: auto;
     overflow: auto;
     background-color : aliceblue !important;
     height: 90%;
-    
+
 }
 
 .contenedorTablas{
@@ -194,6 +194,9 @@ margin-right: auto;
     border-radius: 0;
     box-shadow: none;
     padding: 0;
+    width: 100%;
+    align-self: start;
+    justify-self: stretch;
 }
 
 .app-panel {
@@ -740,7 +743,7 @@ table.table .btn-sm {
     min-width: 100%;
 }
   .contenedorTablas2{
-    overflow: auto; height:60%;  width: 100%;overflow-x: auto; 
+    overflow: auto; height:60%;  width: 100%;overflow-x: auto;
     }
 @media (max-width: 800px) {
     .contenedorTablas{
@@ -757,18 +760,18 @@ table.table .btn-sm {
         padding-top: 10px !important;
     }
     .modal_container{
-        min-width:  100% !important;  
+        min-width:  100% !important;
         max-height: 600px;
         overflow-y: auto;
     }
     .cdk-global-overlay-wrapper{
-        margin-top: 20% !important;  
+        margin-top: 20% !important;
     }
 }
 
 
 @media   (max-height: 360px ) {
-    .modal_container{ 
+    .modal_container{
         height: 230px;
         overflow-y: auto;
     }
@@ -778,7 +781,7 @@ table.table .btn-sm {
     .contenedorTablas{
         height: 300px;
     }
-    .modal_container{ 
+    .modal_container{
         height: 450px;
         overflow-y: auto;
     }
@@ -792,7 +795,7 @@ table.table .btn-sm {
     .contenedorTablas2{
         max-height: 200px;
          overflow-y: auto;
-    } 
+    }
 }
 
 @media (min-width: 801px ) and  (min-height: 755px ) {
@@ -806,7 +809,7 @@ table.table .btn-sm {
     .contenedorTablas2{
         max-height: 550px;
          overflow-y: auto;
-    } 
+    }
 }
 @media (min-width: 1400px) {
     .container, .container-lg, .container-md, .container-sm, .container-xl, .container-xxl {
@@ -862,39 +865,49 @@ body {
     font-family: Roboto, "Helvetica Neue", sans-serif;
 }
 
- 
+
 
 @media (max-height: 600px) {
    .container {
         height: 500px !important;
         overflow-y: auto !important;
     }
-    
+
     .btn {
         width: 100% !important;
         margin-bottom: 5px;
     }
 }
 
+.cdk-overlay-container,
+.cdk-global-overlay-wrapper,
+.cdk-overlay-pane {
+  z-index: 2000 !important;
+}
+
+.cdk-overlay-backdrop {
+  z-index: 1999 !important;
+}
+
 html {
     scrollbar-width: thin; /* Cambia el grosor del scroll (Firefox) */
     scrollbar-color: #888 #f0f0f0; /* Cambia los colores del scroll (Firefox) */
   }
-  
+
   ::-webkit-scrollbar {
     width: 10px; /* Grosor del scroll vertical */
     height: 10px; /* Grosor del scroll horizontal */
   }
-  
+
   ::-webkit-scrollbar-track {
     background: #f0f0f0; /* Color del fondo del track */
   }
-  
+
   ::-webkit-scrollbar-thumb {
     background: #888; /* Color del thumb (el deslizador) */
     border-radius: 5px; /* Bordes redondeados */
   }
-  
+
   ::-webkit-scrollbar-thumb:hover {
     background: #555; /* Color del thumb al pasar el mouse */
   }

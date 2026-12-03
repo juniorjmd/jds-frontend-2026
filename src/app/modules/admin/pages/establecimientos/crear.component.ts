@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core'; 
+import { ActivatedRoute, Router } from '@angular/router';
 import { loading } from 'src/app/models/app.loading';
 import { cajasServices } from 'src/app/services/Cajas.services'; 
 import { establecimientoModel } from 'src/app/models/ventas/establecimientos.model'; 
@@ -24,7 +25,6 @@ export class CrearComponent implements OnInit {
   
   auxBodega:BodegasModule = {nombre : 'SELECCIONAR LA BODEGA' ,estado:0,   id:0  , descripcion : ''}
   objIni:BodegasModule  = {   estado:0,   id:0  , descripcion : '',  nombre: ''  }   ;
-  establecimientos :establecimientoModel[]  = [];
   tiposEsta: TiposEstablecimientosModel[] = [];
   aLocationFisico:BodegasModule = {...this.objIni}   ;
   aLocationPOS:BodegasModule  ={...this.objIni};
@@ -33,10 +33,14 @@ export class CrearComponent implements OnInit {
   locationPOS:BodegasModule[]  = [];
   locationVirtual:BodegasModule[]  = [];
   newEsta : establecimientoModel = new establecimientoModel(undefined); 
+  isEditing = false;
+  establecimientoId = 0;
   constructor( private serviceCaja : cajasServices , 
     private newAbrirDialog: MatDialog, 
     private newEstablecimientoDialog : MatDialog ,   
-    private loading : loading ) {
+    private loading : loading,
+    private route: ActivatedRoute,
+    private router: Router ) {
       this.Cancelar();
       this.getTiposEstablecimiento(); 
      this.getLocacionPrincipales();
@@ -135,8 +139,10 @@ this.locationStore = [this.auxBodega];
             this.locationStore = datos.data.records 
             this.locationStore.unshift(this.auxBodega);  
      CustomConsole.log("this.locationStore" , this.locationStore) 
-     this.newEsta.tipo = 0;
-     this.newEsta.estado = 0;
+     if (!this.isEditing) {
+      this.newEsta.tipo = 0;
+      this.newEsta.estado = 0;
+     }
     }else{
       this.locationStore   = [this.auxBodega];   }
        this.loading.hide()
@@ -163,22 +169,30 @@ this.locationStore = [this.auxBodega];
   this.aLocationVirtual  = this.objIni   ;
      
   }
-  getEstablecimiento(){ 
+  getEstablecimiento(id?: number){
     this.serviceCaja.getAllEstablecimientos()
      .subscribe({next:   (datos: ApiResponse<GenericRecordsPayload<establecimientoModel>> )=>{
          CustomConsole.log(datos);   
     if (datos.ok && datos.data.count > 0 ){ 
-      this.establecimientos = datos.data.records ?? [];
-      this.serviceCaja.asignarEstablecimientos(datos.data.records);
-      CustomConsole.log(this.establecimientos);
-      this.newEsta.tipo = 0;
-      this.newEsta.estado = 0;
+      const establecimientos = datos.data.records ?? [];
+      this.serviceCaja.asignarEstablecimientos(establecimientos);
+      if (id) {
+        const actual = establecimientos.find((item) => Number(item.id) === Number(id));
+        if (actual) {
+          this.newEsta = { ...new establecimientoModel(actual), ...actual };
+          this.isEditing = true;
+        } else {
+          Swal.fire('No se encontro el establecimiento solicitado', '', 'warning');
+          this.router.navigate(['/admin/establecimientos']);
+        }
+      }
+      this.newEsta.tipo = this.newEsta.tipo || 0;
+      this.newEsta.estado = this.newEsta.estado || 0;
     }
 
         this.loading.hide()
       } , error:    error => {this.loading.hide();
         
-    this.establecimientos = [];
         Swal.fire(this.serviceCaja.getErrorMessage(error));
       }}
       );
@@ -213,11 +227,27 @@ this.locationStore = [this.auxBodega];
     this.aLocationFisico = this.locationStore.filter(x=>{x.id== estaActualiza.idBodegaStock})[0] !;
  
   }
+
   ngOnInit(): void {
-    this.serviceCaja.currentArrEsta.subscribe({next:(esta)=>{
-      if(esta){this.establecimientos =  esta}
-    }})
+    this.route.paramMap.subscribe((params) => {
+      const id = Number(params.get('id') || 0);
+      this.establecimientoId = id;
+      this.isEditing = id > 0;
+      this.Cancelar();
+      if (this.isEditing) {
+        this.getEstablecimiento(id);
+        return;
+      }
+
+      this.newEsta.tipo = 0;
+      this.newEsta.estado = 0;
+    });
   }
+
+  volverAlListado(): void {
+    this.router.navigate(['/admin/establecimientos']);
+  }
+
   guardarCaja(){
    CustomConsole.log('nueva caja',this.newEsta.nombre)
    if (typeof(this.newEsta.nombre) === 'undefined'){
@@ -260,7 +290,7 @@ this.locationStore = [this.auxBodega];
     if (respuesta.ok){
       Swal.fire('datos ingresados con exito');  
       this.newEsta =  new establecimientoModel(undefined);
-      this.getEstablecimiento();
+      this.router.navigate(['/admin/establecimientos']);
     }else{
       Swal.fire(respuesta.error?.message || 'No fue posible guardar el establecimiento');
       this.loading.hide();

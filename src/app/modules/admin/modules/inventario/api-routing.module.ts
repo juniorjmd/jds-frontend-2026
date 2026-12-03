@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { ApiComponent } from './pages/api/api.component';
-import { CategoriasComponent } from './pages/categorias/categorias.component';
 import { InventariosComponent } from './pages/inventarios/inventarios.component';
 import { MarcasComponent } from './pages/marcas/marcas.component';
 import { BodegasComponent } from './pages/bodegas/bodegas.component';
@@ -17,7 +16,6 @@ const routes: Routes = [{ path: '', component: ApiComponent ,
                        children:[
                         { path: 'inicio', component: IndexComponent    } ,
                         { path: 'inventario', component: InventariosComponent    } ,
-                        { path: 'categorias', component: CategoriasComponent} ,
                         { path: 'marcas', component: MarcasComponent} ,
                         { path: 'bodegas', component: BodegasComponent} ,
                         { path: 'existencias', component: ExistenciasComponent} ,

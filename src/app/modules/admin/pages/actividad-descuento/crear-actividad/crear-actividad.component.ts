@@ -34,6 +34,14 @@ export class CrearActividadComponent  implements OnInit{
   showcat = false;
   showmar = false;
   showcli = false;
+  tamanoPaginaSeleccion = 10;
+  readonly tamanosPaginaSeleccion = [5, 10, 20, 50];
+  private paginaActualPorTipo: Record<'PRD' | 'CAT' | 'BRD' | 'CLI', number> = {
+    PRD: 1,
+    CAT: 1,
+    BRD: 1,
+    CLI: 1
+  };
   private actividadService =  inject(ActiDescuentoService);
   private newAbrirDialog = inject(MatDialog);
   private fb=  inject(FormBuilder );
@@ -214,6 +222,65 @@ export class CrearActividadComponent  implements OnInit{
     this.showcat = tipo === 'CAT';
     this.showmar = tipo === 'BRD';
     this.showcli = tipo === 'CLI';
+    this.paginaActualPorTipo = { PRD: 1, CAT: 1, BRD: 1, CLI: 1 };
+  }
+
+  private getPaginaKey(): 'PRD' | 'CAT' | 'BRD' | 'CLI' {
+    const tipo = this.actividadForm.get('tipo')?.value;
+    if (tipo === 'CAT' || tipo === 'BRD' || tipo === 'CLI') {
+      return tipo;
+    }
+    return 'PRD';
+  }
+
+  get paginaActualSeleccion(): number {
+    return this.paginaActualPorTipo[this.getPaginaKey()];
+  }
+
+  get totalPaginasSeleccion(): number {
+    return Math.max(1, Math.ceil(this.itemsSeleccionadosActuales.length / this.tamanoPaginaSeleccion));
+  }
+
+  get itemsSeleccionadosActuales(): any[] {
+    if (this.showcat) {
+      return this.categorias;
+    }
+    if (this.showmar) {
+      return this.marcas;
+    }
+    if (this.showcli) {
+      return this.clientes;
+    }
+    return this.productos;
+  }
+
+  get productosPaginados(): ProductoModel[] {
+    return this.paginarItems(this.productos);
+  }
+
+  get categoriasPaginadas(): CategoriasModel[] {
+    return this.paginarItems(this.categorias);
+  }
+
+  get marcasPaginadas(): MarcasModel[] {
+    return this.paginarItems(this.marcas);
+  }
+
+  get clientesPaginados(): ClientesModel[] {
+    return this.paginarItems(this.clientes);
+  }
+
+  cambiarTamanoPaginaSeleccion(): void {
+    this.paginaActualPorTipo[this.getPaginaKey()] = 1;
+  }
+
+  irAPaginaSeleccion(page: number): void {
+    this.paginaActualPorTipo[this.getPaginaKey()] = Math.min(Math.max(page, 1), this.totalPaginasSeleccion);
+  }
+
+  private paginarItems<T>(items: T[]): T[] {
+    const start = (this.paginaActualSeleccion - 1) * this.tamanoPaginaSeleccion;
+    return items.slice(start, start + this.tamanoPaginaSeleccion);
   }
 
 onSubmitActividad() {
@@ -250,21 +317,25 @@ onSubmitActividad() {
 getTmpCategorias(){ 
   this.actividadService.getCategoriaActividadTmp().subscribe({next : (value:ApiResponse<GenericRecordsPayload<CategoriasModel>>)=>{
     this.categorias = value.data.records??[]
+    this.paginaActualPorTipo.CAT = 1;
   }})
  }
  getTmpMarcas(){ 
   this.actividadService.getMarcaActividadTmp().subscribe({next : (value:ApiResponse<GenericRecordsPayload<MarcasModel>>)=>{
     this.marcas = value.data.records??[]
+    this.paginaActualPorTipo.BRD = 1;
   }})
  }
  getTmpClientes(){ 
   this.actividadService.getClienteActividadTmp().subscribe({next : (value:ApiResponse<GenericRecordsPayload<ClientesModel>>)=>{
     this.clientes = value.data.records??[]
+    this.paginaActualPorTipo.CLI = 1;
   }})
  }
  getTmpProductos(){ 
   this.actividadService.getProductosActividadTmp().subscribe({next : (value:ApiResponse<GenericRecordsPayload<ProductoModel>>)=>{
     this.productos = value.data.records??[]
+    this.paginaActualPorTipo.PRD = 1;
   }})
  }
 

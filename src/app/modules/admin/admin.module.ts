@@ -11,6 +11,7 @@ import { CategoriasComponent } from './pages/categorias/categorias.component';
 import { ContadoresComponent } from './pages/contadores/contadores.component';
 import { CuentasCntComponent } from './modules/cuentas-contables/cuentas-cnt.component';
 import { CrearComponent } from './pages/establecimientos/crear.component';
+import { EstablecimientosComponent } from './pages/establecimientos/establecimientos.component';
 import { ImpuestosComponent } from './pages/impuestos/impuestos.component';
 import { MediosDePagoComponent } from './pages/medios-de-pago/medios-de-pago.component';
 import { ProductosComponent } from './pages/productos/productos.component';
@@ -48,6 +49,7 @@ import { InventarioLayoutComponent } from './components/inventario-layout/invent
     ProductosComponent,
     TiposEstablComponent,
     TiposDeDocumentosComponent,
+    EstablecimientosComponent,
     CrearComponent,
     CuentasCntComponent,
     ImpuestosComponent,

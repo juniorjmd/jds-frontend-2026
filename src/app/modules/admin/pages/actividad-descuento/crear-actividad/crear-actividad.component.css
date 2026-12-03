@@ -63,6 +63,31 @@
   margin-bottom: 1rem;
 }
 
+.actividad-create__selection-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.actividad-create__page-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.actividad-create__page-size span {
+  color: var(--app-text-soft);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.actividad-create__page-size select {
+  width: 88px;
+}
+
 .actividad-create__panel-header h3,
 .actividad-create__selection-header h3 {
   margin: 0;
@@ -152,6 +177,14 @@
   color: var(--app-danger);
 }
 
+.actividad-create__pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
 @media (min-width: 992px) {
   .actividad-create__grid {
     grid-template-columns: minmax(240px, 2fr) repeat(5, minmax(140px, 1fr));
@@ -179,6 +212,10 @@
   .actividad-create__selection-header {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .actividad-create__selection-tools {
+    justify-content: space-between;
   }
 
   .actividad-create__hero,

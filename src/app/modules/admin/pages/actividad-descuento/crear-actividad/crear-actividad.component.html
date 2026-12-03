@@ -101,7 +101,15 @@
                         <span class="app-badge">Detalle</span>
                         <h3>Productos seleccionados</h3>
                     </div>
-                    <span class="app-badge">{{ productos.length }}</span>
+                    <div class="actividad-create__selection-tools">
+                        <span class="app-badge">{{ productos.length }}</span>
+                        <label class="actividad-create__page-size">
+                            <span>Mostrar</span>
+                            <select class="form-control app-select" [(ngModel)]="tamanoPaginaSeleccion" (ngModelChange)="cambiarTamanoPaginaSeleccion()">
+                                <option *ngFor="let size of tamanosPaginaSeleccion" [ngValue]="size">{{ size }}</option>
+                            </select>
+                        </label>
+                    </div>
                 </div>
 
                 <div class="actividad-create__table-wrap">
@@ -115,7 +123,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let item of productos">
+                            <tr *ngFor="let item of productosPaginados">
                                 <td>{{ item.nombre }}</td>
                                 <td>{{ item.nombre2 }}</td>
                                 <td>{{ item.nombre3 }}</td>
@@ -128,6 +136,11 @@
                         </tbody>
                     </table>
                 </div>
+                <div class="actividad-create__pagination" *ngIf="totalPaginasSeleccion > 1">
+                    <button type="button" class="app-chip-button" (click)="irAPaginaSeleccion(paginaActualSeleccion - 1)" [disabled]="paginaActualSeleccion === 1">Anterior</button>
+                    <span>Pagina {{ paginaActualSeleccion }} de {{ totalPaginasSeleccion }}</span>
+                    <button type="button" class="app-chip-button" (click)="irAPaginaSeleccion(paginaActualSeleccion + 1)" [disabled]="paginaActualSeleccion === totalPaginasSeleccion">Siguiente</button>
+                </div>
             </section>
 
             <section class="app-panel actividad-create__selection-panel" *ngIf="showcat">
@@ -136,7 +149,15 @@
                         <span class="app-badge">Detalle</span>
                         <h3>Categorias seleccionadas</h3>
                     </div>
-                    <span class="app-badge">{{ categorias.length }}</span>
+                    <div class="actividad-create__selection-tools">
+                        <span class="app-badge">{{ categorias.length }}</span>
+                        <label class="actividad-create__page-size">
+                            <span>Mostrar</span>
+                            <select class="form-control app-select" [(ngModel)]="tamanoPaginaSeleccion" (ngModelChange)="cambiarTamanoPaginaSeleccion()">
+                                <option *ngFor="let size of tamanosPaginaSeleccion" [ngValue]="size">{{ size }}</option>
+                            </select>
+                        </label>
+                    </div>
                 </div>
 
                 <div class="actividad-create__table-wrap">
@@ -148,7 +169,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let item of categorias">
+                            <tr *ngFor="let item of categoriasPaginadas">
                                 <td>{{ item.nombre }}</td>
                                 <td class="actividad-create__actions-cell">
                                     <button type="button" class="actividad-create__icon-button is-danger" (click)="eliminarPrdTemp(item.id)">
@@ -159,6 +180,11 @@
                         </tbody>
                     </table>
                 </div>
+                <div class="actividad-create__pagination" *ngIf="totalPaginasSeleccion > 1">
+                    <button type="button" class="app-chip-button" (click)="irAPaginaSeleccion(paginaActualSeleccion - 1)" [disabled]="paginaActualSeleccion === 1">Anterior</button>
+                    <span>Pagina {{ paginaActualSeleccion }} de {{ totalPaginasSeleccion }}</span>
+                    <button type="button" class="app-chip-button" (click)="irAPaginaSeleccion(paginaActualSeleccion + 1)" [disabled]="paginaActualSeleccion === totalPaginasSeleccion">Siguiente</button>
+                </div>
             </section>
 
             <section class="app-panel actividad-create__selection-panel" *ngIf="showmar">
@@ -167,7 +193,15 @@
                         <span class="app-badge">Detalle</span>
                         <h3>Marcas seleccionadas</h3>
                     </div>
-                    <span class="app-badge">{{ marcas.length }}</span>
+                    <div class="actividad-create__selection-tools">
+                        <span class="app-badge">{{ marcas.length }}</span>
+                        <label class="actividad-create__page-size">
+                            <span>Mostrar</span>
+                            <select class="form-control app-select" [(ngModel)]="tamanoPaginaSeleccion" (ngModelChange)="cambiarTamanoPaginaSeleccion()">
+                                <option *ngFor="let size of tamanosPaginaSeleccion" [ngValue]="size">{{ size }}</option>
+                            </select>
+                        </label>
+                    </div>
                 </div>
 
                 <div class="actividad-create__table-wrap">
@@ -179,7 +213,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let item of marcas">
+                            <tr *ngFor="let item of marcasPaginadas">
                                 <td>{{ item.nombre }}</td>
                                 <td class="actividad-create__actions-cell">
                                     <button type="button" class="actividad-create__icon-button is-danger" (click)="eliminarPrdTemp(item.id)">
@@ -190,6 +224,11 @@
                         </tbody>
                     </table>
                 </div>
+                <div class="actividad-create__pagination" *ngIf="totalPaginasSeleccion > 1">
+                    <button type="button" class="app-chip-button" (click)="irAPaginaSeleccion(paginaActualSeleccion - 1)" [disabled]="paginaActualSeleccion === 1">Anterior</button>
+                    <span>Pagina {{ paginaActualSeleccion }} de {{ totalPaginasSeleccion }}</span>
+                    <button type="button" class="app-chip-button" (click)="irAPaginaSeleccion(paginaActualSeleccion + 1)" [disabled]="paginaActualSeleccion === totalPaginasSeleccion">Siguiente</button>
+                </div>
             </section>
 
             <section class="app-panel actividad-create__selection-panel" *ngIf="showcli">
@@ -198,7 +237,15 @@
                         <span class="app-badge">Detalle</span>
                         <h3>Clientes seleccionados</h3>
                     </div>
-                    <span class="app-badge">{{ clientes.length }}</span>
+                    <div class="actividad-create__selection-tools">
+                        <span class="app-badge">{{ clientes.length }}</span>
+                        <label class="actividad-create__page-size">
+                            <span>Mostrar</span>
+                            <select class="form-control app-select" [(ngModel)]="tamanoPaginaSeleccion" (ngModelChange)="cambiarTamanoPaginaSeleccion()">
+                                <option *ngFor="let size of tamanosPaginaSeleccion" [ngValue]="size">{{ size }}</option>
+                            </select>
+                        </label>
+                    </div>
                 </div>
 
                 <div class="actividad-create__table-wrap">
@@ -212,7 +259,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let item of clientes">
+                            <tr *ngFor="let item of clientesPaginados">
                                 <td>{{ item.nombreCompleto }}</td>
                                 <td>{{ item.numIdentificacion }}</td>
                                 <td>{{ item.email }}</td>
@@ -224,6 +271,11 @@
                             </tr>
                         </tbody>
                     </table>
+                </div>
+                <div class="actividad-create__pagination" *ngIf="totalPaginasSeleccion > 1">
+                    <button type="button" class="app-chip-button" (click)="irAPaginaSeleccion(paginaActualSeleccion - 1)" [disabled]="paginaActualSeleccion === 1">Anterior</button>
+                    <span>Pagina {{ paginaActualSeleccion }} de {{ totalPaginasSeleccion }}</span>
+                    <button type="button" class="app-chip-button" (click)="irAPaginaSeleccion(paginaActualSeleccion + 1)" [disabled]="paginaActualSeleccion === totalPaginasSeleccion">Siguiente</button>
                 </div>
             </section>
         </form>

@@ -7,6 +7,7 @@ import { BodegasComponent } from './pages/bodegas/bodegas.component';
 import { CategoriasComponent } from './pages/categorias/categorias.component';
 import { ContadoresComponent } from './pages/contadores/contadores.component'; 
 import { CrearComponent } from './pages/establecimientos/crear.component';
+import { EstablecimientosComponent } from './pages/establecimientos/establecimientos.component';
 import { ImpuestosComponent } from './pages/impuestos/impuestos.component'; 
 import { MediosDePagoComponent } from './pages/medios-de-pago/medios-de-pago.component';
 import { ProductosComponent } from './pages/productos/productos.component';
@@ -29,7 +30,9 @@ const routes: Routes = [{ path : '' , component: IndexComponent,
                 { path : 'categorias' ,      component: CategoriasComponent},
                 { path : 'productos' ,      component: ProductosComponent},
                 { path : 'tipoDocumentos' ,      component: TiposDeDocumentosComponent},
-                { path : 'establecimientos' ,    component: CrearComponent}, 
+                { path : 'establecimientos' ,    component: EstablecimientosComponent},
+                { path : 'establecimientos/nuevo' ,    component: CrearComponent},
+                { path : 'establecimientos/editar/:id' ,    component: CrearComponent},
                 { path : 'impuestos', component:ImpuestosComponent}, 
                 { path : 'caja' ,      component: CajasNuevaComponent}, 
                 { path : 'permisos' , loadChildren:()=>import('./modules/permisos/permisos.module').then(m=> m.PermisosModule)},

@@ -15,6 +15,9 @@ export class TiposEstablComponent implements OnInit {
    
   tiposEsta: TiposEstablecimientosModel[] = [];
   newTipEstabl : TiposEstablecimientosModel = new TiposEstablecimientosModel(undefined); 
+  paginaActual = 1;
+  tamanoPagina = 10;
+  readonly tamanosPagina = [5, 10, 20, 50];
   constructor( private serviceCaja : cajasServices ,     
     private loading : loading ) {
       this.getTiposEstablecimiento(); 
@@ -52,6 +55,23 @@ export class TiposEstablComponent implements OnInit {
     this.newTipEstabl = estaActualiza ; 
     CustomConsole.log('setActualizaCaja',this.newTipEstabl, estaActualiza);
   }
+
+  get totalPaginas(): number {
+    return Math.max(1, Math.ceil(this.tiposEsta.length / this.tamanoPagina));
+  }
+
+  get tiposEstaPaginados(): TiposEstablecimientosModel[] {
+    const start = (this.paginaActual - 1) * this.tamanoPagina;
+    return this.tiposEsta.slice(start, start + this.tamanoPagina);
+  }
+
+  cambiarTamanoPagina(): void {
+    this.paginaActual = 1;
+  }
+
+  irAPagina(page: number): void {
+    this.paginaActual = Math.min(Math.max(page, 1), this.totalPaginas);
+  }
  
 
   ngOnInit(): void {
@@ -79,6 +99,7 @@ export class TiposEstablComponent implements OnInit {
       alert('datos ingresados con exito');  
       this.newTipEstabl =  new TiposEstablecimientosModel(undefined);
       this.getTiposEstablecimiento();
+      this.paginaActual = 1;
     }else{
       alert(respuesta.error?.message || 'No fue posible guardar el tipo de establecimiento');
       this.loading.hide();
