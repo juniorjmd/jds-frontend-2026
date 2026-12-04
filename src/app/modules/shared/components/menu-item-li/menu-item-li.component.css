@@ -150,3 +150,32 @@
 :host-context(.app-sidebar-collapsed) .app-menu-group__child .app-menu-link::before {
     display: none;
 }
+
+/* Visible navigation states for the commercial theme. */
+.app-menu-link.is-active,
+.app-menu-group.is-active > .app-menu-group__label,
+.app-menu-group__child .app-menu-link.is-active {
+    background: var(--app-primary);
+    box-shadow: inset 3px 0 0 #99f6e4;
+}
+
+.app-menu-link:focus-visible,
+.app-menu-group__label:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: -3px;
+}
+
+.app-menu-link__text,
+.app-menu-group__label-text {
+    overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-menu-link {
+        transition: none;
+    }
+
+    .app-menu-link:hover {
+        transform: none;
+    }
+}
