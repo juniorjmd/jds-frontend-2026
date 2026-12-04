@@ -20,7 +20,7 @@ elemt-docdropdown {
 
 .ventas-shell__header {
     position: relative;
-    overflow: hidden;
+    overflow: visible;
     padding: 0.15rem 0 0.2rem !important;
 }
 
@@ -31,20 +31,22 @@ elemt-docdropdown {
 }
 
 .ventas-toolbar-search {
+    flex: 1 1 260px;
+    min-width: 0;
     display: grid;
-    grid-template-columns: minmax(220px, 300px) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.45rem;
     align-items: center;
 }
 
 .ventas-header-actions__primary {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 0.45rem;
     width: 100%;
 }
 
 .ventas-header-actions__primary .app-chip-button {
-    min-height: 38px;
+    min-height: 44px;
     padding: 0.45rem 0.8rem;
     font-size: 0.88rem;
 }
@@ -156,7 +158,7 @@ elemt-docdropdown {
 }
 
 .ventas-search__button {
-    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    background: var(--app-primary);
     color: #fff;
     min-width: 50px;
     border-radius: 12px;
@@ -232,7 +234,7 @@ elemt-docdropdown {
 
 .ventas-empty i {
     font-size: 2rem;
-    color: rgba(143, 79, 47, 0.5);
+    color: var(--app-primary);
 }
 
 .ventas-payment-list {
@@ -345,7 +347,12 @@ elemt-docdropdown {
     object-fit: contain;
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1199px) {
+    .ventas-shell {
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+    }
 }
 
 @media (min-width: 1200px) {
@@ -401,7 +408,25 @@ elemt-docdropdown {
         display: grid;
     }
 
+    .ventas-toolbar-search {
+        flex-basis: 100%;
+    }
+
     .ventas-quick-actions-backdrop {
         padding: 0.85rem;
     }
+}
+
+.ventas-header-actions__primary .app-chip-button--accent {
+    background: var(--app-primary);
+    color: #fff;
+}
+.ventas-header-actions__primary .app-chip-button--accent:hover,
+.ventas-search__button:hover {
+    background: var(--app-primary-strong);
+    color: #fff;
+}
+.ventas-header-actions__primary button:focus-visible {
+    outline: 2px solid var(--app-primary);
+    outline-offset: 2px;
 }
