@@ -13,7 +13,7 @@
     <table class="table table-striped table-bordered">
       <thead class="thead-inverse">
         <tr>
-          <th class="ventas-table__actions-head"></th>
+          <th class="ventas-table__actions-head" scope="col">Acciones</th>
           <th>Descripcion</th>
           <th>Precio</th>
           <th>Descuento</th>
@@ -25,10 +25,10 @@
       <tbody>
         <tr *ngFor="let item of documentoActivo?.listado || []">
           <td class="centrado ventas-table__actions-cell">
-            <button *ngIf="item.estado_linea_venta == 'A'" type="button" class="btn ventas-table__icon" (click)="eliminarLinea.emit(item)" title="Eliminar linea">
+            <button *ngIf="item.estado_linea_venta == 'A'" type="button" class="btn ventas-table__icon" (click)="eliminarLinea.emit(item)" title="Eliminar línea" [attr.aria-label]="'Eliminar ' + item.nombreProducto">
               <i class="bi bi-x-circle"></i>
             </button>
-            <button *ngIf="item.estado_linea_venta == 'A'" type="button" class="btn ventas-table__icon is-edit" (click)="editarLinea.emit(item)" title="Editar linea">
+            <button *ngIf="item.estado_linea_venta == 'A'" type="button" class="btn ventas-table__icon is-edit" (click)="editarLinea.emit(item)" title="Editar línea" [attr.aria-label]="'Editar ' + item.nombreProducto">
               <i class="bi bi-pencil"></i>
             </button>
           </td>
