@@ -10,7 +10,7 @@
         <strong>{{ medio.nombre }}</strong>
       </div>
       <input class="form-control app-input ventas-payment-item__input" readonly type="number"
-        [(ngModel)]="MedioP[i].valor_aux">
+        [attr.aria-label]="medio.nombre" [(ngModel)]="MedioP[i].valor_aux">
     </div>
   </div>
 </div>
