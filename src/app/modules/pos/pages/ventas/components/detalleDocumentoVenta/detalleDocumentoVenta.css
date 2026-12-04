@@ -13,3 +13,23 @@
 .ventas-card__copy .ventas-card__subtitle {
   margin-top: 0;
 }
+
+.ventas-card--table { min-width: 0; padding: .75rem; }
+.ventas-card__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .75rem; }
+.ventas-card__title { font-size: 1.1rem; margin: 0; color: var(--app-text); }
+.ventas-card__subtitle { color: var(--app-text-soft); font-size: .875rem; }
+.tablaProductos { overflow: auto; }
+.table { margin-bottom: 0; }
+.table th { font-size: .8rem; white-space: nowrap; }
+.table td { vertical-align: middle; font-size: .875rem; }
+.table .text-end { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ventas-table__product { min-width: 9rem; overflow-wrap: anywhere; }
+.ventas-table__total { color: var(--app-primary); font-weight: 800; }
+.ventas-table__actions-cell { white-space: nowrap; }
+.ventas-table__icon { width: 40px; height: 40px; padding: 0; border: 1px solid #b91c1c; border-radius: 8px; background: #fff; color: #b91c1c; }
+.ventas-table__icon.is-edit { border-color: #0f766e; color: #0f766e; }
+.ventas-table__icon + .ventas-table__icon { margin-left: .25rem; }
+.ventas-table__icon:focus-visible { outline: 2px solid var(--app-primary); outline-offset: 2px; }
+.ventas-empty { display: grid; place-items: center; gap: .5rem; padding: 2rem 1rem; text-align: center; color: var(--app-text-soft); }
+.ventas-empty i { font-size: 2rem; color: var(--app-primary); }
+@media (pointer: coarse) { .ventas-table__icon { width: 44px; height: 44px; } }
