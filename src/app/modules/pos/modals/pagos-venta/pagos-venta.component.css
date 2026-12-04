@@ -1,0 +1,14 @@
+:host { display: block; min-width: 0; }
+.container-fluid { padding: .75rem; overflow-x: auto; }
+.table { margin-bottom: 0; }
+.table th { color: var(--app-text); font-size: .875rem; }
+.table td { vertical-align: middle; }
+.table .table { background: transparent; }
+.form-control { min-height: 44px; border-color: #64748b; }
+input[type=number] { text-align: right; font-variant-numeric: tabular-nums; min-width: 7rem; }
+input[readonly] { background: #f1f5f9; color: #334155; }
+.btn { min-height: 44px; white-space: normal; }
+.btn-success { background: #0f766e; border-color: #0f766e; color: white; }
+.btn-success:hover { background: #115e59; }
+.btn:focus-visible, .form-control:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
+td.text-center > .btn { margin: .25rem !important; }
