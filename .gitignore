@@ -37,6 +37,23 @@ yarn-error.log
 testem.log
 /typings
 
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+deploy_key
+*.pem
+*.p12
+*.pfx
+*.key
+
+# Logs and temporary files
+logs/
+*.log
+*.tmp
+*.temp
+*.bak
+
 # System files
 .DS_Store
 Thumbs.db
