@@ -1,3 +1,13 @@
 :host {
   display: block;
 }
+
+:host { min-width: 0; }
+.ventas-card { padding: .85rem; }
+.ventas-card__title { margin: 0 0 .75rem; font-size: 1.1rem; color: var(--app-text); }
+.ventas-payment-list { display: grid; gap: .5rem; }
+.ventas-payment-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: .5rem; padding: .5rem; border: 1px solid #cbd5e1; border-radius: 8px; }
+.ventas-payment-item__label { min-width: 0; overflow-wrap: anywhere; color: var(--app-text); font-size: .875rem; }
+.ventas-payment-item__input { min-width: 0; min-height: 40px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+.ventas-payment-item__input[readonly] { background: #f1f5f9; color: #334155; }
+@media (max-width: 400px) { .ventas-payment-item { grid-template-columns: 1fr; } }
