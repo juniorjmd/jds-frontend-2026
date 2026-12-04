@@ -59,7 +59,7 @@ export class LoginComponent implements OnInit {
     });
   }
 
-  async login(form: NgForm): Promise<void> {
+  login(form: NgForm): void {
     if (form.invalid || this.isLoading) {
       return;
     }
@@ -67,29 +67,27 @@ export class LoginComponent implements OnInit {
     this.isLoading = true;
 
     this._loginService.getLogin(this.usuario.Login, this.usuario.pass).subscribe({
-      next: async (datos) => {
+      next: (datos) => {
         try {
-          if (!datos?.usuario) {
-            Swal.fire('Error', 'Usuario o contraseña inválidos.', 'error');
+          const user = datos?.usuario;
+          if (datos?._result !== '100' || !user || typeof user.key_registro !== 'string' ||
+              !user.key_registro.trim() || !Number.isFinite(Number(user.id)) || Number(user.id) <= 0 ||
+              user.change_pass === undefined || user.change_pass === null ||
+              !Number.isFinite(Number(user.change_pass))) {
+            Swal.fire('No se pudo iniciar sesión', 'El servidor no devolvió una sesión válida. Vuelve a intentarlo.', 'error');
             this.isLoading = false;
             return;
           }
 
-          CustomConsole.log('respuesta getLogin', datos.usuario);
-
-          localStorage.setItem('sis41254#2@', datos.usuario.key_registro);
-          localStorage.setItem('#2@56YH7H82BF', `${datos.usuario.id}`);
-
-          const digestBuffer = await this._loginService.digestMessage(new Date().toDateString());
-          localStorage.setItem('#2@JIEQPJKASFÑLKJ', digestBuffer);
-          localStorage.setItem(digestBuffer, datos.usuario.permisos.join());
+          localStorage.setItem('sis41254#2@', user.key_registro);
+          localStorage.setItem('#2@56YH7H82BF', `${user.id}`);
 
           this.isLoading = false;
 
-          if (datos.usuario.change_pass === 0) {
-            this._Router.navigate(['cambiarPass']);
+          if (Number(user.change_pass) === 0) {
+            this._Router.navigate(['/cambiarPass']);
           } else {
-            this._Router.navigate(['home']);
+            this._Router.navigate(['/home/inicio']);
           }
         } catch (error) {
           this.isLoading = false;

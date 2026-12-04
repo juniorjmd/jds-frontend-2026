@@ -28,14 +28,6 @@ constructor(private http: HttpClient ,  private configService:ConfigService){
         CustomConsole.log('servicios loguin inicializado');        
     }
 
-    async digestMessage(message:any) {
-        const msgUint8 = new TextEncoder().encode(message);                           // encode as (utf-8) Uint8Array
-        const hashBuffer = await crypto.subtle.digest('SHA-256', msgUint8);           // hash the message
-        const hashArray = Array.from(new Uint8Array(hashBuffer));                     // convert buffer to byte array
-        const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join(''); // convert bytes to hex string
-        return hashHex;
-      }
-
     /*
     
     */  
@@ -44,7 +36,6 @@ constructor(private http: HttpClient ,  private configService:ConfigService){
                     "_password" : L_contraseña,
                     "_usuario" : L_usuario
                 };
-        CustomConsole.log('servicios datos iniciales inicializado ' ,this.configService.url.login , datos, this.configService.url.httpOptionsSinAutorizacion);
         return this.http
           .post<ApiResponse<AuthLoginData>>(this.configService.url.login , datos, this.configService.url.httpOptionsSinAutorizacion as any)
           .pipe(map((response: any) => response.data as AuthLoginData));
