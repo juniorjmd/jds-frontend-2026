@@ -79,7 +79,9 @@ elemt-docdropdown {
     display: grid;
     gap: 1rem;
     padding: 1.15rem;
-    border-radius: 22px;
+    border-radius: 12px;
+    max-height: calc(100vh - 2.5rem);
+    overflow-y: auto;
     background: rgba(255, 255, 255, 0.96);
     border: 1px solid rgba(54, 44, 38, 0.12);
     box-shadow: 0 28px 64px rgba(42, 28, 20, 0.18);
@@ -104,7 +106,7 @@ elemt-docdropdown {
 
 .ventas-quick-actions-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
     gap: 0.75rem;
 }
 
@@ -423,10 +425,14 @@ elemt-docdropdown {
 }
 .ventas-header-actions__primary .app-chip-button--accent:hover,
 .ventas-search__button:hover {
-    background: var(--app-primary-strong);
+    background: #115e59;
     color: #fff;
 }
 .ventas-header-actions__primary button:focus-visible {
     outline: 2px solid var(--app-primary);
     outline-offset: 2px;
 }
+
+.ventas-quick-actions-grid .btn { min-height: 48px; white-space: normal; }
+.ventas-quick-actions-modal__close { min-width: 44px; min-height: 44px; flex-shrink: 0; }
+.ventas-quick-actions-modal button:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
