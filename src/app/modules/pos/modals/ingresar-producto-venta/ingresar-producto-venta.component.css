@@ -1,0 +1,14 @@
+:host { display: block; min-width: 0; }
+.modal_container { background: #fff !important; padding: 1rem; }
+h3 { color: var(--app-text); font-size: 1.25rem; overflow-wrap: anywhere; margin-bottom: 1rem; }
+table { width: 100%; border-collapse: separate; border-spacing: .35rem; table-layout: fixed; }
+table .btn { min-height: 48px; font-size: 1rem; border-radius: 8px; }
+table .btn-primary { background: #f0fdfa; color: #134e4a; border-color: #0f766e; }
+table .btn-primary:hover:not(:disabled) { background: #ccfbf1; }
+table .btn-success { background: #0f766e; border-color: #0f766e; color: #fff; }
+.form-control { min-height: 44px; border-color: #64748b; }
+table input { font-size: 1.4rem; text-align: right; font-variant-numeric: tabular-nums; }
+.btn:focus-visible, .form-control:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
+.card { border-color: #cbd5e1; border-radius: 10px; }
+.card img { max-height: 180px; object-fit: contain; }
+.card-text { line-height: 1.7; overflow-wrap: anywhere; }
