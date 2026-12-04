@@ -80,3 +80,11 @@
     grid-template-columns: 1fr;
   }
 }
+
+.ventas-card--controls { padding: .75rem; }
+.ventas-field__label { letter-spacing: .025em; font-size: .85rem; text-transform: none; }
+.ventas-client-picker__name { border-color: #64748b; white-space: normal; padding: .55rem .75rem; }
+.ventas-client-picker__name span { min-width: 0; overflow-wrap: anywhere; }
+.ventas-client-picker__icon { color: var(--app-primary); }
+.ventas-client-picker__name:focus-visible { outline: 2px solid var(--app-primary); outline-offset: 2px; }
+.ventas-select-wrap > * { width: 100%; min-width: 0; }
