@@ -24,6 +24,7 @@
             ],
             "tsConfig": "tsconfig.app.json",
             "assets": [
+              "src/.htaccess",
               "src/favicon.ico",
               "src/assets"
             ],
@@ -45,6 +46,8 @@
           },
           "configurations": {
             "production": {
+              "baseHref": "/jds_carwash/",
+              "deployUrl": "/jds_carwash/",
               "budgets": [
                 {
                   "type": "initial",
@@ -58,6 +61,26 @@
                 }
               ],
               "outputHashing": "all"
+            },
+            "wamp": {
+              "baseHref": "/",
+              "deployUrl": "/",
+              "outputPath": "dist/jds_carwash_wamp",
+              "assets": [
+                "src/.htaccess",
+                "src/favicon.ico",
+                {
+                  "glob": "**/*",
+                  "input": "src/assets",
+                  "ignore": ["config.json"],
+                  "output": "assets"
+                },
+                {
+                  "glob": "config.json",
+                  "input": "config/wamp",
+                  "output": "assets"
+                }
+              ]
             },
             "development": {
               "buildOptimizer": false,
@@ -97,6 +120,7 @@
             ],
             "tsConfig": "tsconfig.spec.json",
             "assets": [
+              "src/.htaccess",
               "src/favicon.ico",
               "src/assets"
             ],

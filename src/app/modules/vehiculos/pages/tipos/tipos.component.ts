@@ -1,65 +1,69 @@
-import { Component, OnInit } from '@angular/core';
-import { TipoVehiculoModule } from 'src/app/models/tipo-vehiculo/tipo-vehiculo.module';
-
-import { loading } from 'src/app/models/app.loading';
-import { VehiculosService } from 'src/app/services/vehiculos.service';
-import { select } from 'src/app/interfaces/generales.interface';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import Swal from 'sweetalert2';
+import { VehiculoMutationResponse, VehiculoTiposResponse } from 'src/app/interfaces/vehiculos-response.interface';
+import { loading } from 'src/app/models/app.loading';
 import { CustomConsole } from 'src/app/models/CustomConsole';
+import { TipoVehiculoModule } from 'src/app/models/tipo-vehiculo/tipo-vehiculo.module';
+import { ModuleBannerService } from 'src/app/services/module-banner.service';
+import { VehiculosService } from 'src/app/services/vehiculos.service';
+import { TipoVehiculoDialogComponent, TipoVehiculoDialogResult } from '../../modals/tipo-vehiculo-dialog/tipo-vehiculo-dialog.component';
 @Component({
   selector: 'app-tipos',
   templateUrl: './tipos.component.html',
   styleUrls: ['./tipos.component.css'],
 })
-export class TiposComponent {
+export class TiposComponent implements OnInit, OnDestroy {
   tiposVehiculo: TipoVehiculoModule[] = [];
-  newTipoVehiculo: TipoVehiculoModule = new TipoVehiculoModule('', '');
 
   constructor(
-    private VehiculosService: VehiculosService,
-    private loading: loading
-  ) {
-    this.getTiposVehiculos();
+    private vehiculosService: VehiculosService,
+    private loading: loading,
+    private dialog: MatDialog,
+    private moduleBannerService: ModuleBannerService
+  ) {}
+
+  abrirModalTipoVehiculo(tipoVehiculo?: TipoVehiculoModule): void {
+    this.dialog.open(TipoVehiculoDialogComponent, {
+      width: 'min(720px, 95vw)',
+      autoFocus: false,
+      data: { tipoVehiculo }
+    }).afterClosed().subscribe((resultado?: TipoVehiculoDialogResult) => {
+      if (resultado?.saved) {
+        this.getTiposVehiculos();
+      }
+    });
   }
-  public setActualizatipo_vehiculo(tipo: TipoVehiculoModule) {
-    this.newTipoVehiculo = tipo;
-  }
+
   public borrarTipoVehiculo(tipo: TipoVehiculoModule) {
     Swal.fire({
       title: `Seguro que quiere borrar el tipo de vehiculo "${tipo.nombre}"`,
       showCancelButton: true,
       confirmButtonText: 'Eliminar',
     }).then((result) => {
-      /* Read more about isConfirmed, isDenied below */
       if (result.isConfirmed) {
-        this.VehiculosService.eliminarTipoDeVehiculo(tipo).subscribe(
-          (respuesta: any) => {
+        this.vehiculosService.eliminarTipoDeVehiculo(tipo).subscribe({
+          next: (respuesta: VehiculoMutationResponse) => {
             CustomConsole.log(respuesta);
-            if (respuesta.error === 'ok') {
+            if (respuesta.ok) {
               this.getTiposVehiculos();
               Swal.fire('Elemento eliminado con exito!', '', 'success');
             }
-          }
-        );
+          },
+          error: (error) => Swal.fire(this.vehiculosService.getErrorMessage(error), '', 'error')
+        });
       }
     });
   }
   
   getTiposVehiculos() {
-    this.tiposVehiculo[0] = new TipoVehiculoModule('', '');
     this.loading.show();
-    this.VehiculosService.geTiposVehiculos().subscribe(
-      (datos: any) => {
+    this.vehiculosService.geTiposVehiculos().subscribe({
+      next: (datos: VehiculoTiposResponse) => {
         CustomConsole.log(datos);
 
-        if (datos.numdata > 0) {
-          datos.data!.forEach((dato: TipoVehiculoModule, index: number) => {
-            this.tiposVehiculo[index] = new TipoVehiculoModule(
-              dato.nombre,
-
-              dato.descripcion
-            );
-          });
+        if (datos.data.count > 0) {
+          this.tiposVehiculo = datos.data.records;
           CustomConsole.log(this.tiposVehiculo);
         } else {
           this.tiposVehiculo = [];
@@ -67,43 +71,50 @@ export class TiposComponent {
 
         this.loading.hide();
       },
-      (error) => {
+      error: (error) => {
         this.loading.hide();
         CustomConsole.log(error);
-        Swal.fire(error.error.error, '', 'error');
+        Swal.fire(this.vehiculosService.getErrorMessage(error), '', 'error');
       }
-    );
+    });
   }
-  manageTipoVehiculo(): boolean {
-    if (this.newTipoVehiculo.nombre.trim() === '') {
-      alert('Debe ingresar el nombre del tipo');
-      return false;
-    }
-    if (this.newTipoVehiculo.estado === 0) {
-      alert('Debe escoger el estado del tipo');
-      return false;
+
+  obtenerEstado(tipoVehiculo: TipoVehiculoModule): string {
+    if ((tipoVehiculo.nombre_estado || '').trim() !== '') {
+      return tipoVehiculo.nombre_estado!;
     }
 
-    this.loading.show();
-    this.VehiculosService.guardarTipoVehiculo(this.newTipoVehiculo).subscribe(
-      (respuesta: any) => {
-        CustomConsole.log(respuesta);
+    if (Number(tipoVehiculo.estado) === 1) {
+      return 'Activo';
+    }
 
-        if (respuesta.error === 'ok') {
-          Swal.fire('datos ingresados con exito');
-          this.newTipoVehiculo = new TipoVehiculoModule('', '');
-          this.getTiposVehiculos();
-        } else {
-          Swal.fire(respuesta.error, '', 'error');
-        }
-        this.loading.hide();
-        return true;
-      }
-    );
-    return true;
+    if (Number(tipoVehiculo.estado) === 2) {
+      return 'Inactivo';
+    }
+
+    return 'Sin definir';
   }
 
-  cancelar() {
-    this.newTipoVehiculo = new TipoVehiculoModule('', '');
+  trackByTipoVehiculo = (index: number, tipoVehiculo: TipoVehiculoModule): number | string =>
+    tipoVehiculo.id ?? `${tipoVehiculo.nombre}-${index}`;
+
+  ngOnInit(): void {
+    this.syncModuleBanner();
+    this.getTiposVehiculos();
   }
+
+  ngOnDestroy(): void {
+    this.moduleBannerService.clear();
+  }
+
+  private syncModuleBanner(): void {
+    this.moduleBannerService.setTitle('Vehiculos', {
+      helpText: 'Administra el listado de tipos de vehiculo y abre el mismo formulario emergente para crear o editar.',
+      meta: [
+        { label: 'Submodulo', value: 'Tipos' },
+        { label: 'Registros visibles', value: String(this.tiposVehiculo.length) }
+      ]
+    });
+  }
+
 }

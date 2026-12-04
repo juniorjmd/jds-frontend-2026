@@ -1,8 +1,8 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { AbstractControl, FormBuilder, FormGroup, ValidatorFn, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
+import { ActivatedRoute, Router } from '@angular/router';
 import { tap } from 'rxjs';
-import { categoriaRequest, clienteRequest, DescuentoRequest, marcaRequest, ProductoRequest } from 'src/app/interfaces/producto-request';
 import { CategoriasModel } from 'src/app/models/categorias.model';
 import { ClientesModel } from 'src/app/models/clientes/clientes.module';
 import { DescuentoModule } from 'src/app/models/descuento/descuento.model';
@@ -14,8 +14,9 @@ import { FindProductosComponent } from '../../../modals/findProductos/findProduc
 import { FindCategoriasComponent } from '../../../modals/findCategorias/findCategorias.component';
 import { FindMarcasComponent } from '../../../modals/findMarcas/findMarcas.component';
 import { ModalFndClienteComponent } from '../../../modals/modalFndCliente/modalFndCliente.component';
-import { error } from 'jquery';
 import { CustomConsole } from 'src/app/models/CustomConsole';
+import { ApiResponse } from 'src/app/interfaces/api-response.interface';
+import { GenericMutationPayload, GenericRecordsPayload } from 'src/app/interfaces/generic-response.interface';
 
 @Component({
   selector: 'app-crear-actividad',
@@ -33,9 +34,19 @@ export class CrearActividadComponent  implements OnInit{
   showcat = false;
   showmar = false;
   showcli = false;
+  tamanoPaginaSeleccion = 10;
+  readonly tamanosPaginaSeleccion = [5, 10, 20, 50];
+  private paginaActualPorTipo: Record<'PRD' | 'CAT' | 'BRD' | 'CLI', number> = {
+    PRD: 1,
+    CAT: 1,
+    BRD: 1,
+    CLI: 1
+  };
   private actividadService =  inject(ActiDescuentoService);
   private newAbrirDialog = inject(MatDialog);
   private fb=  inject(FormBuilder );
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
   actividadForm: FormGroup;
   constructor() {  
       this.iniciaCat();
@@ -80,27 +91,31 @@ export class CrearActividadComponent  implements OnInit{
   }
 
   iniciaPrd(){ 
-  this.actividadService.getProductosDisponibles().subscribe({next : (value:ProductoRequest)=>{
+  this.actividadService.getProductosDisponibles().subscribe({next : (value:ApiResponse<GenericRecordsPayload<ProductoModel>>)=>{
     CustomConsole.log('getProductosDisponibles',value); 
-    this.actividadService.setArrayProductos(value.data)
+    this.actividadService.setArrayProductos(value.data.records)
   }})
   }
+
+  cerrar(): void {
+    this.router.navigate(['../listar'], { relativeTo: this.route });
+  }
   iniciaCat(){ 
-    this.actividadService.getCategoriasDisponibles().subscribe({next : (value:categoriaRequest)=>{
-    this.actividadService.setArrayCategorias(value.data)
+    this.actividadService.getCategoriasDisponibles().subscribe({next : (value:ApiResponse<GenericRecordsPayload<CategoriasModel>>)=>{
+    this.actividadService.setArrayCategorias(value.data.records)
   }})}
   iniciaCli(){
-    this.actividadService.getClientesDisponibles().subscribe({next : (value:clienteRequest)=>{
-      this.actividadService.setArrayClientes(value.data)
+    this.actividadService.getClientesDisponibles().subscribe({next : (value:ApiResponse<GenericRecordsPayload<ClientesModel>>)=>{
+      this.actividadService.setArrayClientes(value.data.records)
     }})}
   
   iniciaMar(){
-    this.actividadService.getMarcasDisponibles().subscribe({next : (value:marcaRequest)=>{
-      this.actividadService.setArrayMarcas(value.data)
+    this.actividadService.getMarcasDisponibles().subscribe({next : (value:ApiResponse<GenericRecordsPayload<MarcasModel>>)=>{
+      this.actividadService.setArrayMarcas(value.data.records)
     }})}
  iniciaDescuentos(){ 
-  this.actividadService.getDescuentos().subscribe({next : (value:DescuentoRequest)=>{
-    this.descuentos = value.data??[]
+  this.actividadService.getDescuentos().subscribe({next : (value:ApiResponse<GenericRecordsPayload<DescuentoModule>>)=>{
+    this.descuentos = value.data.records ?? []
   }})
  }
 
@@ -173,7 +188,10 @@ export class CrearActividadComponent  implements OnInit{
   }
   eliminarPrdTemp(id:any){
     const tipo = this.actividadForm.get('tipo')?.value;
-    this.actividadService.deleteItemDescuentoTmp(id ,tipo ).subscribe({next:(value)=>{
+    this.actividadService.deleteItemDescuentoTmp(id ,tipo ).subscribe({next:(value:ApiResponse<GenericMutationPayload>)=>{
+     if (!value.ok) {
+      return;
+     }
      if( this.showprd  ) {
       this.iniciaPrd();
       this.getTmpProductos();
@@ -204,6 +222,65 @@ export class CrearActividadComponent  implements OnInit{
     this.showcat = tipo === 'CAT';
     this.showmar = tipo === 'BRD';
     this.showcli = tipo === 'CLI';
+    this.paginaActualPorTipo = { PRD: 1, CAT: 1, BRD: 1, CLI: 1 };
+  }
+
+  private getPaginaKey(): 'PRD' | 'CAT' | 'BRD' | 'CLI' {
+    const tipo = this.actividadForm.get('tipo')?.value;
+    if (tipo === 'CAT' || tipo === 'BRD' || tipo === 'CLI') {
+      return tipo;
+    }
+    return 'PRD';
+  }
+
+  get paginaActualSeleccion(): number {
+    return this.paginaActualPorTipo[this.getPaginaKey()];
+  }
+
+  get totalPaginasSeleccion(): number {
+    return Math.max(1, Math.ceil(this.itemsSeleccionadosActuales.length / this.tamanoPaginaSeleccion));
+  }
+
+  get itemsSeleccionadosActuales(): any[] {
+    if (this.showcat) {
+      return this.categorias;
+    }
+    if (this.showmar) {
+      return this.marcas;
+    }
+    if (this.showcli) {
+      return this.clientes;
+    }
+    return this.productos;
+  }
+
+  get productosPaginados(): ProductoModel[] {
+    return this.paginarItems(this.productos);
+  }
+
+  get categoriasPaginadas(): CategoriasModel[] {
+    return this.paginarItems(this.categorias);
+  }
+
+  get marcasPaginadas(): MarcasModel[] {
+    return this.paginarItems(this.marcas);
+  }
+
+  get clientesPaginados(): ClientesModel[] {
+    return this.paginarItems(this.clientes);
+  }
+
+  cambiarTamanoPaginaSeleccion(): void {
+    this.paginaActualPorTipo[this.getPaginaKey()] = 1;
+  }
+
+  irAPaginaSeleccion(page: number): void {
+    this.paginaActualPorTipo[this.getPaginaKey()] = Math.min(Math.max(page, 1), this.totalPaginasSeleccion);
+  }
+
+  private paginarItems<T>(items: T[]): T[] {
+    const start = (this.paginaActualSeleccion - 1) * this.tamanoPaginaSeleccion;
+    return items.slice(start, start + this.tamanoPaginaSeleccion);
   }
 
 onSubmitActividad() {
@@ -224,35 +301,41 @@ onSubmitActividad() {
       Swal.fire('error' , 'Debe escoger minimo un cliente al cual aplicarle el descuento' , 'info')
           return;} 
 
-          this.actividadService.createDescuentoActividad(this.actividadForm.value).subscribe({next:(response:any) => {
+          this.actividadService.createDescuentoActividad(this.actividadForm.value).subscribe({next:(response:ApiResponse<GenericMutationPayload>) => {
       CustomConsole.log('Descuento actividad creado:', response);
-      if(response.error == 'ok'){
+      if(response.ok){
         if(this.showprd ) this.getTmpProductos()
         if( this.showcat ) this.getTmpCategorias()
         if( this.showmar  ) this.getTmpMarcas()
-        if( this.showcli ) this.getTmpClientes() 
+        if( this.showcli ) this.getTmpClientes()
+        Swal.fire('Actividad creada con exito', '', 'success');
+        this.router.navigate(['../listar'], { relativeTo: this.route });
       } },error:error=>Swal.fire(error.error.error) }   );
   }
 }
 
 getTmpCategorias(){ 
-  this.actividadService.getCategoriaActividadTmp().subscribe({next : (value:categoriaRequest)=>{
-    this.categorias = value.data??[]
+  this.actividadService.getCategoriaActividadTmp().subscribe({next : (value:ApiResponse<GenericRecordsPayload<CategoriasModel>>)=>{
+    this.categorias = value.data.records??[]
+    this.paginaActualPorTipo.CAT = 1;
   }})
  }
  getTmpMarcas(){ 
-  this.actividadService.getMarcaActividadTmp().subscribe({next : (value:marcaRequest)=>{
-    this.marcas = value.data??[]
+  this.actividadService.getMarcaActividadTmp().subscribe({next : (value:ApiResponse<GenericRecordsPayload<MarcasModel>>)=>{
+    this.marcas = value.data.records??[]
+    this.paginaActualPorTipo.BRD = 1;
   }})
  }
  getTmpClientes(){ 
-  this.actividadService.getClienteActividadTmp().subscribe({next : (value:clienteRequest)=>{
-    this.clientes = value.data??[]
+  this.actividadService.getClienteActividadTmp().subscribe({next : (value:ApiResponse<GenericRecordsPayload<ClientesModel>>)=>{
+    this.clientes = value.data.records??[]
+    this.paginaActualPorTipo.CLI = 1;
   }})
  }
  getTmpProductos(){ 
-  this.actividadService.getProductosActividadTmp().subscribe({next : (value:ProductoRequest)=>{
-    this.productos = value.data??[]
+  this.actividadService.getProductosActividadTmp().subscribe({next : (value:ApiResponse<GenericRecordsPayload<ProductoModel>>)=>{
+    this.productos = value.data.records??[]
+    this.paginaActualPorTipo.PRD = 1;
   }})
  }
 

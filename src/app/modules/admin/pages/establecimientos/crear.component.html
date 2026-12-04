@@ -1,9 +1,18 @@
-<div class="container-fluid contenedor" style="overflow-y: auto;width: 100%; height: 92%;">
-    <div class="row">
-        <div class="col-sm-12">
-            <h2 class="centrado">Creación de Establecimientos</h2>
+<div class="container-fluid contenedor establecimiento-form__container" style="overflow-y: auto;width: 100%; height: 92%;">
+    <div class="establecimiento-form__header app-panel">
+        <div>
+            <span class="app-badge">Establecimientos</span>
+            <h2 class="app-title">{{ isEditing ? 'Actualizar establecimiento' : 'Crear establecimiento' }}</h2>
+            <p class="establecimiento-form__description">
+                {{ isEditing ? 'Edita la configuracion del establecimiento seleccionado y guarda para volver al listado.' : 'Completa los datos del nuevo establecimiento y guarda para volver al listado.' }}
+            </p>
         </div>
+        <button type="button" class="app-chip-button" (click)="volverAlListado()">
+            <i class="bi bi-arrow-left"></i>
+            Volver al listado
+        </button>
     </div>
+    <section class="app-panel establecimiento-form__body">
     <div class="row">
         <div class="col-sm-2">&nbsp;</div> 
         <div class="col-sm-2"><span>Nombre</span>
@@ -68,12 +77,12 @@
         <div class="col-sm-3"><span>Descripción</span>
             <textarea [(ngModel)]="newEsta.descripcion" class="form-control" placeholder="Descripcion..."></textarea>
         </div>
-        <div class="col-sm-3 justify-content-center">
+        <div class="col-sm-3 justify-content-center establecimiento-form__actions">
             <button class="btn btn-outline-primary" role="button" (click)='guardarCaja()'>
                 <i class="bi bi-save"></i> Guardar
             </button>
             <button class="btn btn-outline-danger" role="button" (click)='Cancelar()'>
-                <i class="bi bi-trash"></i> Cancelar
+                <i class="bi bi-trash"></i> Limpiar
             </button>
         </div>
     </div>
@@ -218,33 +227,5 @@
     </div>
  </div>
     
-  
-    <hr>
-    <br>
-    <div class="row">
-        <div class="col-sm-12">
-            <table class="table" *ngIf="establecimientos.length > 0">
-                <tr>
-                    <th>Nombre</th> 
-                    <th>Tipo</th> 
-                    <th>loc. estock</th> 
-                    <th>Fecha estado</th>
-                    <th>Usuario Estado</th>
-                    <th>estado</th>
-                    <th>opcion</th>
-                </tr>
-                <tr *ngFor="let establ of establecimientos" title ="{{establ.descripcion }}">
-                    <td>{{establ.nombre}}</td> 
-                    <td>{{establ.nombreTipo}}</td> 
-                    <td>{{establ.NameBodegaStock}}</td> 
-                    <td>{{establ.fecha_creacion | date: 'MMMM d, y, h:mm:ss'}}</td>
-                    <td>{{establ.nombreUsuario}}</td>
-                    <td>{{establ.nombreEstado}}</td>
-                    <td>
-                        <i class="bi bi-pencil-fill boton_activo" (click)="setActualizaCaja(establ)"></i>
-                    </td>
-                </tr>
-            </table>
-        </div>
-    </div>
+    </section>
 </div>

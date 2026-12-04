@@ -14,16 +14,19 @@ import { Establecimientos } from '../interfaces/establecimientos.interface';
 import { Contador } from '../interfaces/contador';
 import { MediosDePagoModel } from '../models/ventas/medios-de-pago.model';
 import { DocpagosModel } from '../models/ventas/pagos.model';
+import { BodegasModule } from '../models/bodegas/bodegas.module';
 import { BehaviorSubject, map, Observable } from 'rxjs';
-import { cajaRequest, DocumentoCierreRequest, establecimientosRequest } from '../interfaces/producto-request';
+import { DocumentoCierreRequest } from '../interfaces/producto-request';
 import { DocumentosModel } from '../models/ventas/documento.model';
 import { ConfigService } from './config.service';
 import { ApiResponse } from '../interfaces/api-response.interface';
+import { TipoDocumento } from '../interfaces/tipo-documento';
 import {
     CarwashBoxSummaryData,
     CarwashCloseBoxData,
     CarwashOpenBoxData,
 } from '../interfaces/carwash-response.interface';
+import { GenericMultiRecordsPayload, GenericMutationPayload, GenericRecordsPayload } from '../interfaces/generic-response.interface';
 
 
 @Injectable({
@@ -54,8 +57,7 @@ constructor(private http: HttpClient ,private configService :ConfigService,
                      "_valorIngresar" : valorIngresar
                     };
         return this.http
-          .post<ApiResponse<CarwashOpenBoxData>>(this.configService.url.action , datos, httpOptions())
-          .pipe(map((response) => response.data));
+          .post<ApiResponse<CarwashOpenBoxData>>(this.configService.url.action , datos, httpOptions());
     }
 
     
@@ -64,33 +66,31 @@ constructor(private http: HttpClient ,private configService :ConfigService,
                      "_parametro" : {"idCaja" : caja.id }  
                     };
         return this.http
-          .post<ApiResponse<CarwashBoxSummaryData>>(this.configService.url.action , datos, httpOptions())
-          .pipe(map((response) => response.data));
+          .post<ApiResponse<CarwashBoxSummaryData>>(this.configService.url.action , datos, httpOptions());
     }
     cerrarCaja(caja : cajaModel){
         let datos = {"action": actions.actionCerarCaja ,
                      "_parametro" : {"idCaja" : caja.id } 
                     };
         return this.http
-          .post<ApiResponse<CarwashCloseBoxData>>(this.configService.url.actionVentas , datos, httpOptions())
-          .pipe(map((response) => response.data));
+          .post<ApiResponse<CarwashCloseBoxData>>(this.configService.url.actionVentas , datos, httpOptions());
     }
 
-    getCuentasContablesEstablecimientoUsuario():Observable<cajaRequest>{
+    getCuentasContablesEstablecimientoUsuario():Observable<ApiResponse<{ records: cajaModel[]; count: number }>>{
        
         let datos = {"action": actions.actionSelectPorUsuario ,
             "_tabla" : vistas.cajasActivas,
             "_columnaUsuario": 'usuarioEstadoCaja'  
            };
-return this.http.post<cajaRequest>(this.configService.url.action , datos, httpOptions()) ;
+return this.http
+  .post<ApiResponse<{ records: cajaModel[]; count: number }>>(this.configService.url.action , datos, httpOptions()) ;
     }
  cerrarCajaParcial(caja : cajaModel){
         let datos = {"action": actions.actionCerarCajaParcial ,
                      "_parametro" : {"idCaja" : caja.id } 
                     };
         return this.http
-          .post<ApiResponse<CarwashCloseBoxData>>(this.configService.url.actionVentas , datos, httpOptions())
-          .pipe(map((response) => response.data));
+          .post<ApiResponse<CarwashCloseBoxData>>(this.configService.url.actionVentas , datos, httpOptions());
     }
 
     getErrorMessage(error: any): string {
@@ -104,23 +104,23 @@ return this.http.post<cajaRequest>(this.configService.url.action , datos, httpOp
         return apiMessage || fallbackMessage || textMessage || 'Error inesperado';
     }
     
-    getTiposDocumentosConContadores(){
+    getTiposDocumentosConContadores():Observable<ApiResponse<GenericRecordsPayload<TipoDocumento>>>{
         let datos = {"action": actions.actionSelect ,
                      "_tabla" : vistas.tipos_documentos_con_cont,
                      "_where" : [{columna : 'estado' , tipocomp : '=' , dato : 1}]
                     };
-        return this.http.post(this.configService.url.action , datos, httpOptions()) ;
+        return this.http.post<ApiResponse<GenericRecordsPayload<TipoDocumento>>>(this.configService.url.action , datos, httpOptions()) ;
     }
 
-    getEstablecimientos():Observable<establecimientosRequest>{
+    getEstablecimientos():Observable<ApiResponse<GenericRecordsPayload<establecimientoModel>>>{
         let datos = {"action": actions.actionSelect ,
                      "_tabla" : vistas.establecimiento,
                      "_where" : [{columna : 'estado' , tipocomp : '=' , dato : 1}]
                     };
-        return this.http.post<establecimientosRequest>(this.configService.url.action , datos, httpOptions()) ;
+        return this.http.post<ApiResponse<GenericRecordsPayload<establecimientoModel>>>(this.configService.url.action , datos, httpOptions()) ;
     }
 
-     getEstablecimientosCompras():Observable<establecimientosRequest>{
+     getEstablecimientosCompras():Observable<ApiResponse<GenericRecordsPayload<establecimientoModel>>>{
         let datos = {"action": actions.actionSelect ,
                      "_tabla" : vistas.establecimiento,
                      "_where" : [{columna : 'estado' , tipocomp : '=' , dato : 1},
@@ -130,38 +130,38 @@ return this.http.post<cajaRequest>(this.configService.url.action , datos, httpOp
 {columna : 'idRetefuenteCompra ' , tipocomp : '>' , dato : 0} ,
 {columna : 'idBodegaStock' , tipocomp : '>' , dato : 0} ]
                     };
-        return this.http.post<establecimientosRequest>(this.configService.url.action , datos, httpOptions()) ;
+        return this.http.post<ApiResponse<GenericRecordsPayload<establecimientoModel>>>(this.configService.url.action , datos, httpOptions()) ;
     }
 
-    getAllEstablecimientos():Observable<establecimientosRequest>{
+    getAllEstablecimientos():Observable<ApiResponse<GenericRecordsPayload<establecimientoModel>>>{
         let datos = {"action": actions.actionSelect ,
                      "_tabla" : vistas.establecimiento
                     };
-        return this.http.post<establecimientosRequest>(this.configService.url.action , datos, httpOptions()) ;
+        return this.http.post<ApiResponse<GenericRecordsPayload<establecimientoModel>>>(this.configService.url.action , datos, httpOptions()) ;
     }
     
     getAllTiposEstablecimientos(){
         let datos = {"action": actions.actionSelect ,
                      "_tabla" : vistas.tipo_establecimiento 
                     };
-        return this.http.post(this.configService.url.action , datos, httpOptions()) ;
+        return this.http.post<ApiResponse<GenericRecordsPayload<TiposEstablecimientosModel>>>(this.configService.url.action , datos, httpOptions()) ;
     }
 
     getLocacionesExternas(){
         let datos = {"action": actions.actionBuscarLocacionesExternas  };
-        return this.http.post(this.configService.url.action , datos, httpOptions()) ;
+        return this.http.post<ApiResponse<{ locations: unknown[]; count: number }>>(this.configService.url.action , datos, httpOptions()) ;
     }
     getLocacionesPrincipales(){
         let datos = {"action": actions.actionBuscarLocacionesExternas  ,
         "_principal" : true
                     };
-        return this.http.post(this.configService.url.action , datos, httpOptions()) ;
+        return this.http.post<ApiResponse<{ locations: unknown[]; count: number }>>(this.configService.url.action , datos, httpOptions()) ;
     }
     getLocacionesVirtuales(){
         let datos = {"action": actions.actionBuscarLocacionesExternas  ,
         "_virtual" : true
                     };
-        return this.http.post(this.configService.url.action , datos, httpOptions()) ;
+        return this.http.post<ApiResponse<{ locations: unknown[]; count: number }>>(this.configService.url.action , datos, httpOptions()) ;
     }
 
 
@@ -172,27 +172,29 @@ return this.http.post<cajaRequest>(this.configService.url.action , datos, httpOp
                         "_obj": ['obj'],
                         "_where" : [{columna : 'estado' , tipocomp : '=' , dato : 1}]
                        };
-           return this.http.post(this.configService.url.action , datos, httpOptions()) ;
+           return this.http
+             .post<ApiResponse<GenericRecordsPayload<BodegasModule>>>(this.configService.url.action , datos, httpOptions())
+             .pipe(map((response) => this.normalizeWrappedRecords(response))) ;
     }
     getLocacionesFisicas(){
         let datos = {"action": actions.actionBuscarLocacionesExternas  ,
         "_fisicas" : true
                     };
-        return this.http.post(this.configService.url.action , datos, httpOptions()) ;
+        return this.http.post<ApiResponse<{ locations: unknown[]; count: number }>>(this.configService.url.action , datos, httpOptions()) ;
     }
     getLocacionesExistencias(id:number){
         let datos = {"action": actions.actionBuscarLocacionesExternas  ,
         "_principal" : false,"_fisicas" : false,"_existencia" : true,
              "_id_principal" : id
              };
-        return this.http.post(this.configService.url.action , datos, httpOptions()) ;
+        return this.http.post<ApiResponse<{ locations: unknown[]; count: number }>>(this.configService.url.action , datos, httpOptions()) ;
     }
     getLocacionesSecundarias(id:number){
         let datos = {"action": actions.actionBuscarLocacionesExternas  ,
         "_principal" : false,"_fisicas" : false,
              "_id_principal" : id
              };
-        return this.http.post(this.configService.url.action , datos, httpOptions()) ;
+        return this.http.post<ApiResponse<{ locations: unknown[]; count: number }>>(this.configService.url.action , datos, httpOptions()) ;
     }
     getTiposEstablecimientos(){
         let datos = {"action": actions.actionSelect ,
@@ -200,27 +202,27 @@ return this.http.post<cajaRequest>(this.configService.url.action , datos, httpOp
                      "_where" : [{columna : 'estado' , tipocomp : '=' , dato : 1}]
                     };
                     
-        return this.http.post(this.configService.url.action , datos, httpOptions()) ;
+        return this.http.post<ApiResponse<GenericRecordsPayload<TiposEstablecimientosModel>>>(this.configService.url.action , datos, httpOptions()) ;
     }
-    getCaja(id:number):Observable<cajaRequest>{
+    getCaja(id:number):Observable<ApiResponse<GenericRecordsPayload<cajaModel>>>{
         let datos = {"action": actions.actionSelect ,
                      "_tabla" : vistas.cajas , 
                      "_where" : [{columna : 'id' , tipocomp : '=' , dato : id}]
                     }; 
-                    return this.http.post<cajaRequest>(this.configService.url.action , datos, httpOptions()) ;
+                    return this.http.post<ApiResponse<GenericRecordsPayload<cajaModel>>>(this.configService.url.action , datos, httpOptions()) ;
     }
-    getCajas():Observable<cajaRequest>{
+    getCajas():Observable<ApiResponse<GenericRecordsPayload<cajaModel>>>{
         let datos = {"action": actions.actionSelect ,
                      "_tabla" : vistas.cajas
                     }; 
-        return this.http.post<cajaRequest>(this.configService.url.action , datos, httpOptions()) ;
+        return this.http.post<ApiResponse<GenericRecordsPayload<cajaModel>>>(this.configService.url.action , datos, httpOptions()) ;
     } 
-    getCajasTraslados():Observable<cajaRequest>{
+    getCajasTraslados():Observable<ApiResponse<GenericRecordsPayload<cajaModel>>>{
         let datos = {"action": actions.actionSelect ,
                      "_tabla" : vistas.cajas,
                      "_where" : [{columna : 'cuentaContableEfectivo' , tipocomp : '>' , dato : 0}]
                     }; 
-        return this.http.post<cajaRequest>(this.configService.url.action , datos, httpOptions()) ;
+        return this.http.post<ApiResponse<GenericRecordsPayload<cajaModel>>>(this.configService.url.action , datos, httpOptions()) ;
     } 
     getMediosCajaActiva(){
         let datos = {"action": actions.actionSelectPorUsuario ,
@@ -228,13 +230,13 @@ return this.http.post<cajaRequest>(this.configService.url.action , datos, httpOp
                      "_columnaUsuario": 'usuarioCaja' , 
                      "_orderBy" : [['nombre', 'DESC']]
                     }; 
-        return this.http.post(this.configService.url.action , datos, httpOptions()) ;
+        return this.http.post<ApiResponse<GenericRecordsPayload<unknown>>>(this.configService.url.action , datos, httpOptions()) ;
     } 
     getMedios(){
         let datos = {"action": actions.actionSelect ,
                      "_tabla" : vistas.medios
                     }; 
-        return this.http.post(this.configService.url.action , datos, httpOptions()) ;
+        return this.http.post<ApiResponse<GenericRecordsPayload<MediosDePagoModel>>>(this.configService.url.action , datos, httpOptions()) ;
     } 
 
     getMediosByEstablecimiento( idEsta : number){
@@ -246,64 +248,70 @@ return this.http.post<cajaRequest>(this.configService.url.action , datos, httpOp
 
                       ]
                     }; 
-        return this.http.post(this.configService.url.action , datos, httpOptions()) ;
+        return this.http.post<ApiResponse<GenericRecordsPayload<MediosDePagoModel>>>(this.configService.url.action , datos, httpOptions()) ;
     } 
     getContadores(){
         let datos = {"action": actions.actionSelect ,
                      "_tabla" : vistas.contadores
                     }; 
-        return this.http.post(this.configService.url.action , datos, httpOptions()) ;
+        return this.http.post<ApiResponse<GenericRecordsPayload<Contador>>>(this.configService.url.action , datos, httpOptions()) ;
     } 
 
 
 
   
-    getCajasActivasUsuarioActivo():Observable<cajaRequest>{ 
+    getCajasActivasUsuarioActivo():Observable<ApiResponse<{ records: cajaModel[]; count: number }>>{ 
         let datos = {"action": actions.actionSelectPorUsuario ,
             "_tabla" : vistas.cajasActivas,
             "_columnaUsuario": 'usuarioEstadoCaja' 
            }; 
-     return this.http.post<cajaRequest>(this.configService.url.action , datos, httpOptions()) ;
+     return this.http
+       .post<ApiResponse<{ records: cajaModel[]; count: number }>>(this.configService.url.action , datos, httpOptions()) ;
     } 
     
-    getCajasActivas():Observable<cajaRequest>{
+    getCajasActivas():Observable<ApiResponse<{ records: cajaModel[]; count: number }>>{
         let datos = {"action": actions.actionSelect ,
                      "_tabla" : vistas.cajasActivas                    
                     }; 
-        return this.http.post<cajaRequest>(this.configService.url.action , datos, httpOptions()) ;
+        return this.http
+          .post<ApiResponse<{ records: cajaModel[]; count: number }>>(this.configService.url.action , datos, httpOptions());
     } 
     
  
-    getCajasActivasYparametros(){
+    getCajasActivasYparametros():Observable<ApiResponse<GenericMultiRecordsPayload<unknown>>>{
         let datos = {"action": actions.actionSelects  ,
                     // "_tabla" : vistas.cajasActivas       
                      "_tablas" : [vistas.cajasActivas , TABLA.PARAMETROS]             
                     }; 
-        return this.http.post(this.configService.url.action , datos, httpOptions()) ;
+        return this.http
+          .post<ApiResponse<GenericMultiRecordsPayload<unknown>>>(this.configService.url.action , datos, httpOptions());
     } 
     
-    getCajasUsuario():Observable<cajaRequest>{
+    getCajasUsuario():Observable<ApiResponse<{ records: cajaModel[]; count: number }>>{
         let datos = {"action": actions.actionSelectPorUsuario ,
                      "_tabla" : vistas.cajas_por_usuario,
                      "_columnaUsuario": 'idUsuario',
                      "_where" : [{columna : 'estadoGeneral' , tipocomp : '=' , dato : 1}]
                     }; 
-        return this.http.post<cajaRequest>(this.configService.url.action , datos, httpOptions()) ;
+        return this.http
+          .post<ApiResponse<{ records: cajaModel[]; count: number }>>(this.configService.url.action , datos, httpOptions());
     } 
     
-    getCajasUsuarioActivas():Observable<cajaRequest>{
+    getCajasUsuarioActivas():Observable<ApiResponse<{ records: cajaModel[]; count: number }>>{
         let datos = {"action": actions.actionSelect ,
                      "_tabla" : vistas.cajas_por_usuario, 
                      "_where" : [{columna : 'estadoGeneral' , tipocomp : '=' , dato : 1}]
                     }; 
-        return this.http.post<cajaRequest>(this.configService.url.action , datos, httpOptions()) ;
+        return this.http
+          .post<ApiResponse<{ records: cajaModel[]; count: number }>>(this.configService.url.action , datos, httpOptions());
     } 
 
-    getCajasPorUsuario(usuario:number){
+    getCajasPorUsuario(usuario:number):Observable<ApiResponse<{ boxes: cajaModel[]; count: number }>>{
         let datos = {"action": actions.actionSelCajaXuser ,
                      "_usuario" :usuario
                     }; 
-        return this.http.post(this.configService.url.action , datos, httpOptions()) ;
+        return this.http
+          .post<ApiResponse<{ boxes: cajaModel[]; count: number }>>(this.configService.url.action , datos, httpOptions());
     } 
 
     setPagoDocumento(idDocumento:number , pagos:DocpagosModel[] ){
@@ -339,13 +347,25 @@ return this.http.post<cajaRequest>(this.configService.url.action , datos, httpOp
          "_pagos" : pagos , _numCuotas , _numDiasCuotas , _remision : (origen == 'remision')?true:undefined 
        }; 
         return this.http.post<DocumentoCierreRequest>(this.urlVentas  , datos, httpOptions()) ;
+    } 
+
+    private normalizeWrappedRecords<T>(response: ApiResponse<GenericRecordsPayload<T>>): ApiResponse<GenericRecordsPayload<T>> {
+        return {
+            ...response,
+            data: {
+                ...response.data,
+                records: (response.data.records ?? []).map((item: any) => item?.obj ?? item),
+                count: response.data.count ?? 0,
+            },
+        };
     }
-    setCajasAUsuarios(idUsuario:number , cajas:number[] ){
+    setCajasAUsuarios(idUsuario:number , cajas:number[] ):Observable<ApiResponse<{ message: string; assignedBoxIds: number[]; inserted: number; deleted: number }>>{
         let datos = {"action": actions.actionAsignarCajas ,
         "_idUsuario" : idUsuario, 
          "_cajas" : cajas
        }; 
-        return this.http.post(this.configService.url.action , datos, httpOptions()) ;
+        return this.http
+          .post<ApiResponse<{ message: string; assignedBoxIds: number[]; inserted: number; deleted: number }>>(this.configService.url.action , datos, httpOptions());
     }
     setCaja(caja:cajaModel){
         let datos ;
@@ -386,37 +406,58 @@ return this.http.post<cajaRequest>(this.configService.url.action , datos, httpOp
             "_arraydatos" : arraydatos
            };
         }  
-        return this.http.post(this.configService.url.action , datos, httpOptions()) ;
+        return this.http.post<ApiResponse<GenericMutationPayload>>(this.configService.url.action , datos, httpOptions()) ;
         
 
         
     }
     setConsecutivo(contador:Contador){
-        let datos ;
-        let reso = (contador.resolucion != undefined)? contador.resolucion: '';
-        let fecha1  = new Date();
-        let fecha2  = new Date()
-        if (reso != ''){
-              fecha1 = contador.fechaInicioResolucion!;
-              fecha2 = contador.fechaFinResolucion!;
+        const reso = contador.resolucion != undefined ? contador.resolucion : '';
+        const fechaInicio = reso !== '' ? contador.fechaInicioResolucion ?? null : null;
+        const fechaFin = reso !== '' ? contador.fechaFinResolucion ?? null : null;
+
+        let datos;
+
+        if ((contador.id ?? 0) > 0) {
+            const where = [{ "columna": "id", "tipocomp": "=", "dato": contador.id }];
+            const arraydatos = {
+                "codContador": contador.codContador,
+                "establecimiento": contador.establecimiento,
+                "tipoContador": contador.tipoContador,
+                "desde": contador.desde,
+                "hasta": contador.hasta,
+                "resolucion": reso,
+                "fechaInicioResolucion": fechaInicio,
+                "fechaFinResolucion": fechaFin,
+            };
+
+            datos = {
+                "action": actions.actionUpdate,
+                "_tabla": TABLA.contador,
+                "_where": where,
+                "_arraydatos": arraydatos
+            };
+        } else {
+            const arraydatos = {
+                "codContador": contador.codContador,
+                "establecimiento": contador.establecimiento,
+                "tipoContador": contador.tipoContador,
+                "desde": contador.desde,
+                "hasta": contador.hasta,
+                "resolucion": reso,
+                "fechaInicio": fechaInicio ?? new Date(),
+                "fechaFin": fechaFin ?? new Date(),
+                "USUARIO_LOGUEADO": '0',
+            };
+
+            datos = {
+                "action": actions.actionProcedure,
+                "_procedure": PROCEDURE.insertaContador,
+                "_arraydatos": arraydatos
+            };
         }
-        let  arraydatos ;  
-            arraydatos =  {  
-            "codContador" : contador.codContador  ,
-            "establecimiento" : contador.establecimiento,
-            "tipoContador" : contador.tipoContador ,
-            "desde" : contador.desde ,
-            "hasta" : contador.hasta ,
-            "resolucion":reso,
-            "fechaInicio":fecha1,
-            "fechaFin":fecha2,
-            "USUARIO_LOGUEADO" : '0',
-        }
-            datos = {"action": actions.actionProcedure ,
-            "_procedure" : PROCEDURE.insertaContador,
-            "_arraydatos" : arraydatos
-           }; 
-        return this.http.post(this.configService.url.action , datos, httpOptions()) ;
+
+        return this.http.post<ApiResponse<GenericMutationPayload>>(this.configService.url.action , datos, httpOptions()) ;
         
 
         
@@ -451,7 +492,7 @@ return this.http.post<cajaRequest>(this.configService.url.action , datos, httpOp
             "_arraydatos" : arraydatos
            };
         }  
-        return this.http.post(this.configService.url.action , datos, httpOptions()) ;
+        return this.http.post<ApiResponse<GenericMutationPayload>>(this.configService.url.action , datos, httpOptions()) ;
         
 
         
@@ -536,7 +577,7 @@ return this.http.post<cajaRequest>(this.configService.url.action , datos, httpOp
         
        // (datos);
        
-        return this.http.post(this.configService.url.action , datos, httpOptions()) ;
+        return this.http.post<ApiResponse<GenericMutationPayload>>(this.configService.url.action , datos, httpOptions()) ;
         
 
         
@@ -566,7 +607,7 @@ setMedioDePago(newMedio:MediosDePagoModel){
     "_tabla" : TABLA.medios, "_where" : where,
     "_arraydatos" : arraydatos
    };
-   return this.http.post(this.configService.url.action , datos, httpOptions()) ;
+   return this.http.post<ApiResponse<GenericMutationPayload>>(this.configService.url.action , datos, httpOptions()) ;
     
 
     
