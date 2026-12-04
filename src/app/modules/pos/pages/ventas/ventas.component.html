@@ -17,10 +17,10 @@
                             #codProd
                             type="text"
                             [(ngModel)]="codigoProducto"
-                            placeholder="Buscar por codigo o barra"
+                            placeholder="Buscar por código o barra"
                             aria-label="Buscar producto"
                         />
-                        <button (click)="buscarProducto()" class="btn ventas-search__button" type="button">
+                        <button (click)="buscarProducto()" class="btn ventas-search__button" type="button" aria-label="Buscar por código">
                             <i class="bi bi-search"></i>
                         </button>
                     </div>
@@ -40,7 +40,7 @@
                         <i class="bi bi-search"></i>
                         Buscar producto
                     </button>
-                    <button type="button" class="btn app-chip-button app-chip-button--soft" title="Mas operaciones" (click)="toggleQuickActions()">
+                    <button type="button" class="btn app-chip-button app-chip-button--soft" title="Más operaciones" [attr.aria-expanded]="showQuickActions" (click)="toggleQuickActions()">
                         <i class="bi bi-grid-3x3-gap"></i>
                         Mas operaciones
                     </button>
@@ -55,7 +55,7 @@
                         <h2 class="ventas-card__title">Operaciones adicionales</h2>
                         <p class="ventas-card__subtitle">Acciones operativas secundarias del documento activo.</p>
                     </div>
-                    <button type="button" class="btn ventas-quick-actions-modal__close" (click)="closeQuickActions()">
+                    <button type="button" class="btn ventas-quick-actions-modal__close" aria-label="Cerrar operaciones adicionales" (click)="closeQuickActions()">
                         <i class="bi bi-x-lg"></i>
                     </button>
                 </div>
