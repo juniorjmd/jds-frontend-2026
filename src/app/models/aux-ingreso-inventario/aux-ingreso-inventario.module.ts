@@ -21,6 +21,7 @@ export class AuxIngresoInventarioModule extends ModelBase{
     @Inject(String) public  nombreProducto ?:string ,
     @Inject(String) public  nombreBodega ?:string ,
     @Inject(String) public  referencia ?:string , 
+    @Inject(Number) public  tipoInventario ?:number ,
 
 
   ){

@@ -42,4 +42,14 @@
     <div class="compras-list-page__empty" *ngIf="documentos && documentos.length === 0">
             <p>No se encontraron compras.</p>
     </div>
+
+    <nav *ngIf="pageIndex > 0 || hasNextPage" class="d-flex align-items-center justify-content-center gap-2 mt-3" aria-label="Paginación de compras">
+        <button type="button" class="btn btn-outline-secondary btn-sm" [disabled]="loadingDocuments || pageIndex === 0" (click)="previousPage()">
+            Anterior
+        </button>
+        <span>Página {{pageIndex + 1}}</span>
+        <button type="button" class="btn btn-outline-secondary btn-sm" [disabled]="loadingDocuments || !hasNextPage" (click)="nextPage()">
+            Siguiente
+        </button>
+    </nav>
 </section>

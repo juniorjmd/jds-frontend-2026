@@ -55,8 +55,8 @@ describe('VehiculosService', () => {
     const req = httpMock.expectOne('/action');
     expect(req.request.method).toBe('POST');
     expect(req.request.body.action).toBe('DATABASE_GENERIC_CONTRUCT_INSERT_SELECT');
-    expect(req.request.body._tabla).toBe('vehiculos_servicios_costos');
-    expect(req.request.body._tablaSelect).toBe('vehiculos_tipos');
+    expect(req.request.body._tabla).toBe('inv_mst_servicios_costos');
+    expect(req.request.body._tablaSelect).toBe('inv_mst_tipos_vehiculos');
 
     req.flush({
       ok: true,

@@ -115,12 +115,15 @@ constructor(private http: HttpClient, private loading: loading , private configS
     return this.postObjectRecords<DocumentosModel>(datos);
   }
 
-   getCompras(): Observable<ApiResponse<GenericRecordsPayload<DocumentosModel>>> {
+   getCompras(offset: number = 0, pageSize: number = 25): Observable<ApiResponse<GenericRecordsPayload<DocumentosModel>>> {
     let datos = {
       "action": actions.actionSelect,
       "_tabla": vistas.documentosCompra, 
       "_obj": ['objeto'],
-      "_columnas": ['objeto'] 
+      "_columnas": ['objeto'],
+      "_orderBy": [['orden', 'DESC']],
+      "_limit": pageSize + 1,
+      "_offset": offset
     };
     CustomConsole.log('servicios de usuarios activo - getDocumentoActivo', this.configService.url.action, datos, httpOptions());
     return this.postObjectRecords<DocumentosModel>(datos);

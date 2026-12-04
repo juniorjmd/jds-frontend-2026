@@ -27,6 +27,7 @@ import { GenericMultiRecordsPayload, GenericMutationPayload, GenericRecordsPaylo
 import { PresentacionPrdModel } from '../models/presentacionPrdModel';
 import { PrdExistenciasModule } from '../models/prd-existencias/prd-existencias.module';
 import { CategoriasVendidasModel } from '../models/categorias.model';
+import { WarehouseTransfer, WarehouseTransferFilters, WarehouseTransferPayload } from '../interfaces/warehouse-transfer.interface';
 
 
 @Injectable({
@@ -175,6 +176,12 @@ getProductosExistencia(codPrd:ProductoModel):Observable<ApiResponse<GenericRecor
   CustomConsole.log('servicios getProductosExistencia' ,this.baseUrl, datos, httpOptions());
   return this.http.post<ApiResponse<GenericRecordsPayload<PrdExistenciasModule>>>(this.baseUrl, datos, httpOptions()) ;
 } 
+
+getExistenciasPorId(idProducto: string | number): Observable<ApiResponse<GenericRecordsPayload<PrdExistenciasModule>>> {
+  const where = [{ columna: 'id_producto', tipocomp: '=', dato: idProducto }];
+  const datos = { action: actions.actionSelect, _tabla: vistas.prd_inventario, _where: where };
+  return this.http.post<ApiResponse<GenericRecordsPayload<PrdExistenciasModule>>>(this.baseUrl, datos, httpOptions());
+}
 
 get_producto_simple(): Observable<ApiResponse<GenericRecordsPayload<ProductoModel>>>{ 
   let datos = {"action": actions.actionSelect , "_tabla" : vistas.inv_mst_producto ,  _limit: 300
@@ -325,13 +332,22 @@ getCategorias_marcas():Observable<ApiResponse<GenericMultiRecordsPayload<any>>>{
  
 // #region Métodos con procedimientos genericos en el codigo 
 
-CERRAR_INVENTARIO(bodega:number , nombre:string , desc:string, tipo:number):Observable<ApiResponse<GenericMutationPayload>>{
+CERRAR_INVENTARIO(
+  bodega:number,
+  nombre:string,
+  desc:string,
+  tipo:number,
+  requestId:string,
+  items:AuxIngresoInventarioModule[]
+):Observable<ApiResponse<GenericMutationPayload>>{
   let arraydatos =  {  
      "USUARIO_LOGUEADO" : '0',
      "_BODEGA" :bodega  ,
      "_NOMBRE" : nombre,
      "_DESCRIPCION" : desc,
-     "_tipo_inventario" : tipo
+     "_tipo_inventario" : tipo,
+     "_request_id" : requestId,
+     "_items" : JSON.stringify(items)
     
  }
    let  datos = {"action": actions.actionProcedure ,
@@ -341,6 +357,68 @@ CERRAR_INVENTARIO(bodega:number , nombre:string , desc:string, tipo:number):Obse
    CustomConsole.log('servicios CERRAR_INVENTARIO' ,this.baseUrl, datos, httpOptions());
    return this.http.post<ApiResponse<GenericMutationPayload>>(this.baseUrl, datos, httpOptions()) ;
  } 
+
+ crearBorradorTraslado(payload: WarehouseTransferPayload): Observable<ApiResponse<{ transfer: WarehouseTransfer }>> {
+   return this.http.post<ApiResponse<{ transfer: WarehouseTransfer }>>(
+     this.urlInventario,
+     { action: 'TRASLADO_BODEGAS_BORRADOR', ...payload },
+     httpOptions()
+   );
+ }
+
+ actualizarBorradorTraslado(
+   idTraslado: number,
+   payload: Pick<WarehouseTransferPayload, 'descripcion' | 'observaciones' | 'items'>
+ ): Observable<ApiResponse<{ transfer: WarehouseTransfer }>> {
+   return this.http.post<ApiResponse<{ transfer: WarehouseTransfer }>>(
+     this.urlInventario,
+     { action: 'TRASLADO_BODEGAS_BORRADOR_ACTUALIZAR', id_traslado: idTraslado, ...payload },
+     httpOptions()
+   );
+ }
+
+ despacharTraslado(
+   idTraslado: number,
+   payload: { descripcion: string; observaciones: string; items: Array<{ idProducto: string | number; cantidad: number }> }
+ ): Observable<ApiResponse<{ transfer: WarehouseTransfer }>> {
+   return this.http.post<ApiResponse<{ transfer: WarehouseTransfer }>>(
+     this.urlInventario,
+     { action: 'TRASLADO_BODEGAS_DESPACHAR', id_traslado: idTraslado, ...payload },
+     httpOptions()
+   );
+ }
+
+ recibirTraslado(idTraslado: number, observaciones = ''): Observable<ApiResponse<{ transfer: WarehouseTransfer }>> {
+   return this.http.post<ApiResponse<{ transfer: WarehouseTransfer }>>(
+     this.urlInventario,
+     { action: 'TRASLADO_BODEGAS_RECIBIR', id_traslado: idTraslado, observaciones },
+     httpOptions()
+   );
+ }
+
+ cancelarTraslado(idTraslado: number, observaciones = ''): Observable<ApiResponse<{ transfer: WarehouseTransfer }>> {
+   return this.http.post<ApiResponse<{ transfer: WarehouseTransfer }>>(
+     this.urlInventario,
+     { action: 'TRASLADO_BODEGAS_CANCELAR', id_traslado: idTraslado, observaciones },
+     httpOptions()
+   );
+ }
+
+ getTraslados(filters: Partial<WarehouseTransferFilters> = {}): Observable<ApiResponse<{ transfers: WarehouseTransfer[]; count: number }>> {
+   return this.http.post<ApiResponse<{ transfers: WarehouseTransfer[]; count: number }>>(
+     this.urlInventario,
+     { action: 'TRASLADOS_BODEGAS_HISTORIAL', ...filters },
+     httpOptions()
+   );
+ }
+
+ getTraslado(idTraslado: number): Observable<ApiResponse<{ transfer: WarehouseTransfer }>> {
+   return this.http.post<ApiResponse<{ transfer: WarehouseTransfer }>>(
+     this.urlInventario,
+     { action: 'TRASLADOS_BODEGAS_DETALLE', id_traslado: idTraslado },
+     httpOptions()
+   );
+ }
 
 /*buscar producto por codigo de barra validando la existencia */
 

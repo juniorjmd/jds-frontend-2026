@@ -17,6 +17,11 @@ import { GenericRecordsPayload } from 'src/app/interfaces/generic-response.inter
 export class ListarComprasComponent implements OnInit {
   codFactura:string; 
   documentos : DevolucionModel[] = [];
+  readonly pageSize = 25;
+  pageIndex = 0;
+  hasNextPage = false;
+  loadingDocuments = false;
+
   constructor(  private inicioService:DatosInicialesService,private serviceCaja:cajasServices,
     private documentoService : DocumentoService ) {
        this.codFactura = '';
@@ -102,20 +107,37 @@ export class ListarComprasComponent implements OnInit {
   } 
 
   getDocumentos(){
-  
-    this.documentoService.getCompras( ).subscribe({next:
+    this.loadingDocuments = true;
+    this.documentoService.getCompras(this.pageIndex * this.pageSize, this.pageSize).subscribe({next:
       (datos:ApiResponse<GenericRecordsPayload<DocumentosModel>>)=>{
-         this.documentos = []; 
-         CustomConsole.log('getDocumentos', datos.data.count , 'datos', datos );
-         
-    if (datos.ok && datos.data.count > 0 ){ 
-      this.documentos = datos.data.records as DevolucionModel[];
-   } 
+    const records = datos.ok ? (datos.data?.records ?? []) : [];
+    this.documentos = records.slice(0, this.pageSize) as DevolucionModel[];
+    this.hasNextPage = records.length > this.pageSize;
+    this.loadingDocuments = false;
+    CustomConsole.log('getDocumentos', datos.data?.count ?? 0, 'datos', datos);
   } ,error:
   (error: any) =>{
-    alert(JSON.stringify(error ));
-  
+    this.loadingDocuments = false;
+    alert(JSON.stringify(error));
   }});
+  }
+
+  previousPage(): void {
+    if (this.loadingDocuments || this.pageIndex === 0) {
+  return;
+    }
+
+    this.pageIndex--;
+    this.getDocumentos();
+  }
+
+  nextPage(): void {
+    if (this.loadingDocuments || !this.hasNextPage) {
+  return;
+    }
+
+    this.pageIndex++;
+    this.getDocumentos();
   }
 
 }

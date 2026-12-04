@@ -4,6 +4,8 @@ import { TestBed } from '@angular/core/testing';
 import { DocumentoService } from './documento.service';
 import { ConfigService } from './config.service';
 import { loading } from '../models/app.loading';
+import { actions } from '../models/app.db.actions';
+import { vistas } from '../models/app.db.view';
 
 describe('DocumentoService', () => {
   let service: DocumentoService;
@@ -67,6 +69,24 @@ describe('DocumentoService', () => {
     expect(actualResponse.ok).toBeTrue();
     expect(actualResponse.data.count).toBe(1);
     expect(actualResponse.data.records[0].orden).toBe(99);
+  });
+
+  it('should request a deterministically ordered page of purchase documents', () => {
+    service.getCompras(50, 25).subscribe();
+
+    const req = httpMock.expectOne('/action');
+    expect(req.request.method).toBe('POST');
+    expect(req.request.body).toEqual({
+      action: actions.actionSelect,
+      _tabla: vistas.documentosCompra,
+      _obj: ['objeto'],
+      _columnas: ['objeto'],
+      _orderBy: [['orden', 'DESC']],
+      _limit: 26,
+      _offset: 50
+    });
+
+    req.flush({ ok: true, data: { records: [], count: 0 }, error: null });
   });
 
   it('should return standard create document payload from backend', () => {
