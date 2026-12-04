@@ -1,25 +1,30 @@
 /* You can add global styles to this file, and also import other style files */
 :root {
-    --app-bg: #edf1f4;
-    --app-bg-soft: #f5f7f9;
+    --app-bg: #f0fdfa;
+    --app-nav: #134e4a;
+    --app-highlight: #0d9488;
+    --app-success: #15803d;
+    --app-warning: #92400e;
+    --app-focus: #0f766e;
+    --app-bg-soft: #f5faf9;
     --app-surface: rgba(255, 255, 255, 0.86);
     --app-surface-strong: #ffffff;
-    --app-border: rgba(54, 44, 38, 0.14);
-    --app-text: #25313f;
-    --app-text-soft: #6b7280;
-    --app-primary: #8f4f2f;
-    --app-primary-strong: #6f3a1d;
-    --app-secondary: #d8c1a8;
-    --app-accent: #1f6c63;
-    --app-danger: #b54646;
-    --app-shadow-lg: 0 24px 64px rgba(42, 28, 20, 0.12);
-    --app-shadow-md: 0 12px 30px rgba(42, 28, 20, 0.1);
-    --app-shadow-sm: 0 6px 18px rgba(42, 28, 20, 0.08);
+    --app-border: rgba(15, 118, 110, 0.14);
+    --app-text: #0f172a;
+    --app-text-soft: #475569;
+    --app-primary: #0f766e;
+    --app-primary-strong: #115e59;
+    --app-secondary: #ccfbf1;
+    --app-accent: #0f766e;
+    --app-danger: #b91c1c;
+    --app-shadow-lg: 0 24px 64px rgba(15, 23, 42, 0.12);
+    --app-shadow-md: 0 12px 30px rgba(15, 23, 42, 0.1);
+    --app-shadow-sm: 0 6px 18px rgba(15, 23, 42, 0.08);
     --app-radius-xl: 18px;
     --app-radius-lg: 14px;
     --app-radius-md: 10px;
     --app-radius-sm: 8px;
-    --app-font-heading: "Trebuchet MS", "Segoe UI", sans-serif;
+    --app-font-heading: "Segoe UI", system-ui, sans-serif;
     --app-font-body: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
@@ -29,7 +34,7 @@ body {
 }
 
 body {
-    background: #edf1f4;
+    background: var(--app-bg);
     color: var(--app-text);
     font-family: var(--app-font-body);
 }
@@ -202,15 +207,15 @@ margin-right: auto;
 .app-panel {
     background: rgba(255, 255, 255, 0.78);
     backdrop-filter: blur(8px);
-    border: 1px solid rgba(54, 44, 38, 0.08);
+    border: 1px solid rgba(15, 118, 110, 0.08);
     border-radius: var(--app-radius-lg);
-    box-shadow: 0 4px 16px rgba(42, 28, 20, 0.05);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
 }
 
 .app-input,
 .app-select {
     background: rgba(255, 255, 255, 0.92) !important;
-    border: 1px solid rgba(84, 65, 55, 0.14) !important;
+    border: 1px solid rgba(100, 116, 139, 0.14) !important;
     border-radius: var(--app-radius-md) !important;
     min-height: 46px;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
@@ -218,8 +223,8 @@ margin-right: auto;
 
 .app-input:focus,
 .app-select:focus {
-    border-color: rgba(143, 79, 47, 0.4) !important;
-    box-shadow: 0 0 0 4px rgba(143, 79, 47, 0.12) !important;
+    border-color: rgba(15, 118, 110, 0.4) !important;
+    box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.12) !important;
 }
 
 .app-btn-primary {
@@ -229,12 +234,12 @@ margin-right: auto;
     border-radius: 999px !important;
     font-weight: 600 !important;
     min-height: 46px;
-    box-shadow: 0 14px 30px rgba(111, 58, 29, 0.25);
+    box-shadow: 0 14px 30px rgba(15, 118, 110, 0.25);
 }
 
 .app-btn-primary:hover,
 .app-btn-primary:focus {
-    background: linear-gradient(135deg, #9e5a38, #6a3418);
+    background: linear-gradient(135deg, #0f766e, #115e59);
 }
 
 .app-btn-ghost {
@@ -250,7 +255,7 @@ margin-right: auto;
     gap: 0.45rem;
     padding: 0.35rem 0.8rem;
     border-radius: 999px;
-    background: rgba(31, 108, 99, 0.1);
+    background: rgba(15, 118, 110, 0.1);
     color: var(--app-accent);
     font-size: 0.82rem;
     font-weight: 700;
@@ -288,9 +293,9 @@ margin-right: auto;
     gap: 1rem;
     padding: 1.15rem;
     border-radius: var(--app-radius-xl);
-    border: 1px solid rgba(54, 44, 38, 0.12);
+    border: 1px solid rgba(15, 118, 110, 0.12);
     background:
-        linear-gradient(135deg, rgba(143, 79, 47, 0.12), rgba(31, 108, 99, 0.06)),
+        linear-gradient(135deg, rgba(15, 118, 110, 0.12), rgba(15, 118, 110, 0.06)),
         rgba(255, 255, 255, 0.82);
     box-shadow: var(--app-shadow-sm);
 }
@@ -343,7 +348,7 @@ margin-right: auto;
     padding: 0.8rem 0.95rem;
     border-radius: 14px;
     background: rgba(255, 255, 255, 0.72);
-    border: 1px solid rgba(54, 44, 38, 0.12);
+    border: 1px solid rgba(15, 118, 110, 0.12);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
@@ -384,16 +389,16 @@ margin-right: auto;
     min-height: 42px;
     padding: 0.6rem 1rem;
     border-radius: 999px;
-    border: 1px solid rgba(54, 44, 38, 0.12);
+    border: 1px solid rgba(15, 118, 110, 0.12);
     background: rgba(255, 255, 255, 0.92);
     color: var(--app-text);
     font-weight: 700;
-    box-shadow: 0 10px 22px rgba(42, 28, 20, 0.06);
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.06);
 }
 
 .app-chip-button:hover,
 .app-chip-button:focus {
-    border-color: rgba(143, 79, 47, 0.22);
+    border-color: rgba(15, 118, 110, 0.22);
     background: rgba(255, 255, 255, 1);
 }
 
@@ -404,13 +409,13 @@ margin-right: auto;
 }
 
 .app-chip-button--accent {
-    background: linear-gradient(135deg, #1f6c63, #19564f);
+    background: linear-gradient(135deg, #0f766e, #134e4a);
     border-color: transparent;
     color: #fff;
 }
 
 .app-chip-button--danger {
-    background: linear-gradient(135deg, #b54646, #963333);
+    background: linear-gradient(135deg, #b91c1c, #991b1b);
     border-color: transparent;
     color: #fff;
 }
@@ -419,7 +424,7 @@ margin-right: auto;
     min-height: 38px;
     padding: 0.48rem 0.9rem;
     background: rgba(255, 255, 255, 0.74);
-    border-color: rgba(54, 44, 38, 0.08);
+    border-color: rgba(15, 118, 110, 0.08);
     box-shadow: none;
     font-size: 0.92rem;
     font-weight: 650;
@@ -434,9 +439,9 @@ margin-right: auto;
 .app-stat-card {
     padding: 1rem;
     border-radius: 16px;
-    border: 1px solid rgba(54, 44, 38, 0.1);
+    border: 1px solid rgba(15, 118, 110, 0.1);
     background: rgba(255, 255, 255, 0.86);
-    box-shadow: 0 12px 24px rgba(42, 28, 20, 0.06);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06);
 }
 
 .app-stat-card__label {
@@ -501,10 +506,10 @@ margin-right: auto;
     justify-content: flex-start;
     align-items: center;
     padding: 0.35rem;
-    border: 1px solid rgba(54, 44, 38, 0.12);
+    border: 1px solid rgba(15, 118, 110, 0.12);
     border-radius: 14px;
     background: rgba(255, 255, 255, 0.72);
-    box-shadow: 0 10px 24px rgba(42, 28, 20, 0.05);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
 }
 
 .module-shell__tab {
@@ -522,15 +527,15 @@ margin-right: auto;
 }
 
 .module-shell__tab:hover {
-    background: rgba(143, 79, 47, 0.08);
+    background: rgba(15, 118, 110, 0.08);
     color: var(--app-primary);
     transform: translateY(-1px);
 }
 
 .module-shell__tab.is-active {
-    background: linear-gradient(135deg, rgba(143, 79, 47, 0.16), rgba(216, 193, 168, 0.32));
+    background: linear-gradient(135deg, rgba(15, 118, 110, 0.16), rgba(204, 251, 241, 0.32));
     color: var(--app-primary-strong);
-    box-shadow: inset 0 0 0 1px rgba(143, 79, 47, 0.18), 0 10px 20px rgba(42, 28, 20, 0.08);
+    box-shadow: inset 0 0 0 1px rgba(15, 118, 110, 0.18), 0 10px 20px rgba(15, 23, 42, 0.08);
 }
 
 .module-shell__content {
@@ -606,11 +611,13 @@ img.nav-avatar {
 }
 
 .o_input:focus {
-    outline: 0px;
+    outline: 2px solid var(--app-focus);
+    outline-offset: 2px;
 }
 
 .o_input_req:focus {
-    outline: 0px;
+    outline: 2px solid var(--app-focus);
+    outline-offset: 2px;
 }
 
 .o_input:focus~.noMostrar {
@@ -636,7 +643,7 @@ img.nav-avatar {
 table.table {
     --bs-table-bg: transparent;
     --bs-table-striped-bg: rgba(148, 163, 184, 0.06);
-    --bs-table-hover-bg: rgba(59, 130, 246, 0.08);
+    --bs-table-hover-bg: rgba(13, 148, 136, 0.08);
     --bs-table-border-color: rgba(148, 163, 184, 0.24);
     width: 100%;
     margin-bottom: 0;
@@ -684,7 +691,7 @@ table.table tbody tr {
 
 .table tbody tr:hover,
 table.table tbody tr:hover {
-    background: rgba(59, 130, 246, 0.05) !important;
+    background: rgba(13, 148, 136, 0.05) !important;
 }
 
 .table td,
@@ -821,7 +828,7 @@ table.table .btn-sm {
 body {
     direction: ltr;
     position: relative;
-    background-color: #edf1f4;
+    background-color: var(--app-bg);
 }
 
 .main_container {
@@ -862,7 +869,7 @@ body {
 
 body {
     margin: 0;
-    font-family: Roboto, "Helvetica Neue", sans-serif;
+    font-family: var(--app-font-body);
 }
 
 
