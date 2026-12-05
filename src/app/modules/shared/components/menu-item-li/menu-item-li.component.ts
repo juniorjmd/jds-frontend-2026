@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { Router } from '@angular/router';
 import { RecursoDetalle } from 'src/app/interfaces/usuario.interface';
 import { CustomConsole } from 'src/app/models/CustomConsole';
@@ -11,6 +11,8 @@ import { CustomConsole } from 'src/app/models/CustomConsole';
 export class MenuItemLiComponent {
   isDropdownActive: boolean | null = null;
   @Input() recurso!: RecursoDetalle;
+  @Input() sidebarExpanded = false;
+  @Output() expandSidebar = new EventEmitter<void>();
   private readonly iconMap: Record<string, string> = {
     inicio: 'bi-house-door',
     home: 'bi-house-door',
@@ -138,6 +140,11 @@ export class MenuItemLiComponent {
   }
 
   toggleDropdown(): void {
+    if (!this.sidebarExpanded) {
+      this.isDropdownActive = true;
+      this.expandSidebar.emit();
+      return;
+    }
     this.isDropdownActive = !this.isGroupOpen();
   }
 
