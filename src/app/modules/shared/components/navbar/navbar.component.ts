@@ -77,10 +77,15 @@ export class NavbarComponent implements OnInit, OnDestroy, AfterViewChecked {
     if (this.headerObserver || typeof ResizeObserver === 'undefined') return;
     const header = this.elementRef.nativeElement.querySelector<HTMLElement>('.app-topbar');
     if (!header) return;
-    this.headerObserver = new ResizeObserver(() => {
-      this.elementRef.nativeElement.style.setProperty('--app-sidebar-top', `${Math.ceil(header.getBoundingClientRect().bottom + 8)}px`);
-    });
+    this.headerObserver = new ResizeObserver(() => this.updateSidebarPosition());
     this.headerObserver.observe(header);
+  }
+
+  @HostListener('window:scroll')
+  @HostListener('window:resize')
+  updateSidebarPosition(): void {
+    const header = this.elementRef.nativeElement.querySelector<HTMLElement>('.app-topbar');
+    if (header) this.elementRef.nativeElement.style.setProperty('--app-sidebar-top', `${Math.max(8, Math.ceil(header.getBoundingClientRect().bottom + 8))}px`);
   }
 
   ngOnDestroy(): void {
