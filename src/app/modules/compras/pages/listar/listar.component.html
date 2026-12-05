@@ -31,8 +31,8 @@
                         <td>{{venta.valorIVA | currency:'USD'}}</td>
                         <td>{{venta.retefuente | currency:'USD'}}</td>
                         <td>{{venta.valorTotal | currency:'USD'}}</td>
-                        <td><i class="bi bi-printer boton_activo" (click)="imprimirFactura(venta)"></i></td>
-                        <td><i class="bi bi-list boton_activo" (click)="VerFactura(venta)"></i></td>
+                        <td><button type="button" class="btn compra-list-action" [attr.aria-label]="'Imprimir compra ' + venta.idDocumentoFinal" (click)="imprimirFactura(venta)"><i class="bi bi-printer" aria-hidden="true"></i></button></td>
+                        <td><button type="button" class="btn compra-list-action" [attr.aria-label]="'Ver compra ' + venta.idDocumentoFinal" (click)="VerFactura(venta)"><i class="bi bi-list" aria-hidden="true"></i></button></td>
                     </tr>
                 </tbody>
             </table>
