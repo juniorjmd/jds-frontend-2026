@@ -695,11 +695,11 @@ table.table thead th,
 .table .thead-inverse th,
 .table .table-light th {
     padding: 0.7rem 0.8rem !important;
-    color: #64748b !important;
-    font-size: 0.68rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    color: var(--app-text-soft) !important;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: normal;
     border-bottom: 1px solid rgba(148, 163, 184, 0.22) !important;
     border-top: none !important;
     background: transparent !important;
@@ -710,7 +710,7 @@ table.table thead th,
 
 .table tbody tr,
 table.table tbody tr {
-    transition: background-color 0.18s ease, transform 0.18s ease;
+    transition: background-color 0.18s ease;
 }
 
 .table tbody tr:hover,
@@ -724,8 +724,8 @@ table.table td,
 table.table th {
     padding: 0.75rem 0.8rem !important;
     vertical-align: middle !important;
-    word-break: break-word;
-    overflow-wrap: anywhere;
+    word-break: normal;
+    overflow-wrap: break-word;
 }
 
 .table tbody td,
@@ -752,9 +752,37 @@ table.table.table-bordered th {
 
 .table .btn-sm,
 table.table .btn-sm {
-    border-radius: 999px !important;
-    padding: 0.3rem 0.75rem !important;
-    font-size: 0.78rem !important;
+    border-radius: 8px !important;
+    min-height: 40px;
+    padding: 0.35rem 0.65rem !important;
+    font-size: 0.85rem !important;
+}
+
+.table.table-striped tbody tr:hover,
+table.table.table-striped tbody tr:hover {
+    background: #f0fdfa !important;
+}
+
+.table .btn:focus-visible,
+.table a:focus-visible,
+.table input:focus-visible,
+.table select:focus-visible {
+    outline: 2px solid #0f766e;
+    outline-offset: 2px;
+}
+
+.table .text-end,
+.table .text-right,
+.table input[type="number"] {
+    font-variant-numeric: tabular-nums;
+}
+
+@media (pointer: coarse) {
+    .table .btn-sm { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .table tbody tr { transition: none; }
 }
 
 .app-page .table-responsive,
