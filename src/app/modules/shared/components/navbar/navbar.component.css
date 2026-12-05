@@ -381,3 +381,5 @@
  .app-topbar__logo { width:28px; height:28px; }
  .app-topbar__user-button { padding:.25rem; }
 }
+
+.app-topbar__help-text { flex:1 0 100%; margin:0; color:var(--app-text-soft); font-size:.875rem; overflow-wrap:anywhere; }
