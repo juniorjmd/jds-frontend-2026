@@ -39,13 +39,16 @@
                 *ngIf="moduleBanner()!.helpText"
                 type="button"
                 class="btn app-topbar__module-help"
-                [attr.title]="moduleBanner()!.helpText"
-                aria-label="Ayuda del modulo"
+                [attr.aria-expanded]="isHelpOpen"
+                aria-controls="app-module-help"
+                (click)="isHelpOpen = !isHelpOpen"
+                aria-label="Ayuda del módulo"
               >
                 ?
               </button>
             </div>
 
+            <p id="app-module-help" class="app-topbar__help-text" *ngIf="isHelpOpen && moduleBanner()!.helpText">{{ moduleBanner()!.helpText }}</p>
             <div class="app-topbar__module-meta" *ngIf="moduleBanner()!.meta?.length">
               <div class="app-topbar__module-chip" *ngFor="let item of moduleBanner()!.meta">
                 <span>{{ item.label }}</span>
@@ -102,7 +105,7 @@
       <nav class="app-sidebar__nav" aria-label="Menú principal" (click)="handleSidebarNavClick($event)">
         <ul class="app-sidebar__menu">
           <ng-container *ngFor="let recurso of this.usuario?.permisos">
-            <shared-menu-item-li [recurso]="recurso"></shared-menu-item-li>
+            <shared-menu-item-li [recurso]="recurso" [sidebarExpanded]="isSidebarExpanded" (expandSidebar)="isSidebarExpanded = true"></shared-menu-item-li>
           </ng-container>
         </ul>
       </nav>
