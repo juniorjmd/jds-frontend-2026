@@ -1,17 +1,19 @@
 <div *ngIf="sucursal.length > 0" class="app-shell-nav">
   <header class="app-topbar sticky-top">
     <div class="app-topbar__surface">
-      <div class="app-topbar__brand" (click)="changeModule('vfff,inicio')">
+      <div class="app-topbar__brand">
         <button
           type="button"
           class="btn app-topbar__menu-toggle"
           [attr.aria-expanded]="isSidebarExpanded"
-          aria-label="Mostrar menu principal"
+          [attr.aria-label]="isSidebarExpanded ? 'Cerrar menú principal' : 'Mostrar menú principal'"
+          aria-controls="app-main-sidebar"
           (click)="$event.stopPropagation(); toggleSidebar()"
         >
           <i class="bi" [ngClass]="isSidebarExpanded ? 'bi-x-lg' : 'bi-list'"></i>
         </button>
-        <div class="app-topbar__logo-wrap">
+        <button type="button" class="app-topbar__home" (click)="changeModule('vfff,inicio')" aria-label="Ir a inicio">
+        <span class="app-topbar__logo-wrap">
           <img
             [src]="sucursal[0].logo"
             width="40"
@@ -20,11 +22,12 @@
             loading="lazy"
             class="app-topbar__logo"
           />
-        </div>
-        <div class="app-topbar__brand-copy">
+        </span>
+        <span class="app-topbar__brand-copy">
           <strong>{{ sucursal[0].nombre_suc }}</strong>
-          <span class="app-topbar__eyebrow">POS unificado / operacion central</span>
-        </div>
+          <span class="app-topbar__eyebrow">POS unificado / operación central</span>
+        </span>
+        </button>
       </div>
 
       <div class="app-topbar__search">
@@ -69,7 +72,7 @@
             class="app-topbar__user-button"
             type="button"
             [attr.aria-expanded]="isDropdownActive"
-            aria-haspopup="menu"
+            aria-controls="app-user-menu"
             (click)="toggleDropdown($event)"
           >
             <span class="app-topbar__user-avatar">{{ usuario?.nombre?.charAt(0) || 'U' }}</span>
@@ -79,7 +82,7 @@
             </span>
           </button>
 
-          <div class="app-topbar__user-menu" *ngIf="isDropdownActive" (click)="$event.stopPropagation()">
+          <div id="app-user-menu" class="app-topbar__user-menu" *ngIf="isDropdownActive" (click)="$event.stopPropagation()">
             <a class="app-topbar__user-link" [routerLink]="['miUsuario']" (click)="hideDropdown()">Mi Usuario</a>
             <button type="button" class="app-topbar__user-link is-danger" (click)="confirmLogout()">
               Cerrar sesion
@@ -91,11 +94,11 @@
 
   </header>
 
-  <div class="app-sidebar-backdrop" *ngIf="isSidebarExpanded" (click)="closeSidebar()"></div>
+  <div class="app-sidebar-backdrop" *ngIf="isSidebarExpanded" (click)="closeSidebar(true)"></div>
 
-  <aside class="app-sidebar" [ngClass]="{ 'is-expanded': isSidebarExpanded, 'app-sidebar-collapsed': !isSidebarExpanded }">
+  <aside id="app-main-sidebar" class="app-sidebar" [ngClass]="{ 'is-expanded': isSidebarExpanded, 'app-sidebar-collapsed': !isSidebarExpanded }">
     <div class="app-sidebar__surface" (click)="$event.stopPropagation()">
-      <nav class="app-sidebar__nav" aria-label="Menu principal" (click)="handleSidebarNavClick($event)">
+      <nav class="app-sidebar__nav" aria-label="Menú principal" (click)="handleSidebarNavClick($event)">
         <ul class="app-sidebar__menu">
           <ng-container *ngFor="let recurso of this.usuario?.permisos">
             <shared-menu-item-li [recurso]="recurso"></shared-menu-item-li>
