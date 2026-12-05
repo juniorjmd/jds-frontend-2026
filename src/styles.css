@@ -111,13 +111,7 @@ a {
 }
 
 .container {
-    background-color: transparent !important;
-    height: 100% !important;
-    min-height: 520px !important;
-    border: transparent !important;
-    width: 100% !important;
-    background-image: none !important;
-    overflow-y: auto;
+    min-width: 0;
 }
 
 .container_sin_back {
@@ -141,13 +135,9 @@ margin-right: auto;
     background-color: #337ab752;
 }
 
-.container-sub{
-    background-color: transparent !important;
-    min-height: 700px !important;
-    border: transparent !important;
-    width: 100% !important;
-    background-image: none !important;
-    overflow-y: auto;
+.container-sub {
+    min-width: 0;
+    width: 100%;
     margin: auto;
 }
 .fondoGeneral{
@@ -196,9 +186,6 @@ margin-right: auto;
     border-radius: 4px;
 }
 
-.container div {
-    background-color: transparent !important;
-}
 
 .app-page {
     background: transparent;
@@ -893,17 +880,6 @@ body {
 
 
 
-@media (max-height: 600px) {
-   .container {
-        height: 500px !important;
-        overflow-y: auto !important;
-    }
-
-    .btn {
-        width: 100% !important;
-        margin-bottom: 5px;
-    }
-}
 
 .cdk-overlay-container,
 .cdk-global-overlay-wrapper,
