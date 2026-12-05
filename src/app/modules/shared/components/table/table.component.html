@@ -8,10 +8,10 @@
         <tr *ngFor="let dato of datosTabla, let indexDT = index ; ">
             <td *ngFor="let item of columnasTabla , let i = index;" (click)="editarItem(indexDT , i, origen)">
                 <div *ngIf="item.name == 'opcFila'; else ItemTemplate" class="container">
-                    <a *ngIf="item.eliminar" (click)="eliminarElemento(dato ,indexDT )">
+                    <a *ngIf="item.eliminar" title="Eliminar registro" (click)="eliminarElemento(dato ,indexDT )">
                         <i-bs class="ibsIco size-xl" name="trash"></i-bs>
                     </a>
-                    <a *ngIf="item.procesar" title="Procesar" [routerLink]="item.procesar">
+                    <a *ngIf="item.procesar" title="Procesar" aria-label="Procesar registro" [routerLink]="item.procesar">
                         <i-bs class="ibsIco size-xl" name="gear"></i-bs>
                     </a>
                 </div>
