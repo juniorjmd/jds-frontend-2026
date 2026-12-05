@@ -48,3 +48,6 @@
 .compras-list-page .btn:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
 .compras-list-page nav .btn { min-height: 44px; }
 .compras-list-page__empty { text-align: center; padding: 2rem; border: 1px dashed #cbd5e1; border-radius: 12px; }
+
+.compras-list-page nav .btn { width: 44px; display: inline-grid; place-items: center; border-radius: 10px; color: #0f766e; border-color: #64748b; }
+.compras-list-page nav .btn:hover:not(:disabled) { background: #0f766e; color: #fff; }
