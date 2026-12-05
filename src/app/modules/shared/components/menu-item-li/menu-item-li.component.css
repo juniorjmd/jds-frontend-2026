@@ -147,7 +147,7 @@
 
 /* Visible navigation states for the commercial theme. */
 .app-menu-link.is-active,
-.app-menu-group.is-active > .app-menu-group__label,
+.app-menu-group.is-active .app-menu-group__label,
 .app-menu-group__child .app-menu-link.is-active {
     background: var(--app-primary);
     box-shadow: inset 3px 0 0 #99f6e4;
@@ -179,4 +179,6 @@
 .app-menu-group__toggle { flex-shrink:0; min-width:44px; min-height:44px; border:0; border-radius:8px; background:transparent; color:white; }
 .app-menu-group__toggle:focus-visible { outline:2px solid white; outline-offset:-3px; }
 :host-context(.app-sidebar-collapsed) .app-menu-group__heading { flex-direction:column; }
-:host-context(.app-sidebar-collapsed) .app-menu-group__toggle { display:none; }
+:host-context(.app-sidebar-collapsed) .app-menu-group__label--static { display:none; }
+:host-context(.app-sidebar-collapsed) .app-menu-group__toggle { width:100%; }
+.app-menu-group__label--static:hover { background:transparent; }
