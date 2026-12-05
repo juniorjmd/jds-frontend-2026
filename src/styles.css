@@ -6,6 +6,7 @@
     --app-success: #15803d;
     --app-warning: #92400e;
     --app-focus: #0f766e;
+    --app-control-border: #64748b;
     --app-bg-soft: #f5faf9;
     --app-surface: rgba(255, 255, 255, 0.86);
     --app-surface-strong: #ffffff;
@@ -215,7 +216,7 @@ margin-right: auto;
 .app-input,
 .app-select {
     background: rgba(255, 255, 255, 0.92) !important;
-    border: 1px solid rgba(100, 116, 139, 0.14) !important;
+    border: 1px solid var(--app-control-border) !important;
     border-radius: var(--app-radius-md) !important;
     min-height: 46px;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
@@ -223,7 +224,9 @@ margin-right: auto;
 
 .app-input:focus,
 .app-select:focus {
-    border-color: rgba(15, 118, 110, 0.4) !important;
+    border-color: var(--app-focus) !important;
+    outline: 2px solid var(--app-focus);
+    outline-offset: 2px;
     box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.12) !important;
 }
 
@@ -418,6 +421,34 @@ margin-right: auto;
     background: linear-gradient(135deg, #b91c1c, #991b1b);
     border-color: transparent;
     color: #fff;
+}
+
+.app-chip-button--primary:hover,
+.app-chip-button--primary:focus,
+.app-chip-button--accent:hover,
+.app-chip-button--accent:focus {
+    background: var(--app-primary-strong);
+    color: #fff;
+}
+
+.app-chip-button--danger:hover,
+.app-chip-button--danger:focus {
+    background: #991b1b;
+    color: #fff;
+}
+
+.app-chip-button:focus-visible,
+.app-btn-primary:focus-visible,
+.app-btn-ghost:focus-visible {
+    outline: 2px solid var(--app-focus);
+    outline-offset: 3px;
+}
+
+.app-chip-button:disabled,
+.app-btn-primary:disabled,
+.app-btn-ghost:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 .app-chip-button--soft {
