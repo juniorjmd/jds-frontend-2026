@@ -8,7 +8,7 @@
 
 .app-topbar {
     padding: 1rem 1rem 0.75rem;
-    z-index: 1030;
+    z-index: 1045;
     grid-area: header;
 }
 
@@ -280,7 +280,7 @@
 .app-sidebar {
     position: fixed;
     left: 0.6rem;
-    top: 8.2rem;
+    top: var(--app-sidebar-top, 8.2rem);
     bottom: 1rem;
     width: 84px;
     z-index: 1050;
@@ -350,7 +350,7 @@
     }
 
     .app-topbar__surface {
-        grid-template-columns: auto minmax(260px, 1fr) auto;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, .8fr);
         align-items: center;
     }
 }
@@ -373,7 +373,7 @@
     .app-sidebar {
         left: 0.75rem;
         right: 0.75rem;
-        top: 7.35rem;
+        top: var(--app-sidebar-top, 7.35rem);
         bottom: 0.75rem;
         width: auto;
     }
@@ -396,4 +396,24 @@
 
 @media (prefers-reduced-motion: reduce) {
     .app-sidebar__surface { transition: none; }
+}
+
+.app-topbar__home { display:flex; align-items:center; gap:.65rem; min-width:0; border:0; background:transparent; text-align:left; padding:0; color:inherit; }
+.app-topbar__brand-copy strong { overflow-wrap:anywhere; }
+.app-topbar__user { min-width:0; max-width:100%; }
+.app-topbar__module-banner { flex-wrap:wrap; }
+.app-topbar__module-meta { min-width:0; }
+@media (max-width: 1199px) {
+ .app-topbar__surface { grid-template-columns:minmax(0,1fr) auto; }
+ .app-topbar__brand { grid-column:1; grid-row:1; flex-wrap:nowrap; min-width:0; gap:.4rem; }
+ .app-topbar__actions { grid-column:2; grid-row:1; }
+ .app-topbar__search { grid-column:1 / -1; grid-row:2; }
+ .app-topbar__user-meta { max-width:7rem; }
+}
+@media (max-width: 480px) {
+ .app-topbar__eyebrow, .app-topbar__user-meta { display:none; }
+ .app-topbar__brand-copy strong { font-size:1rem; }
+ .app-topbar__logo-wrap { width:32px; height:32px; }
+ .app-topbar__logo { width:28px; height:28px; }
+ .app-topbar__user-button { padding:.25rem; }
 }
