@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, OnDestroy, OnInit } from '@angular/core';
+import { Component, ElementRef, HostListener, OnDestroy, OnInit, AfterViewChecked } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { vwsucursal } from 'src/app/models/app.db.interfaces';
 import { LoginService } from 'src/app/services/login.services';
@@ -16,7 +16,7 @@ import { Subscription, filter } from 'rxjs';
 
   styleUrls: ['./navbar.component.css'],
 })
-export class NavbarComponent implements OnInit, OnDestroy {
+export class NavbarComponent implements OnInit, OnDestroy, AfterViewChecked {
   llaveIncio: string;
   sucursal: vwsucursal[] = [];
   keyLog: string = '123456qwerty';
@@ -27,6 +27,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
   moduleActive = '';
   readonly moduleBanner;
   private navigationSubscription?: Subscription;
+  private headerObserver?: ResizeObserver;
   private readonly moduleTitleMap: Record<string, string> = {
     inicio: 'Inicio',
     pos: 'Punto de venta',
@@ -72,7 +73,18 @@ export class NavbarComponent implements OnInit, OnDestroy {
       });
   }
 
+  ngAfterViewChecked(): void {
+    if (this.headerObserver || typeof ResizeObserver === 'undefined') return;
+    const header = this.elementRef.nativeElement.querySelector<HTMLElement>('.app-topbar');
+    if (!header) return;
+    this.headerObserver = new ResizeObserver(() => {
+      this.elementRef.nativeElement.style.setProperty('--app-sidebar-top', `${Math.ceil(header.getBoundingClientRect().bottom + 8)}px`);
+    });
+    this.headerObserver.observe(header);
+  }
+
   ngOnDestroy(): void {
+    this.headerObserver?.disconnect();
     this.navigationSubscription?.unsubscribe();
   }
 
@@ -80,8 +92,10 @@ export class NavbarComponent implements OnInit, OnDestroy {
     this.isSidebarExpanded = !this.isSidebarExpanded;
   }
 
-  closeSidebar(): void {
+  closeSidebar(restoreFocus = false): void {
+    const wasExpanded = this.isSidebarExpanded;
     this.isSidebarExpanded = false;
+    if (restoreFocus && wasExpanded) this.elementRef.nativeElement.querySelector<HTMLElement>('.app-topbar__menu-toggle')?.focus();
   }
 
   handleSidebarNavClick(event: MouseEvent): void {
@@ -93,7 +107,8 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   @HostListener('document:keydown.escape')
   handleEscape(): void {
-    this.closeSidebar();
+    this.closeSidebar(true);
+    if (this.isDropdownActive) this.elementRef.nativeElement.querySelector<HTMLElement>('.app-topbar__user-button')?.focus();
     this.hideDropdown();
   }
 
