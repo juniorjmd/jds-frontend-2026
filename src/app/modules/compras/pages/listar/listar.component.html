@@ -44,12 +44,12 @@
     </div>
 
     <nav *ngIf="pageIndex > 0 || hasNextPage" class="d-flex align-items-center justify-content-center gap-2 mt-3" aria-label="Paginación de compras">
-        <button type="button" class="btn btn-outline-secondary btn-sm" [disabled]="loadingDocuments || pageIndex === 0" (click)="previousPage()">
-            Anterior
+        <button type="button" class="btn btn-outline-secondary btn-sm" [disabled]="loadingDocuments || pageIndex === 0" (click)="previousPage()" aria-label="Página anterior" title="Página anterior">
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
         </button>
         <span>Página {{pageIndex + 1}}</span>
-        <button type="button" class="btn btn-outline-secondary btn-sm" [disabled]="loadingDocuments || !hasNextPage" (click)="nextPage()">
-            Siguiente
+        <button type="button" class="btn btn-outline-secondary btn-sm" [disabled]="loadingDocuments || !hasNextPage" (click)="nextPage()" aria-label="Página siguiente" title="Página siguiente">
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
         </button>
     </nav>
 </section>
