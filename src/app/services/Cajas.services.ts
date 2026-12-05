@@ -330,24 +330,33 @@ return this.http
         return this.http.post<DocumentoCierreRequest>(this.urlVentas  , datos, httpOptions()) ;
     }
       setPagoDocumentoCompraCredito(origen:string, idDocumento:number  , pagos:DocpagosModel[], _numCuotas = 1 ,  _numDiasCuotas = 30 ):Observable<DocumentoCierreRequest>{
-        
+       const requestId = this.createPurchaseRequestId(idDocumento);
         let datos = {"action": actions.actionAsignarNewCompraCredito ,
         "_ordenDocumento" : idDocumento, 
-         "_pagos" : pagos , _numCuotas , _numDiasCuotas , _remision : (origen == 'remision')?true:undefined 
+        "_pagos" : pagos , _numCuotas , _numDiasCuotas ,
+        "_request_id": requestId,
+        _remision : (origen == 'remision')?true:undefined
        }; 
         return this.http.post<DocumentoCierreRequest>(this.urlVentas  , datos, httpOptions()) ;
     } 
      setPagoDocumentoCompraCreditoEdit(origen:string,   pagos:DocpagosModel[], _numCuotas = 1 ,  _numDiasCuotas = 30 , 
         doc:DocumentosModel):Observable<DocumentoCierreRequest>{
-        
+       const requestId = this.createPurchaseRequestId(doc.orden);
         let datos = {"action": actions.actionAsignarNewCompraCreditoEdicion ,
         "_ordenDocumento" : doc.orden, 
         "_fecha":doc.fecha , "_establecimiento" : doc.establecimiento , "_proveedor":doc.cliente,
         "_facturaExterna": doc.campo_info_3 ,
-         "_pagos" : pagos , _numCuotas , _numDiasCuotas , _remision : (origen == 'remision')?true:undefined 
+        "_pagos" : pagos , _numCuotas , _numDiasCuotas ,
+        "_request_id": requestId,
+        _remision : (origen == 'remision')?true:undefined
        }; 
         return this.http.post<DocumentoCierreRequest>(this.urlVentas  , datos, httpOptions()) ;
     } 
+
+    private createPurchaseRequestId(documentOrder: number): string {
+      const randomPart = Math.random().toString(36).slice(2);
+      return `purchase:${documentOrder}:${Date.now()}:${randomPart}`;
+    }
 
     private normalizeWrappedRecords<T>(response: ApiResponse<GenericRecordsPayload<T>>): ApiResponse<GenericRecordsPayload<T>> {
         return {

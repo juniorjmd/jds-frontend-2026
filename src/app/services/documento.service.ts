@@ -818,7 +818,13 @@ getCuentasXPagarByfecha(_fechaInicio:string, _fechaFin:string): Observable<Credi
   }
 
   cerrarDocumento(documento: number): Observable<ApiResponse<GenericMutationPayload>> {
-    let datos = {"action": actions.actionCerarDocumentos, "_documento": documento};
+    const randomPart = Math.random().toString(36).slice(2);
+    const requestId = `document:${documento}:${Date.now()}:${randomPart}`;
+    let datos = {
+      "action": actions.actionCerarDocumentos,
+      "_documento": documento,
+      "_request_id": requestId
+    };
     CustomConsole.log('crearDocumento activo', this.configService.url.actionDocumentos, datos, httpOptions());
     return this.http.post<ApiResponse<GenericMutationPayload>>(this.configService.url.actionDocumentos, datos, httpOptions());
   }
