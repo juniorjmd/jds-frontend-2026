@@ -36,13 +36,13 @@
                         <i class="bi bi-trash3"></i>
                         Cancelar
                     </button>
-                    <button type="button" class="btn app-chip-button" title="Busqueda producto" (click)="busquedaAuxiliarProducto()">
+                    <button type="button" class="btn app-chip-button" title="Búsqueda de producto" (click)="busquedaAuxiliarProducto()">
                         <i class="bi bi-search"></i>
                         Buscar producto
                     </button>
                     <button type="button" class="btn app-chip-button app-chip-button--soft" title="Más operaciones" [attr.aria-expanded]="showQuickActions" (click)="toggleQuickActions()">
                         <i class="bi bi-grid-3x3-gap"></i>
-                        Mas operaciones
+                        Más operaciones
                     </button>
                 </div>
             </div>
@@ -61,9 +61,9 @@
                 </div>
 
                 <div class="ventas-quick-actions-grid">
-                    <button type="button" class="btn app-chip-button app-chip-button--soft" title="Remision" (click)="closeQuickActions(); asignarPagosARemision()">
+                    <button type="button" class="btn app-chip-button app-chip-button--soft" title="Remisión" (click)="closeQuickActions(); asignarPagosARemision()">
                         <i class="bi bi-receipt"></i>
-                        Remision
+                        Remisión
                     </button>
                     <button *ngIf="CrtGasto" type="button" class="btn app-chip-button app-chip-button--soft" title="Ingresar nuevo gasto" (click)="closeQuickActions(); generarGasto()">
                         <i class="bi bi-file-earmark-plus"></i>
@@ -71,7 +71,7 @@
                     </button>
                     <button *ngIf="cotiza" type="button" class="btn app-chip-button app-chip-button--soft" title="Guardar como cotizacion" (click)="closeQuickActions(); crearCotizacion()">
                         <i class="bi bi-journal-check"></i>
-                        Cotizacion
+                        Cotización
                     </button>
                     <button type="button" class="btn app-chip-button app-chip-button--soft" title="Generar abonos de cuentas por cobrar" (click)="closeQuickActions(); generarAbonosCuentasXcobrar()">
                         <i class="bi bi-credit-card-2-front"></i>
@@ -87,7 +87,7 @@
                     </button>
                     <button *ngIf="domicilio" type="button" class="btn app-chip-button app-chip-button--soft" title="Guardar como envio" (click)="closeQuickActions(); generarEnvio()">
                         <img src="assets/img/img_menu_interno/deliveri_truck.png" alt="" class="ventas-shell__truck-icon">
-                        Envio
+                        Envío
                     </button>
                     <button *ngIf="libranza" type="button" class="btn app-chip-button app-chip-button--soft" title="Libranza" (click)="closeQuickActions(); generarLibranza()">
                         <i class="bi bi-wallet2"></i>
