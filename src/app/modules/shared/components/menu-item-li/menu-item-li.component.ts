@@ -9,7 +9,7 @@ import { CustomConsole } from 'src/app/models/CustomConsole';
   styleUrls: ['./menu-item-li.component.css']
 })
 export class MenuItemLiComponent {
-  isDropdownActive:boolean = false;
+  isDropdownActive: boolean | null = null;
   @Input() recurso!: RecursoDetalle;
   private readonly iconMap: Record<string, string> = {
     inicio: 'bi-house-door',
@@ -133,12 +133,12 @@ export class MenuItemLiComponent {
     return (recurso.recursosHijos ?? []).length > 0;
   }
 
-  showDropdown() {
-    this.isDropdownActive = true;
+  isGroupOpen(): boolean {
+    return this.isDropdownActive ?? this.isActiveBranch();
   }
 
-  hideDropdown() {
-    this.isDropdownActive = false;
+  toggleDropdown(): void {
+    this.isDropdownActive = !this.isGroupOpen();
   }
 
   private normalizeLabel(recurso: RecursoDetalle): string {
