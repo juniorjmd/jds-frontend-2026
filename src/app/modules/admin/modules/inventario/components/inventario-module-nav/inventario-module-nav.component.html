@@ -3,6 +3,7 @@
         *ngFor="let tab of tabs"
         [routerLink]="tab.route"
         routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
         class="module-shell__tab"
         [routerLinkActiveOptions]="{ exact: !!tab.exact }">
         {{ tab.label }}
