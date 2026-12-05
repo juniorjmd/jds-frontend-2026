@@ -34,3 +34,11 @@
     padding: 1rem 0;
     color: var(--app-text-soft);
 }
+
+.compras-list-page { min-width:0; }
+.compras-list-page__surface { min-width:0; border:1px solid #cbd5e1; border-radius:12px; background:#fff; }
+.table th { font-size:.85rem; white-space:nowrap; }
+.table td { vertical-align:middle; }
+.table td:nth-child(n+3):nth-child(-n+7) { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.compra-list-action { min-width:44px; min-height:44px; color:#0f766e; border:1px solid #cbd5e1; border-radius:8px; }
+.compra-list-action:focus-visible { outline:2px solid #0f766e; outline-offset:2px; }
