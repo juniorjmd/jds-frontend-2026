@@ -9,7 +9,7 @@
     [routerLinkActiveOptions]="{ exact: false }"
     [attr.title]="recurso.display_nombre" [attr.aria-label]="recurso.display_nombre"
   >
-    <span *ngIf="hasIcon(recurso)" class="app-menu-link__icon"><i class="bi" [ngClass]="getIconClass(recurso)"></i></span>
+    <span class="app-menu-link__icon" aria-hidden="true"><i class="bi" [ngClass]="getIconClass(recurso) || 'bi-grid'"></i></span>
     <span class="app-menu-link__text">{{ recurso.display_nombre }}</span>
   </a>
 </li>
@@ -21,13 +21,13 @@
 >
   <div class="app-menu-group__heading">
   <a *ngIf="hasNavigableRoute(recurso); else groupLabel" class="app-menu-group__label" [routerLink]="getRouterLink(recurso)" [attr.aria-label]="recurso.display_nombre">
-    <span *ngIf="hasIcon(recurso)" class="app-menu-link__icon"><i class="bi" [ngClass]="getIconClass(recurso)"></i></span>
+    <span class="app-menu-link__icon" aria-hidden="true"><i class="bi" [ngClass]="getIconClass(recurso) || 'bi-grid'"></i></span>
     <span class="app-menu-group__label-text">{{ recurso.display_nombre }}</span>
   </a>
   <ng-template #groupLabel>
-    <span class="app-menu-group__label"><span class="app-menu-group__label-text">{{ recurso.display_nombre }}</span></span>
+    <span class="app-menu-group__label app-menu-group__label--static"><span class="app-menu-group__label-text">{{ recurso.display_nombre }}</span></span>
   </ng-template>
-  <button type="button" class="app-menu-group__toggle" (click)="toggleDropdown()" [attr.aria-expanded]="isGroupOpen()" [attr.aria-label]="(isGroupOpen() ? 'Cerrar ' : 'Abrir ') + recurso.display_nombre"><i class="bi" [ngClass]="isGroupOpen() ? 'bi-chevron-up' : 'bi-chevron-down'" aria-hidden="true"></i></button>
+  <button type="button" class="app-menu-group__toggle" (click)="toggleDropdown()" [attr.aria-expanded]="sidebarExpanded && isGroupOpen()" [attr.aria-label]="(sidebarExpanded && isGroupOpen() ? 'Cerrar ' : 'Abrir ') + recurso.display_nombre"><i class="bi" [ngClass]="sidebarExpanded && isGroupOpen() ? 'bi-chevron-up' : 'bi-chevron-down'" aria-hidden="true"></i></button>
   </div>
 
   <ul class="app-menu-group__list" [ngClass]="{ 'is-open': isGroupOpen() }">
