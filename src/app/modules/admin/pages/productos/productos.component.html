@@ -22,7 +22,7 @@
 <div class="container-fluid contPrd" style="display: block;" id="ListadoPrdLinkDiv">
     <div class="row">
         <div class="col-sm-12">
-            <h2 class='centrado'>listado de productos</h2>
+            <h2 class='centrado'>Listado de productos</h2>
         </div>
     </div>
     <hr>
@@ -33,7 +33,7 @@
                 <div class="container-fluid">
                     <a class="navbar-brand">Productos</a>
                     <div class="d-flex" role="search">
-                        <input type="text" [(ngModel)]='textFindProductos' (keyup.enter)="getProductosPorFiltro()" class="form-control" />
+                        <input type="text" aria-label="Buscar productos" placeholder="Buscar productos" [(ngModel)]='textFindProductos' (keyup.enter)="getProductosPorFiltro()" class="form-control" />
                  
                         <button class="btn btn-outline-success" (click)="getProductosPorFiltro()" type="button">Buscar</button>
                     </div>
@@ -68,10 +68,10 @@
                     <td noWrap>{{Producto.nombreMarca }}</td>
                     <td noWrap>{{Producto.cod_prd_externo }}</td>
                     <td title="editar producto">
-                        <i class="bi bi-pencil-fill boton_activo" (click)="editarPrd(Producto)"></i>
+                        <button type="button" class="btn producto-action" aria-label="Editar producto" (click)="editarPrd(Producto)"><i class="bi bi-pencil-fill" aria-hidden="true"></i></button>
                     </td>
                     <td title="mostrar existencias">
-                        <i class="bi bi-card-list boton_activo" (click)="existencias(Producto)"></i>
+                        <button type="button" class="btn producto-action" aria-label="Consultar existencias" (click)="existencias(Producto)"><i class="bi bi-card-list" aria-hidden="true"></i></button>
                     </td>
                 </tr>
             </table><hr>
@@ -82,37 +82,37 @@
 <div class="container-fluid contPrd" style="display: none;" id="CrearPrdLinkDiv">
     <div class="row">
         <div class="col-sm-12"><hr>
-            <h2 class='centrado'>creacion nuevo de productos</h2>
+            <h2 class='centrado'>Crear producto</h2>
         </div>
     </div>
     <div class="row">
         <div class="col-sm-1"></div>
         <div class="col-sm-3">
             <div class="col-sm-10">Nombre : </div>
-            <div class="col-sm-12"> <input type="text" [(ngModel)]="newProducto.nombre" class="form-control" placeholder="nombre principal "></div>
+            <div class="col-sm-12"> <input type="text" aria-label="Nombre principal" [(ngModel)]="newProducto.nombre" class="form-control" placeholder="nombre principal "></div>
             <div class="col-sm-10">Nombre 2 : </div>
-            <div class="col-sm-12"> <input type="text" [(ngModel)]="newProducto.nombre2" class="form-control" placeholder="nombre secundario "></div>
+            <div class="col-sm-12"> <input type="text" aria-label="Nombre secundario" [(ngModel)]="newProducto.nombre2" class="form-control" placeholder="nombre secundario "></div>
             <div class="col-sm-10">Nombre 3 : </div>
-            <div class="col-sm-12"> <input type="text" [(ngModel)]="newProducto.nombre3" class="form-control" placeholder="nombre secundario "></div>
+            <div class="col-sm-12"> <input type="text" aria-label="Nombre adicional" [(ngModel)]="newProducto.nombre3" class="form-control" placeholder="nombre secundario "></div>
              <div class="col-sm-10">Ref. Proveedor : </div>
-            <div class="col-sm-12"> <input type="text" [(ngModel)]="newProducto.cod_prd_externo" class="form-control" placeholder="nombre secundario "></div>
+            <div class="col-sm-12"> <input type="text" aria-label="Referencia proveedor" [(ngModel)]="newProducto.cod_prd_externo" class="form-control" placeholder="nombre secundario "></div>
        </div>
         <div class="col-sm-3">
             <div class="col-sm-10">Categoria : </div>
             <div class="col-sm-12">
-                <select class="form-control" [(ngModel)]="newProducto.idCategoria" (change)="setCategoria2()">
+                <select class="form-control" aria-label="Categoría" [(ngModel)]="newProducto.idCategoria" (change)="setCategoria2()">
                     <option *ngFor="let categoria of categorias1" value="{{categoria.id}}">{{categoria.nombre}}</option>
                 </select>
             </div>
             <div class="col-sm-10">Categoria 2 : </div>
             <div class="col-sm-12">
-                <select class="form-control" [(ngModel)]="newProducto.idCategoria2" (change)="setCategoria3()">
+                <select class="form-control" aria-label="Categoría 2" [(ngModel)]="newProducto.idCategoria2" (change)="setCategoria3()">
                     <option *ngFor="let categoria of categorias2" value="{{categoria.id}}">{{categoria.nombre}}</option>
                 </select>
             </div>
             <div class="col-sm-10">Categoria 3 : </div>
             <div class="col-sm-12">
-                <select class="form-control" [(ngModel)]="newProducto.idCategoria3">
+                <select class="form-control" aria-label="Categoría 3" [(ngModel)]="newProducto.idCategoria3">
                     <option *ngFor="let categoria of categorias3" value="{{categoria.id}}">{{categoria.nombre}}</option>
                 </select>
             </div>
@@ -120,7 +120,7 @@
         <div class="col-sm-3">
             <div class="col-sm-10">Marca : </div>
             <div class="col-sm-12">
-                <select class="form-control" [(ngModel)]="newProducto.idMarca">
+                <select class="form-control" aria-label="Marca" [(ngModel)]="newProducto.idMarca">
                     <option *ngFor="let marca of marcas" value="{{marca.id}}">{{marca.nombre}}</option>
                 </select>
             </div>
@@ -129,13 +129,13 @@
 
             <div class="col-sm-10">Tipo de Producto : </div>
             <div class="col-sm-12">
-                <select class="form-control" [(ngModel)]="newProducto.tipo_producto" (change)="cambioTipProducto()">
+                <select class="form-control" aria-label="Tipo de producto" [(ngModel)]="newProducto.tipo_producto" (change)="cambioTipProducto()">
                     <option *ngFor="let tipProducto of tipProductos" value="{{tipProducto.id}}">{{tipProducto.nombre}}</option>
                 </select>
             </div>
             <div class="col-sm-10"  >presentacion : </div>
             <div class="col-sm-12">
-                <select class="form-control" [ariaReadOnly]="newProducto.tipo_producto == 2 " [(ngModel)]="newProducto.presentacion">
+                <select class="form-control" [ariaReadOnly]="newProducto.tipo_producto == 2 " aria-label="Presentación" [(ngModel)]="newProducto.presentacion">
                     <option *ngFor="let tipProducto of presentacion" value="{{tipProducto.id}}">{{tipProducto.nombre}}</option>
                 </select>
             </div> 
@@ -147,7 +147,7 @@
         <div class="col-sm-1"></div>
         <div class="col-sm-3">
             <div class="col-sm-10">precio de compra : </div>
-            <div class="col-sm-12"> <input type="number" [(ngModel)]="newProducto.precioCompra" class="form-control" placeholder="nombre principal "></div>
+            <div class="col-sm-12"> <input type="number" aria-label="Precio de compra" [(ngModel)]="newProducto.precioCompra" class="form-control" placeholder="nombre principal "></div>
         </div>
         <div class="col-sm-3 row"> 
             <div class="col-sm-6" > 
@@ -160,7 +160,7 @@
             <div class="col-sm-6" > 
             <div class="col-sm-10">IVA (%) : </div>
             <div class="col-sm-12"> 
-                <input type="number" [readOnly]="newProducto.infoTributaria !== 'GRABADO'" [(ngModel)]="newProducto.porcent_iva" 
+                <input type="number" [readOnly]="newProducto.infoTributaria !== 'GRABADO'" aria-label="IVA (%)" [(ngModel)]="newProducto.porcent_iva" 
                 class="form-control" placeholder="nombre principal "></div>
                 </div>
            
@@ -186,15 +186,15 @@
         <div class="col-sm-1"></div>
         <div class="col-sm-3">
             <div class="col-sm-10">precio1 : </div>
-            <div class="col-sm-12"> <input type="number" [(ngModel)]="newProducto.precios[0].precio_con_iva" class="form-control" placeholder="nombre principal "></div>
+            <div class="col-sm-12"> <input type="number" aria-label="Precio 1" [(ngModel)]="newProducto.precios[0].precio_con_iva" class="form-control" placeholder="nombre principal "></div>
         </div>
         <div class="col-sm-3">
             <div class="col-sm-10">precio2 : </div>
-            <div class="col-sm-12"> <input type="number" [(ngModel)]="newProducto.precios[1].precio_con_iva" class="form-control" placeholder="nombre principal "></div>
+            <div class="col-sm-12"> <input type="number" aria-label="Precio 2" [(ngModel)]="newProducto.precios[1].precio_con_iva" class="form-control" placeholder="nombre principal "></div>
         </div>
         <div class="col-sm-3">
             <div class="col-sm-10">precio3 : </div>
-            <div class="col-sm-12"> <input type="number" [(ngModel)]="newProducto.precios[2].precio_con_iva" class="form-control" placeholder="nombre principal "></div>
+            <div class="col-sm-12"> <input type="number" aria-label="Precio 3" [(ngModel)]="newProducto.precios[2].precio_con_iva" class="form-control" placeholder="nombre principal "></div>
         </div>
     </div>
     
@@ -203,11 +203,11 @@
         <div class="col-sm-7">
             <div class="col-sm-6">Codigo de Barras</div>
             <div class="col-sm-12">
-                <input type="text" [(ngModel)]="newProducto.barcode" class="form-control" placeholder="CODIGO DE BARRAS">
+                <input type="text" aria-label="Código de barras" [(ngModel)]="newProducto.barcode" class="form-control" placeholder="CODIGO DE BARRAS">
             </div>
             <div class="col-sm-6">Descripcion</div>
             <div class="col-sm-12">
-                <input type="text" [(ngModel)]="newProducto.descripcion" class="form-control" placeholder="Descripcion adicional">
+                <input type="text" aria-label="Descripción" [(ngModel)]="newProducto.descripcion" class="form-control" placeholder="Descripcion adicional">
             </div>
         </div>
         <div class="col-sm-3">
@@ -229,7 +229,7 @@
 <div class="container-fluid contPrd" style="display: none;" id="ExistenciaPrdLinkDiv">
     <div class="row">
         <div class="col-sm-12">
-            <h2 class='centrado'>ingresar existencia a productos</h2>
+            <h2 class='centrado'>Ingresar existencias</h2>
         </div>
     </div>
     <div class="row">
