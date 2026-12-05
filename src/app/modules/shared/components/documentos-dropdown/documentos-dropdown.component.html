@@ -16,12 +16,12 @@
     <span *ngIf="selectedValue?.campo_info_2  == 'Compra' ">{{selectedValue?.idDocumentoFinal}}</span>
 
 </button>
-<button type="button" class="btn app-doc-dropdown__action" (click)="triggerExternalFunction()">
+<button type="button" class="btn app-doc-dropdown__action" aria-label="Actualizar documentos" (click)="triggerExternalFunction()">
         <i class="bi bi-arrow-repeat" [ngClass]="{'fa-spin': vueltas==true}"></i>
 </button>
-<button type="button" class="btn app-doc-dropdown__toggle dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+<button type="button" class="btn app-doc-dropdown__toggle dropdown-toggle" aria-label="Seleccionar documento" data-bs-toggle="dropdown" aria-expanded="false">
  </button>
-<ul class="dropdown-menu app-doc-dropdown__menu" aria-labelledby="dropdownMenuOffset">
+<ul class="dropdown-menu app-doc-dropdown__menu">
     <li *ngFor="let option of options" (click)="selectOption(option)">  
         <a class="dropdown-item app-doc-dropdown__item">
             <span>
