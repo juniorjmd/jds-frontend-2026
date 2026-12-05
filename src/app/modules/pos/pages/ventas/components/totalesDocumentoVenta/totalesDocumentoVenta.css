@@ -1,13 +1,9 @@
-:host {
-  display: block;
-}
-
-:host { min-width: 0; }
+:host { display: block; min-width: 0; }
 .ventas-card--totals { padding: .85rem; }
 .ventas-card__title { margin: 0 0 .75rem; font-size: 1.1rem; color: var(--app-text); }
 .ventas-summary-list { display: grid; gap: .5rem; }
 .app-keyvalue__value { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.ventas-summary-list > .app-keyvalue:last-child {
+.ventas-total-factura {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -17,5 +13,5 @@
   border-radius: 10px;
   background: #134e4a;
 }
-.ventas-summary-list > .app-keyvalue:last-child .app-keyvalue__label { color: #ccfbf1; font-size: .875rem; }
-.ventas-summary-list > .app-keyvalue:last-child .app-keyvalue__value { color: #fff; font-size: clamp(1.5rem, 2.2vw, 2rem); font-weight: 800; line-height: 1.2; max-width: 100%; }
+.ventas-total-factura .app-keyvalue__label { color: #ccfbf1; font-size: .875rem; }
+.ventas-total-factura .app-keyvalue__value { color: #fff; font-size: clamp(1.5rem, 2.2vw, 2rem); font-weight: 800; line-height: 1.2; max-width: 100%; }
