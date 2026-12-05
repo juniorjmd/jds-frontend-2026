@@ -16,9 +16,9 @@
 .app-inline-dropdown__value,
 .app-inline-dropdown__toggle {
     min-height: 48px;
-    border: 1px solid rgba(54, 44, 38, 0.16);
+    border: 1px solid #64748b;
     background: rgba(255, 255, 255, 0.94);
-    color: #25313f;
+    color: #0f172a;
 }
 
 .app-inline-dropdown__value {
@@ -34,7 +34,7 @@
 .app-inline-dropdown__toggle {
     border-radius: 0 12px 12px 0;
     border-left: 0;
-    color: #6b7280;
+    color: #0f766e;
 }
 
 .app-inline-dropdown__value:hover,
@@ -49,13 +49,18 @@
     width: 100%;
     padding: 0.45rem;
     border-radius: 12px;
-    border: 1px solid rgba(54, 44, 38, 0.12);
-    box-shadow: 0 18px 36px rgba(42, 28, 20, 0.12);
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.12);
 }
 
 .app-inline-dropdown__item {
     border-radius: 10px;
     padding: 0.7rem 0.85rem;
-    color: #25313f;
+    color: #0f172a;
     cursor: pointer;
 }
+
+.btn:focus-visible, .dropdown-item:focus-visible { outline: 2px solid #0f766e; outline-offset: -2px; }
+.dropdown-menu { max-height: min(400px, 60vh); overflow-y: auto; }
+.dropdown-item { white-space: normal; overflow-wrap: anywhere; min-height: 44px; }
+.dropdown-item:hover { background: #f0fdfa; color: #134e4a; }
