@@ -1,4 +1,4 @@
-<div class="container-fluid " style="background-color: darkseagreen; padding-top: 10px;padding-bottom: 10px; min-width: 600px;" >
+<div class="container-fluid persona-dialog" >
     <div *ngIf="busqueda" class="row">
 
 
@@ -256,13 +256,13 @@
                     
                     <th>
                         <div class="btn-group" role="group" aria-label="Basic example">
-                            <button type="button" (click)="editarCliente(cliente)" class="btn btn-secondary">
+                            <button type="button" aria-label="Editar persona" (click)="editarCliente(cliente)" class="btn btn-secondary">
                               <i class="bi bi-pencil-fill"></i> 
                             </button>
-                            <button type="button" (click)="seleccionar(cliente)" class="btn btn-secondary">
+                            <button type="button" aria-label="Seleccionar persona" (click)="seleccionar(cliente)" class="btn btn-secondary">
                               <i class="bi bi-send-fill"></i> 
                             </button>
-                            <button type="button" *ngIf="buscarDocumentos" (click)="seleccionarBuscarDocumento(cliente)" class="btn btn-secondary">
+                            <button type="button" *ngIf="buscarDocumentos" aria-label="Consultar documentos" (click)="seleccionarBuscarDocumento(cliente)" class="btn btn-secondary">
                                 <i class="bi bi-file-earmark-text"></i> 
                             </button>
                         <!--    <button type="button" (click)="eliminar(cliente)"  class="btn btn-secondary">
