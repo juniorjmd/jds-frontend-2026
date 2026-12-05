@@ -72,6 +72,7 @@
             class="app-topbar__user-button"
             type="button"
             [attr.aria-expanded]="isDropdownActive"
+            [attr.aria-label]="'Usuario activo: ' + (usuario?.nombre || 'Usuario')"
             aria-controls="app-user-menu"
             (click)="toggleDropdown($event)"
           >
