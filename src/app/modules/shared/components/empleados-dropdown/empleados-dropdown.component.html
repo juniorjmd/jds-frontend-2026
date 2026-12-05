@@ -3,8 +3,8 @@
         <button type="button" class="btn app-inline-dropdown__value">
             <span>{{ selectedValue!.nombreCompleto }}</span>
         </button>
-        <button type="button" class="btn app-inline-dropdown__toggle dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"></button>
-        <ul class="dropdown-menu app-inline-dropdown__menu" aria-labelledby="dropdownMenuOffset">
+        <button type="button" class="btn app-inline-dropdown__toggle dropdown-toggle" aria-label="Seleccionar empleado" data-bs-toggle="dropdown" aria-expanded="false"></button>
+        <ul class="dropdown-menu app-inline-dropdown__menu">
             <li *ngFor="let option of options" (click)="selectOption(option)">
                 <a class="dropdown-item app-inline-dropdown__item">
                     <span>{{ option.nombreCompleto }}</span>
