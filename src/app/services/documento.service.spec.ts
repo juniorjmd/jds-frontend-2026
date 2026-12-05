@@ -44,6 +44,24 @@ describe('DocumentoService', () => {
     localStorage.removeItem('sis41254#2@');
   });
 
+  it('should reuse a document request id across retries and rotate after success', () => {
+    service.cerrarDocumento(77).subscribe();
+    service.cerrarDocumento(77).subscribe();
+
+    const requests = httpMock.match('/documentos');
+    expect(requests.length).toBe(2);
+    const first = requests[0];
+    const second = requests[1];
+    expect(first.request.body._request_id).toBe(second.request.body._request_id);
+
+    first.flush({ ok: true, data: { documentoFinal: {} } });
+    second.flush({ ok: true, data: { documentoFinal: {} } });
+
+    service.cerrarDocumento(77).subscribe();
+    const next = httpMock.expectOne('/documentos');
+    expect(next.request.body._request_id).not.toBe(first.request.body._request_id);
+  });
+
   it('should return standard documents by active box payload from backend', () => {
     let actualResponse: any;
 

@@ -15,7 +15,7 @@ import { Contador } from '../interfaces/contador';
 import { MediosDePagoModel } from '../models/ventas/medios-de-pago.model';
 import { DocpagosModel } from '../models/ventas/pagos.model';
 import { BodegasModule } from '../models/bodegas/bodegas.module';
-import { BehaviorSubject, map, Observable } from 'rxjs';
+import { BehaviorSubject, catchError, map, Observable, tap, throwError } from 'rxjs';
 import { DocumentoCierreRequest } from '../interfaces/producto-request';
 import { DocumentosModel } from '../models/ventas/documento.model';
 import { ConfigService } from './config.service';
@@ -34,6 +34,7 @@ import { GenericMultiRecordsPayload, GenericMutationPayload, GenericRecordsPaylo
 })
 export class cajasServices { 
     urlVentas = this.configService.url.action + "ventas/";
+    private purchaseRequestIds = new Map<string, string>();
 
     private cajaSource = new BehaviorSubject<any>(null);
     currentCaja = this.cajaSource.asObservable();
@@ -330,18 +331,27 @@ return this.http
         return this.http.post<DocumentoCierreRequest>(this.urlVentas  , datos, httpOptions()) ;
     }
       setPagoDocumentoCompraCredito(origen:string, idDocumento:number  , pagos:DocpagosModel[], _numCuotas = 1 ,  _numDiasCuotas = 30 ):Observable<DocumentoCierreRequest>{
-       const requestId = this.createPurchaseRequestId(idDocumento);
+       const requestId = this.getPurchaseRequestId(`credit:${idDocumento}`);
         let datos = {"action": actions.actionAsignarNewCompraCredito ,
         "_ordenDocumento" : idDocumento, 
         "_pagos" : pagos , _numCuotas , _numDiasCuotas ,
         "_request_id": requestId,
         _remision : (origen == 'remision')?true:undefined
        }; 
-        return this.http.post<DocumentoCierreRequest>(this.urlVentas  , datos, httpOptions()) ;
+        return this.http.post<DocumentoCierreRequest>(this.urlVentas, datos, httpOptions()).pipe(
+          tap((response: DocumentoCierreRequest) => this.clearPurchaseRequestIdOnSuccess(`credit:${idDocumento}`, response)),
+          catchError((error) => {
+            if ((error as any)?.status === 409) {
+              this.purchaseRequestIds.delete(`credit:${idDocumento}`);
+            }
+            return throwError(() => error);
+          })
+        );
     } 
      setPagoDocumentoCompraCreditoEdit(origen:string,   pagos:DocpagosModel[], _numCuotas = 1 ,  _numDiasCuotas = 30 , 
         doc:DocumentosModel):Observable<DocumentoCierreRequest>{
-       const requestId = this.createPurchaseRequestId(doc.orden);
+       const key = `credit-edit:${doc.orden}`;
+       const requestId = this.getPurchaseRequestId(key);
         let datos = {"action": actions.actionAsignarNewCompraCreditoEdicion ,
         "_ordenDocumento" : doc.orden, 
         "_fecha":doc.fecha , "_establecimiento" : doc.establecimiento , "_proveedor":doc.cliente,
@@ -350,12 +360,45 @@ return this.http
         "_request_id": requestId,
         _remision : (origen == 'remision')?true:undefined
        }; 
-        return this.http.post<DocumentoCierreRequest>(this.urlVentas  , datos, httpOptions()) ;
+        return this.http.post<DocumentoCierreRequest>(this.urlVentas, datos, httpOptions()).pipe(
+          tap((response: DocumentoCierreRequest) => this.clearPurchaseRequestIdOnSuccess(key, response)),
+          catchError((error) => {
+            if ((error as any)?.status === 409) {
+              this.purchaseRequestIds.delete(key);
+            }
+            return throwError(() => error);
+          })
+        );
     } 
 
-    private createPurchaseRequestId(documentOrder: number): string {
-      const randomPart = Math.random().toString(36).slice(2);
-      return `purchase:${documentOrder}:${Date.now()}:${randomPart}`;
+    private getPurchaseRequestId(key: string): string {
+      const existing = this.purchaseRequestIds.get(key);
+      if (existing) {
+        return existing;
+      }
+      const randomPart = this.createRandomRequestPart();
+      const requestId = `purchase:${key}:${Date.now()}:${randomPart}`;
+      this.purchaseRequestIds.set(key, requestId);
+      return requestId;
+    }
+
+    private createRandomRequestPart(): string {
+      const random = new Uint32Array(4);
+      if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+        crypto.getRandomValues(random);
+      } else {
+        for (let i = 0; i < random.length; i++) {
+         random[i] = Math.floor(Math.random() * 0x100000000);
+        }
+      }
+      return Array.from(random).map(value => value.toString(16).padStart(8, '0')).join('');
+    }
+
+    private clearPurchaseRequestIdOnSuccess(key: string, response: DocumentoCierreRequest): void {
+      const success = (response as any)?.error === 'ok' || (response as any)?.ok === true;
+      if (success) {
+        this.purchaseRequestIds.delete(key);
+      }
     }
 
     private normalizeWrappedRecords<T>(response: ApiResponse<GenericRecordsPayload<T>>): ApiResponse<GenericRecordsPayload<T>> {

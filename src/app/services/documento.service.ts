@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable, map } from 'rxjs';
+import { catchError, Observable, map, tap, throwError } from 'rxjs';
 import { actions } from '../models/app.db.actions';
 import { httpOptions, url } from '../models/app.db.url';
 import { vistas } from '../models/app.db.view';
@@ -47,7 +47,8 @@ export interface LegacyObjectArrayResponse<T> {
   providedIn: 'root'
 })
 export class DocumentoService {
- 
+  private documentRequestIds = new Map<string, string>();
+
 constructor(private http: HttpClient, private loading: loading , private configService:ConfigService) {
     CustomConsole.log('servicio documentos');
   }
@@ -817,16 +818,50 @@ getCuentasXPagarByfecha(_fechaInicio:string, _fechaFin:string): Observable<Credi
     return this.http.post<ApiResponse<GenericMutationPayload>>(this.configService.url.actionDocumentos, datos, httpOptions());
   }
 
+  private getDocumentRequestId(key: string): string {
+    const existing = this.documentRequestIds.get(key);
+    if (existing) {
+      return existing;
+    }
+
+    const random = new Uint32Array(4);
+    if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+      crypto.getRandomValues(random);
+    } else {
+      for (let i = 0; i < random.length; i++) {
+        random[i] = Math.floor(Math.random() * 0x100000000);
+      }
+    }
+    const randomPart = Array.from(random)
+      .map(value => value.toString(16).padStart(8, '0'))
+      .join('');
+    const requestId = `${key}:${Date.now()}:${randomPart}`;
+    this.documentRequestIds.set(key, requestId);
+    return requestId;
+  }
+
   cerrarDocumento(documento: number): Observable<ApiResponse<GenericMutationPayload>> {
-    const randomPart = Math.random().toString(36).slice(2);
-    const requestId = `document:${documento}:${Date.now()}:${randomPart}`;
+    const key = `document:${documento}`;
+    const requestId = this.getDocumentRequestId(key);
     let datos = {
       "action": actions.actionCerarDocumentos,
       "_documento": documento,
       "_request_id": requestId
     };
     CustomConsole.log('crearDocumento activo', this.configService.url.actionDocumentos, datos, httpOptions());
-    return this.http.post<ApiResponse<GenericMutationPayload>>(this.configService.url.actionDocumentos, datos, httpOptions());
+    return this.http.post<ApiResponse<GenericMutationPayload>>(this.configService.url.actionDocumentos, datos, httpOptions()).pipe(
+      tap((response) => {
+        if (response?.ok) {
+          this.documentRequestIds.delete(key);
+        }
+      }),
+      catchError((error) => {
+        if ((error as any)?.status === 409) {
+          this.documentRequestIds.delete(key);
+        }
+        return throwError(() => error);
+      })
+    );
   }
 
   cerrarDocumentoRemision(documento: number): Observable<ApiResponse<GenericMutationPayload>> {
