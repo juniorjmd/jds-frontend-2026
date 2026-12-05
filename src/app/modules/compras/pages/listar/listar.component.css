@@ -34,3 +34,17 @@
     padding: 1rem 0;
     color: var(--app-text-soft);
 }
+
+.compras-list-page { min-width: 0; }
+.compras-list-page__title { font-size: 1.4rem; }
+.compras-list-page__surface { min-width: 0; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; }
+.compras-list-page__table-wrap { overflow-x: auto; }
+.table { margin-bottom: 0; }
+.table th { font-size: .85rem; white-space: nowrap; }
+.table td { vertical-align: middle; }
+.table td:nth-child(n+4):nth-child(-n+9) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table td:nth-child(9) { font-weight: 700; color: #134e4a; }
+.compra-list-action { min-width: 44px; min-height: 44px; color: #0f766e; border: 1px solid #cbd5e1; }
+.compras-list-page .btn:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
+.compras-list-page nav .btn { min-height: 44px; }
+.compras-list-page__empty { text-align: center; padding: 2rem; border: 1px dashed #cbd5e1; border-radius: 12px; }
