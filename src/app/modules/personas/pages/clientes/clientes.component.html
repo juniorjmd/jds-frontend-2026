@@ -3,13 +3,13 @@
     class="navbar navbar-expand-lg navbar-light bg-light"
     style="background-color: transparent !important"
   >
-    <a class="navbar-brand" [routerLink]="['/home/inicio']">
+    <a class="navbar-brand" aria-label="Inicio" [routerLink]="['/home/inicio']">
       <i class="bi bi-folder-minus" title="menú inicial"></i>
     </a>
-    <a class="navbar-brand" [routerLink]="['listado']">
+    <a class="navbar-brand" aria-label="Listado de clientes" [routerLink]="['listado']">
       <i class="bi bi-house-door" title="listado Cliente"></i>
     </a>
-    <a class="navbar-brand" [routerLink]="['maestros']">
+    <a class="navbar-brand" aria-label="Maestros de clientes" [routerLink]="['maestros']">
       <i class="bi bi-gear" title="maestros Clientes"></i>
     </a>
 
@@ -20,7 +20,7 @@
       data-target="#navbarSupportedContent"
       aria-controls="navbarSupportedContent"
       aria-expanded="false"
-      aria-label="Toggle navigation"
+      aria-label="Alternar navegación"
     >
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -37,9 +37,9 @@
       #buscarCliente
       (keyup.enter)="buscaCliente($event, buscarCliente.value)"
       placeholder="Buscar Clientes"
-      aria-label="Search"
+      aria-label="Buscar clientes"
     />
-    <button (click)="buscaCliente($event, buscarCliente.value)" class="btn btn-info my-2 my-sm-0">
+    <button type="button" aria-label="Buscar cliente" (click)="buscaCliente($event, buscarCliente.value)" class="btn btn-info my-2 my-sm-0">
       <i class="bi bi-search"></i>  
   </button>
     <button
