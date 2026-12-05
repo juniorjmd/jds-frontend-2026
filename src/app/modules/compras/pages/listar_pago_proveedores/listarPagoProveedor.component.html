@@ -27,8 +27,8 @@
                         <td>{{venta.descuento | currency:'USD'}}</td>
                         <td>{{venta.valorIVA | currency:'USD'}}</td>
                         <td>{{venta.valorTotal | currency:'USD'}}</td>
-                        <td><i class="bi bi-printer boton_activo" (click)="imprimirFactura(venta)"></i></td>
-                        <td><i class="bi bi-list boton_activo" (click)="VerFactura(venta)"></i></td>
+                        <td><button type="button" class="btn compra-list-action" aria-label="Imprimir pago" (click)="imprimirFactura(venta)"><i class="bi bi-printer" aria-hidden="true"></i></button></td>
+                        <td><button type="button" class="btn compra-list-action" aria-label="Ver pago" (click)="VerFactura(venta)"><i class="bi bi-list" aria-hidden="true"></i></button></td>
                     </tr>
                 </tbody>
             </table>
