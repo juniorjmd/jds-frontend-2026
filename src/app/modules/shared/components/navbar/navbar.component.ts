@@ -23,6 +23,7 @@ export class NavbarComponent implements OnInit, OnDestroy, AfterViewChecked {
   menusUsuario: RecursoDetalle[] = [];
   usuario?: Usuario;
   isDropdownActive = false;
+  isHelpOpen = false;
   isSidebarExpanded = false;
   moduleActive = '';
   readonly moduleBanner;
@@ -70,6 +71,7 @@ export class NavbarComponent implements OnInit, OnDestroy, AfterViewChecked {
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe(() => {
         this.isSidebarExpanded = false;
+        this.isHelpOpen = false;
       });
   }
 
@@ -112,6 +114,11 @@ export class NavbarComponent implements OnInit, OnDestroy, AfterViewChecked {
 
   @HostListener('document:keydown.escape')
   handleEscape(): void {
+    if (this.isHelpOpen) {
+      this.isHelpOpen = false;
+      this.elementRef.nativeElement.querySelector<HTMLElement>('.app-topbar__module-help')?.focus();
+      return;
+    }
     this.closeSidebar(true);
     if (this.isDropdownActive) this.elementRef.nativeElement.querySelector<HTMLElement>('.app-topbar__user-button')?.focus();
     this.hideDropdown();
