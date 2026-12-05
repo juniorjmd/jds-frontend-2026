@@ -1,0 +1,4 @@
+:host { display:block; background:#fff; border:1px solid #cbd5e1; border-radius:12px; padding:1rem; }
+.row { row-gap:.5rem; margin-bottom:.5rem; }
+input,select { min-height:44px; max-width:100%; border:1px solid #64748b; border-radius:8px; }
+input:focus-visible,select:focus-visible { outline:2px solid #0f766e; outline-offset:2px; }
