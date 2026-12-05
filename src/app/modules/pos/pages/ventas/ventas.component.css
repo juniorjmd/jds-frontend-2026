@@ -2,11 +2,6 @@
     display: block;
 }
 
-elemt-empdropdown,
-elemt-docdropdown {
-    width: 100% !important;
-    display: block;
-}
 
 .ventas-shell {
     --ventas-gap: 0.55rem;
@@ -124,28 +119,6 @@ elemt-docdropdown {
     grid-auto-rows: max-content;
 }
 
-.ventas-card {
-    padding: 0.75rem;
-}
-
-.ventas-card--controls,
-.ventas-card--table {
-    overflow: hidden;
-}
-
-.ventas-card--table {
-    min-height: 0;
-}
-
-.ventas-card__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-bottom: 0.75rem;
-}
-
 .ventas-card__title {
     margin: 0;
     font-size: 1.15rem;
@@ -168,179 +141,9 @@ elemt-docdropdown {
     border: 1px solid rgba(54, 44, 38, 0.12);
 }
 
-.ventas-search {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.6rem;
-}
 
 .ventas-search__input {
     min-width: 0;
-}
-
-.tablaProductos {
-    height: 100%;
-    min-height: 320px;
-    overflow: auto;
-}
-
-.ventas-table__icon {
-    width: 30px;
-    height: 30px;
-    padding: 0;
-    border: 1px solid rgba(181, 70, 70, 0.14);
-    border-radius: 50%;
-    background: rgba(181, 70, 70, 0.1);
-    color: var(--app-danger);
-    font-size: 0.9rem;
-}
-
-.ventas-table__icon.is-edit {
-    border-color: rgba(37, 99, 235, 0.16);
-    background: rgba(37, 99, 235, 0.08);
-    color: #1d4ed8;
-}
-
-.ventas-table__actions-head,
-.ventas-table__actions-cell {
-    width: 72px;
-}
-
-.ventas-table__actions-cell {
-    white-space: nowrap;
-}
-
-.ventas-table__actions-cell .ventas-table__icon + .ventas-table__icon {
-    margin-left: 0.35rem;
-}
-
-.ventas-table__product strong {
-    color: var(--app-text);
-    font-weight: 700;
-}
-
-.ventas-table__total {
-    font-weight: 800;
-    color: var(--app-primary);
-}
-
-.ventas-empty {
-    display: grid;
-    place-items: center;
-    gap: 0.5rem;
-    min-height: 220px;
-    text-align: center;
-    color: var(--app-text-soft);
-    padding: 1.5rem;
-}
-
-.ventas-empty i {
-    font-size: 2rem;
-    color: var(--app-primary);
-}
-
-.ventas-payment-list {
-    display: grid;
-    gap: 0.4rem;
-}
-
-.ventas-payment-item {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 112px;
-    gap: 0.45rem;
-    align-items: center;
-    padding: 0.45rem 0.55rem;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.52);
-    border: 1px solid rgba(148, 163, 184, 0.12);
-}
-
-.ventas-payment-item__label {
-    min-width: 0;
-}
-
-.ventas-payment-item__label strong {
-    display: block;
-    color: var(--app-text);
-    font-size: 0.88rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.ventas-payment-item__input {
-    text-align: right;
-    font-weight: 700;
-    min-height: 40px;
-    padding: 0.45rem 0.7rem;
-    border-radius: 10px;
-}
-
-.ventas-summary-list {
-    margin-top: 0.75rem;
-}
-
-.ventas-summary-list--compact {
-    gap: 0.45rem;
-}
-
-.ventas-summary-list--compact .app-keyvalue {
-    padding-bottom: 0.45rem;
-}
-
-.ventas-summary-footer {
-    margin-top: 0.55rem;
-    display: flex;
-    justify-content: center;
-}
-
-.ventas-summary-footer__item {
-    width: min(100%, 240px);
-    padding: 0.7rem 0 0;
-    border-top: 1px solid rgba(148, 163, 184, 0.2);
-    border-bottom: 0;
-    justify-content: center;
-    text-align: center;
-}
-
-.ventas-summary-footer__item .app-keyvalue__label,
-.ventas-summary-footer__item .app-keyvalue__value {
-    width: 100%;
-    text-align: center;
-}
-
-.ventas-summary-footer__item .app-keyvalue__value {
-    font-size: 1.22rem;
-    color: var(--app-primary);
-}
-
-.ventas-card--summary {
-    min-height: 100%;
-}
-
-.ventas-card--totals {
-    overflow: hidden;
-}
-
-.ventas-card--totals .ventas-card__head,
-.ventas-card--summary .ventas-card__head {
-    margin-bottom: 0.6rem;
-}
-
-.ventas-summary-board {
-    display: grid;
-    gap: 1rem;
-    align-items: start;
-}
-
-.ventas-summary-board__stats {
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-}
-
-.ventas-summary-board__totals {
-    display: grid;
-    gap: 0.75rem;
-    padding: 0.2rem 0;
 }
 
 .ventas-shell__truck-icon {
@@ -384,20 +187,10 @@ elemt-docdropdown {
         grid-area: summary;
         align-self: start;
     }
-
-    .ventas-summary-board {
-        grid-template-columns: 1fr;
-    }
 }
 
 @media (max-width: 767px) {
-    .ventas-card {
-        padding: 0.85rem;
-    }
-
-    .ventas-toolbar-search,
-    .ventas-search,
-    .ventas-payment-item {
+    .ventas-toolbar-search {
         grid-template-columns: 1fr;
     }
 
