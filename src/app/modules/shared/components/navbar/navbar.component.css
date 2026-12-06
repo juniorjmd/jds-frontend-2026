@@ -54,9 +54,7 @@
     object-fit: contain;
 }
 
-.app-topbar__brand-copy {
-    min-width: 0;
-}
+
 
 .app-topbar__brand-copy strong {
     color: var(--app-text);
@@ -72,9 +70,7 @@
     font-weight: 600;
 }
 
-.app-topbar__search {
-    min-width: 0;
-}
+
 
 .app-topbar__module-banner {
     flex-wrap: wrap;
@@ -87,7 +83,6 @@
 
 .app-topbar__module-main {
     gap: 0.65rem;
-    min-width: 0;
 }
 
 .app-topbar__module-main strong {
@@ -112,7 +107,6 @@
 }
 
 .app-topbar__module-meta {
-    min-width: 0;
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
@@ -153,12 +147,10 @@
 
 .app-topbar__user {
     position: relative;
-    min-width: 0;
     max-width: 100%;
 }
 
 .app-topbar__user-button {
-    min-width: 0;
     max-width: 100%;
     border: var(--nav-border);
     background: rgba(255, 255, 255, 0.88);
@@ -185,7 +177,6 @@
 
 .app-topbar__user-meta {
     text-align: left;
-    min-width: 0;
 }
 
 .app-topbar__user-meta small {
@@ -252,6 +243,7 @@
 .app-sidebar__surface {
     gap: 1rem;
     padding: 1rem;
+    width: 100%;
     height: 100%;
     border-radius: 12px;
     background: var(--app-nav);
@@ -275,25 +267,21 @@
     gap: 0.5rem;
 }
 
-.app-sidebar.app-sidebar-collapsed .app-sidebar__surface {
+.app-sidebar-collapsed .app-sidebar__surface {
     width: 84px;
     padding-inline: .55rem;
 }
 
-.app-sidebar.is-expanded .app-sidebar__surface {
+.is-expanded .app-sidebar__surface {
     width: min(320px, calc(100vw - 2rem));
     box-shadow: 0 24px 48px rgba(15, 23, 42, 0.26);
 }
 
-:is(.app-topbar__brand, .app-topbar__search, .app-topbar__module-main, .app-topbar__module-banner, .app-topbar__actions) {
-    display: flex;
-    align-items: center;
-}
+.app-topbar__module-banner { align-items: center; }
 
-:is(.app-topbar__brand-copy, .app-topbar__user-meta, .app-sidebar__surface, .app-sidebar__menu) {
-    display: flex;
-    flex-direction: column;
-}
+.app-topbar__user-meta { display:flex; flex-direction:column; }
+
+:is(.app-topbar__brand-copy, .app-topbar__search, .app-topbar__module-main, .app-topbar__module-meta, .app-topbar__user, .app-topbar__user-button, .app-topbar__user-meta) { min-width: 0; }
 
 @media (min-width: 1200px) {
     .app-topbar {
@@ -336,11 +324,11 @@
         width: auto;
     }
 
-    .app-sidebar.app-sidebar-collapsed {
+    .app-sidebar-collapsed {
         display: none;
     }
 
-    .app-sidebar.is-expanded .app-sidebar__surface {
+    .is-expanded .app-sidebar__surface {
         width: min(320px, 100%);
     }
 }
