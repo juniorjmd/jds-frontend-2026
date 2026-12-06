@@ -29,3 +29,9 @@
   informe consolidado exclusivamente en `jds-docs-2026/main`.
 - No publicar en main del repositorio funcional, hacer merges, force push,
   despliegues ni modificar contratos visuales fuera del alcance aprobado.
+
+## Política de pruebas de aceptación WAMP
+
+Las pruebas de aceptación de la aplicación deben seguir la política canónica
+publicada en [jds-docs-2026/AGENTS.md](https://github.com/juniorjmd/jds-docs-2026/blob/main/AGENTS.md#pruebas-de-aceptación-wamp).
+No duplicar aquí sus reglas.
