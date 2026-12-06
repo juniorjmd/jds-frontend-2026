@@ -1,7 +1,7 @@
 <div *ngIf="sucursal.length > 0" class="app-shell-nav">
   <header class="app-topbar sticky-top">
     <div class="app-topbar__surface">
-      <div class="app-topbar__brand">
+      <div class="app-topbar__brand d-flex align-items-center">
         <button
           type="button"
           class="btn app-topbar__menu-toggle"
@@ -23,17 +23,17 @@
             class="app-topbar__logo"
           />
         </span>
-        <span class="app-topbar__brand-copy">
+        <span class="app-topbar__brand-copy d-flex flex-column">
           <strong>{{ sucursal[0].nombre_suc }}</strong>
           <span class="app-topbar__eyebrow">POS unificado / operación central</span>
         </span>
         </button>
       </div>
 
-      <div class="app-topbar__search">
+      <div class="app-topbar__search d-flex align-items-center">
         <ng-container *ngIf="moduleBanner(); else defaultModuleBanner">
-          <div class="app-topbar__module-banner">
-            <div class="app-topbar__module-main">
+          <div class="app-topbar__module-banner d-flex">
+            <div class="app-topbar__module-main d-flex align-items-center">
               <strong>{{ moduleBanner()!.title }}</strong>
               <button
                 *ngIf="moduleBanner()!.helpText"
@@ -59,15 +59,15 @@
         </ng-container>
 
         <ng-template #defaultModuleBanner>
-          <div class="app-topbar__module-banner">
-            <div class="app-topbar__module-main">
+          <div class="app-topbar__module-banner d-flex">
+            <div class="app-topbar__module-main d-flex align-items-center">
               <strong>{{ getCurrentModuleTitle() }}</strong>
             </div>
           </div>
         </ng-template>
       </div>
 
-      <div class="app-topbar__actions">
+      <div class="app-topbar__actions d-flex align-items-center">
         <div
           class="app-topbar__user"
         >
@@ -101,9 +101,9 @@
   <div class="app-sidebar-backdrop" *ngIf="isSidebarExpanded" (click)="closeSidebar(true)"></div>
 
   <aside id="app-main-sidebar" class="app-sidebar" [ngClass]="{ 'is-expanded': isSidebarExpanded, 'app-sidebar-collapsed': !isSidebarExpanded }">
-    <div class="app-sidebar__surface" (click)="$event.stopPropagation()">
+    <div class="app-sidebar__surface d-flex flex-column" (click)="$event.stopPropagation()">
       <nav class="app-sidebar__nav" aria-label="Menú principal" (click)="handleSidebarNavClick($event)">
-        <ul class="app-sidebar__menu">
+        <ul class="app-sidebar__menu d-flex flex-column">
           <ng-container *ngFor="let recurso of this.usuario?.permisos">
             <shared-menu-item-li [recurso]="recurso" [sidebarExpanded]="isSidebarExpanded" (expandSidebar)="isSidebarExpanded = true"></shared-menu-item-li>
           </ng-container>
