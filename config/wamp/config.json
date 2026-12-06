@@ -1,0 +1,18 @@
+{
+  "baseURL": "http://jds-backend.test/api/",
+  "endpoints": {
+    "action": "",
+    "inventario": "inventario/",
+    "actionDocumentos": "documentos/",
+    "actionVentas": "ventas/",
+    "admin": "admin/",
+    "login": "login/",
+    "datosIniciales": "datosiniciales/",
+    "brand": "brand/",
+    "csv_manager": "csv_manager/"
+  },
+  "printer": {
+    "namePrinterGenerico": "impresora_punto_de_venta"
+  },
+  "enviroment": "dev"
+}

@@ -109,20 +109,85 @@ Se inició la alineación del módulo `Carwash` para las acciones de caja:
 - el módulo consume el envelope estándar del backend nuevo
 - la adaptación del contrato queda aislada en `Cajas.services`
 
+## Modulo Admin: trabajo reciente
+
+Se alineó `Admin` entre backend y frontend para cubrir recursos, permisos, creación de usuario y operaciones contables.
+
+### Cambios aplicados
+
+- se agregaron tipos del módulo:
+  - `src/app/interfaces/admin-response.interface.ts`
+- se actualizó `src/app/services/usuario.services.ts` para:
+  - desempaquetar `GET_ALL_RECURSOS`, `GET_ALL_RECURSOS_BY_PERFIL`, `SET_PERFIL_RECURSO` y `CREAR_USUARIO`
+  - centralizar errores con `getErrorMessage()`
+- se actualizó `src/app/services/cntContables.service.ts` para:
+  - desempaquetar `CREAR_OPERACION_MANUAL`, `CREAR_OPERACIONES_PREESTABLECIDAS` y `EJECUTAR_OPERACIONES_PREESTABLECIDAS`
+  - centralizar errores con `getErrorMessage()`
+- se adaptaron consumidores directos del módulo:
+  - permisos
+  - creación de usuario
+  - operaciones contables
+  - modales de traslados contables
+- se agregaron pruebas:
+  - `src/app/services/usuario.services.spec.ts`
+  - `src/app/services/cntContables.service.spec.ts`
+
+### Resultado esperado
+
+- `Admin` deja de depender del contrato HTTP legacy
+- los servicios se convierten en la capa de adaptación del módulo
+- los componentes ya no leen `e.error.error` en los flujos principales revisados
+
+## Modulo DatosIniciales: trabajo reciente
+
+Se alineó `DatosIniciales` para la lectura de sucursal principal desde el contrato estándar del backend nuevo.
+
+### Cambios aplicados
+
+- se agregaron tipos del módulo:
+  - `src/app/interfaces/datos-iniciales-response.interface.ts`
+- se actualizó `src/app/services/DatosIniciales.services.ts` para:
+  - desempaquetar `data.branches`
+  - centralizar errores con `getErrorMessage()`
+- se adaptaron consumidores directos del login:
+  - `src/app/modules/login/pages/login/login.component.ts`
+  - `src/app/modules/login/pages/forgotPassWord/forgotPassWord.component.ts`
+- se agregó prueba:
+  - `src/app/services/DatosIniciales.services.spec.ts`
+
+## Modulo Inventario: trabajo reciente
+
+Se alineó `Inventario` para que `ProductoService` consuma el contrato estándar del backend nuevo.
+
+### Cambios aplicados
+
+- se agregaron tipos del módulo:
+  - `src/app/interfaces/inventario-response.interface.ts`
+- se actualizó `src/app/services/producto.service.ts` para:
+  - desempaquetar `ok/data/error`
+  - centralizar errores con `getErrorMessage()`
+  - adaptar productos, producto individual, existencias, precargue, categorias y bodegas
+- se agregó prueba:
+  - `src/app/services/producto.service.spec.ts`
+
+### Resultado esperado
+
+- el frontend deja de depender del payload HTTP legacy de `inventario`
+- la compatibilidad transitoria con `error/numdata/data` queda encapsulada en `ProductoService`
+- el backend puede mantener una sola forma de respuesta estándar
+- en entorno Apache local las llamadas autenticadas del módulo también envían `X-Session-Token` además de `Authorization`
+
 ## Documentación por feature
 
-Cada cambio importante debe quedar documentado en `pr-features`.
+En el espacio de trabajo compartido, las fichas anteriores están en `../miscelaneo/documentacion/frontend/pr-features/` y las colecciones de Postman en `../miscelaneo/exportes/frontend/postman/`.
 
-Ejemplo actual:
-
-- `pr-features/01-auth-response-alignment/01-SPECS.md`
-- `pr-features/01-auth-response-alignment/02-IMPLEMENTATION.md`
-- `pr-features/01-auth-response-alignment/03-ACCEPTANCE_CRITERIA.md`
-- `pr-features/02-carwash-response-alignment/01-SPECS.md`
-- `pr-features/02-carwash-response-alignment/02-IMPLEMENTATION.md`
-- `pr-features/02-carwash-response-alignment/03-ACCEPTANCE_CRITERIA.md`
+Los scripts SQL de referencia están en `../base_de_datos/frontend/`. Angular arranca en `src/main.ts` y carga `src/assets/config.json` mediante `ConfigService`. Las configuraciones antiguas quedaron fuera de los assets publicados, en `../miscelaneo/historico/frontend/`.
 
 ## Desarrollo local
+
+### Wamp con dominios locales
+
+`npm run build:wamp` compila Angular en `dist/jds_carwash_wamp/`. El VirtualHost `jds-carwash.test` sirve esa carpeta desde la raíz del dominio y usa la API en `http://jds-backend.test/api/`. Ambos nombres resuelven a `127.0.0.1` mediante el archivo hosts de Windows.
 
 ### Instalar dependencias
 
@@ -160,6 +225,25 @@ Prueba puntual del módulo `Carwash`:
 
 ```bash
 ng test jds_carwash --watch=false --browsers ChromeHeadless --include src/app/services/Cajas.services.spec.ts
+```
+
+Pruebas puntuales del módulo `Admin`:
+
+```bash
+ng test jds_carwash --watch=false --browsers ChromeHeadless --include src/app/services/usuario.services.spec.ts
+ng test jds_carwash --watch=false --browsers ChromeHeadless --include src/app/services/cntContables.service.spec.ts
+```
+
+Prueba puntual del módulo `DatosIniciales`:
+
+```bash
+ng test jds_carwash --watch=false --browsers ChromeHeadless --include src/app/services/DatosIniciales.services.spec.ts
+```
+
+Prueba puntual del módulo `Inventario`:
+
+```bash
+ng test jds_carwash --watch=false --browsers ChromeHeadless --include src/app/services/producto.service.spec.ts
 ```
 
 Nota:

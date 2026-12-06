@@ -11,6 +11,7 @@ import { CategoriasComponent } from './pages/categorias/categorias.component';
 import { ContadoresComponent } from './pages/contadores/contadores.component';
 import { CuentasCntComponent } from './modules/cuentas-contables/cuentas-cnt.component';
 import { CrearComponent } from './pages/establecimientos/crear.component';
+import { EstablecimientosComponent } from './pages/establecimientos/establecimientos.component';
 import { ImpuestosComponent } from './pages/impuestos/impuestos.component';
 import { MediosDePagoComponent } from './pages/medios-de-pago/medios-de-pago.component';
 import { ProductosComponent } from './pages/productos/productos.component';
@@ -30,6 +31,12 @@ import { ModalUpdateProductoComponent } from './modals/modalUpdateProducto/modal
 import { ModalInOutDetalleActividad } from './modals/modalExcluirIncluirDetalleActividad/modalExcluirIncluirDetalleActividad.component';
 import { ModalChangeFechaActividadComponent } from './modals/modalChangeFechaActividad/modalChangeFechaActividad.component';
 import { IndexComponent } from './index/index.component';
+import { MedioPagoDialogComponent } from './modals/medio-pago-dialog/medio-pago-dialog.component';
+import { CajaDialogComponent } from './modals/caja-dialog/caja-dialog.component';
+import { ContadorDialogComponent } from './modals/contador-dialog/contador-dialog.component';
+import { DescuentoDialogComponent } from './modals/descuento-dialog/descuento-dialog.component';
+import { BodegaDialogComponent } from './modals/bodega-dialog/bodega-dialog.component';
+import { InventarioLayoutComponent } from './components/inventario-layout/inventario-layout.component';
 
  
 @NgModule({
@@ -42,11 +49,18 @@ import { IndexComponent } from './index/index.component';
     ProductosComponent,
     TiposEstablComponent,
     TiposDeDocumentosComponent,
+    EstablecimientosComponent,
     CrearComponent,
     CuentasCntComponent,
     ImpuestosComponent,
     CajasNuevaComponent,
     CajasDetalleComponent,
+    MedioPagoDialogComponent,
+    CajaDialogComponent,
+    ContadorDialogComponent,
+    DescuentoDialogComponent,
+    BodegaDialogComponent,
+    InventarioLayoutComponent,
     AdminCategoriasComponent,
     DescuentosComponent,
     ActividadDescuentoComponent,ModalInOutDetalleActividad,ModalChangeFechaActividadComponent,

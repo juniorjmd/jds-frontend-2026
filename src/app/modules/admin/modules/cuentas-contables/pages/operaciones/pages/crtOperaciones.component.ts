@@ -17,6 +17,9 @@ import Swal from 'sweetalert2';
 import { ModalUpdateTransactionTmpComponent } from '../../../modals/modalUpdateTransactionTmp/modalUpdateTransactionTmp.component';
 import { FndClienteComponent } from 'src/app/modules/shared/modals/fnd-cliente/fnd-cliente.component';
 import { ClientesModel } from 'src/app/models/clientes/clientes.module';
+import { AdminOperationResponse } from 'src/app/interfaces/admin-response.interface';
+import { ApiResponse } from 'src/app/interfaces/api-response.interface';
+import { GenericMutationPayload, GenericRecordsPayload } from 'src/app/interfaces/generic-response.interface';
 
 @Component({
   selector: 'crear-operaciones',
@@ -59,7 +62,7 @@ export class CrearOperacionesComponent implements OnInit {
       //CustomConsole.log('cancelarOperacion' , value); 
       this.operCntTransacciones = [];
       this.limpiarMovimiento();
-    },error:error=>Swal.fire(error.error.error), complete: () =>  this.load.hide()})
+    },error:error=>Swal.fire(this.cntService.getErrorMessage(error)), complete: () =>  this.load.hide()})
   }
   buscarTerceroGasto (){
 
@@ -92,14 +95,14 @@ export class CrearOperacionesComponent implements OnInit {
         if (response.confirmado && response.datoDevolucion !== undefined ) {  
           this.subCuentaCreacion = response.datoDevolucion.id_scuenta!; 
           this.load.show();
-          this.cntService.getCntCuentasById(this.subCuentaCreacion).subscribe({next:(value:cntSubCuentaVwRequest)=>{
-            if(value.numdata > 0 ){
-              this.Mcuentas = [...this.Mcuentas , ...value.data  ];
+          this.cntService.getCntCuentasById(this.subCuentaCreacion).subscribe({next:(value:ApiResponse<GenericRecordsPayload<vwCntSubCuentaModel>>)=>{
+            if(value.ok && value.data.count > 0 ){
+              this.Mcuentas = [...this.Mcuentas , ...value.data.records  ];
               this.cntService.changeSubCuenta(this.Mcuentas);
               this.cuentas  = this.Mcuentas.filter(x=>x.cod_cuenta == this.selectedCuentaMayor);
             }
     
-          }, error:error=>Swal.fire(error.error.error), complete: () =>  this.load.hide()
+          }, error:error=>Swal.fire(this.cntService.getErrorMessage(error)), complete: () =>  this.load.hide()
           })
 
         }  
@@ -115,8 +118,8 @@ export class CrearOperacionesComponent implements OnInit {
   eliminarDato(dato:TransaccionesModel){
     this.load.show()
     this.cntService.deleteItemListadoOprTmp(dato.cod_transaccion).
-    subscribe({next:(value:any)=>{ if(value.error == 'ok'){this.getTransaccionesTemporales();}else{Swal.fire('error',value.error,'error')} },
-    error:error=>Swal.fire(error.error.error), complete: () =>  this.load.hide()
+    subscribe({next:(value:ApiResponse<GenericMutationPayload>)=>{ if(value.ok){this.getTransaccionesTemporales();}else{Swal.fire('error',value.error?.message ?? 'error en el servidor','error')} },
+    error:error=>Swal.fire(this.cntService.getErrorMessage(error)), complete: () =>  this.load.hide()
     })
   }
   editar(dato:vwTransaccionesModel){
@@ -149,12 +152,12 @@ export class CrearOperacionesComponent implements OnInit {
     //CustomConsole.log('guardaroperacion' , this.operacion);
     if(this.operacion.nombre == ''){Swal.fire('error', 'debe ingresar el nombre de la operacion' , 'warning') ; return;}
     if(this.operCntTransacciones.length <= 0 ){Swal.fire('error', 'No exiten movimientos para generar la operacion' , 'warning') ; return;}
-    this.cntService.setNewOperacion(this.operacion).subscribe({next:(value:any| null)=>{
-      if(value.error == 'ok'){
+    this.cntService.setNewOperacion(this.operacion).subscribe({next:(value:AdminOperationResponse)=>{
+      if(value.ok){
         this.limpiarMovimiento();
         this.getTransaccionesTemporales();
       }
-    },error : (e:any)=>Swal.fire(e.error.error), complete: () =>  this.load.hide()})
+    },error : (e:any)=>Swal.fire(this.cntService.getErrorMessage(e)), complete: () =>  this.load.hide()})
     
   }
   ngOnInit(): void {
@@ -164,18 +167,18 @@ export class CrearOperacionesComponent implements OnInit {
     this.cntService.currentCntClase.subscribe({next:(value:CntClasesModel[] | null)=>{
       this.clases = value??[] ;
       //CustomConsole.log(this.clases) 
-    },error : (e:any)=>Swal.fire(e.error.error), complete: () =>  this.load.hide()})
+    },error : (e:any)=>Swal.fire(this.cntService.getErrorMessage(e)), complete: () =>  this.load.hide()})
     
     this.cntService.currentCntGrupo.subscribe({next:(value:CntGruposModel[] | null)=>{
       this.Mgrupos = value??[] ;
       //CustomConsole.log(this.clases) 
-    },error : (e:any)=>Swal.fire(e.error.error), complete: () =>  this.load.hide()})
+    },error : (e:any)=>Swal.fire(this.cntService.getErrorMessage(e)), complete: () =>  this.load.hide()})
  
     this.cntService.currentCntcuentaM.subscribe({next:(value:CntCuentaMModel[] | null)=>{
       this.McuentasMayores = value??[] ;
       //CustomConsole.log(this.clases) 
       
-    },error : (e:any)=>Swal.fire(e.error.error)})
+    },error : (e:any)=>Swal.fire(this.cntService.getErrorMessage(e))})
     this.cntService.currentsubcuenta.subscribe({next:(value:vwCntSubCuentaModel[] | null)=>{
       this.Mcuentas = value??[] ;
       //CustomConsole.log(this.clases) 
@@ -183,7 +186,7 @@ export class CrearOperacionesComponent implements OnInit {
         this.onCuentaMayorChange() 
        this.newCntTransacciones.id_cuenta= this.subCuentaCreacion;
       }
-    },error : (e:any)=>Swal.fire(e.error.error), complete: () =>  this.load.hide()})
+    },error : (e:any)=>Swal.fire(this.cntService.getErrorMessage(e)), complete: () =>  this.load.hide()})
     
 
 
@@ -213,14 +216,14 @@ export class CrearOperacionesComponent implements OnInit {
 
     if(this.cuentas.length == 0){
       this.load.show();
-      this.cntService.getCntCuentasByIdCM(this.selectedCuentaMayor).subscribe({next:(value:cntSubCuentaVwRequest)=>{
-        if(value.numdata > 0 ){
-          this.Mcuentas = [...this.Mcuentas , ...value.data  ];
+      this.cntService.getCntCuentasByIdCM(this.selectedCuentaMayor).subscribe({next:(value:ApiResponse<GenericRecordsPayload<vwCntSubCuentaModel>>)=>{
+        if(value.ok && value.data.count > 0 ){
+          this.Mcuentas = [...this.Mcuentas , ...value.data.records  ];
           this.cntService.changeSubCuenta(this.Mcuentas);
           this.cuentas  = this.Mcuentas.filter(x=>x.cod_cuenta == this.selectedCuentaMayor);
         }
 
-      }, error:error=>Swal.fire(error.error.error), complete: () =>  this.load.hide()
+      }, error:error=>Swal.fire(this.cntService.getErrorMessage(error)), complete: () =>  this.load.hide()
       })
     }
   }
@@ -238,14 +241,14 @@ export class CrearOperacionesComponent implements OnInit {
   }
   getTransaccionesTemporales(){
     this.load.show();
-    this.cntService.getCntTransaccionesTmp().subscribe({next:(value:cntTransaccionesRequest)=>{
+    this.cntService.getCntTransaccionesTmp().subscribe({next:(value:ApiResponse<GenericRecordsPayload<vwTransaccionesModel>>)=>{
       this.operCntTransacciones = [];      
       
       this.operacion.totalDebito = 0;
       this.operacion.totalCredito = 0;
 
-      if(value.numdata > 0 ){ 
-          this.operCntTransacciones = value.data ;                
+      if(value.ok && value.data.count > 0 ){ 
+          this.operCntTransacciones = value.data.records ;                
           this.operacion.totalDebito = this.operCntTransacciones.reduce((sum:number, x) => sum + parseFloat(x.valor_debito.toString()), 0);
           this.operacion.totalCredito = this.operCntTransacciones.reduce((sum:number, x) => sum + parseFloat(x.valor_credito.toString()), 0);
           console.clear()
@@ -260,22 +263,44 @@ export class CrearOperacionesComponent implements OnInit {
           
           
     }
-    }, error:error=>Swal.fire(error.error.error),  complete: () =>  this.load.hide()})
+    }, error:error=>Swal.fire(this.cntService.getErrorMessage(error)),  complete: () =>  this.load.hide()})
   }
   onSubmit() {
-    // Aquí puedes manejar la lógica de envío del formulario
+    const cuentaSeleccionada = this.cuentas.find(
+      (x) => x.id_scuenta == this.newCntTransacciones.id_cuenta
+    );
+
+    if (!this.newCntTransacciones.id_cuenta || !cuentaSeleccionada) {
+      Swal.fire('Cuenta requerida', 'Selecciona una cuenta valida antes de agregar el movimiento.', 'warning');
+      return;
+    }
+
+    if (!this.newCntTransacciones.fecha_transaccion) {
+      Swal.fire('Fecha requerida', 'Debes indicar la fecha de la transaccion.', 'warning');
+      return;
+    }
+
     this.load.show();
-    this.slcuentas= this.cuentas.filter(x=>x.id_scuenta == this.newCntTransacciones.id_cuenta)[0];
-    this.newCntTransacciones.nro_subcuenta =  this.slcuentas.nro_scuenta;
-    this.newCntTransacciones.nombre_subcuenta = this.slcuentas.nombre_scuenta ; 
-    this.newCntTransacciones.nombre_cuenta = this.slcuentas.nombre_cuenta ; 
-    this.newCntTransacciones.nombre_grupo = this.slcuentas.nombre_grupo ; 
-    this.newCntTransacciones.nombre_clase = this.slcuentas.nombre_clase ;  
-    //CustomConsole.log(this.newCntTransacciones);
-    this.cntService.setCntTransaccionesTmp(this.newCntTransacciones).subscribe({next:(value:any)=>{ 
-      this.getTransaccionesTemporales();
-      this.limpiarMovimiento();
-      this.operacion = new CntOperacionesModel();    }, error:error=>Swal.fire(error.error.error),  complete: () =>  this.load.hide()})
+    this.slcuentas = cuentaSeleccionada;
+    this.newCntTransacciones.nro_subcuenta = cuentaSeleccionada.nro_scuenta;
+    this.newCntTransacciones.nombre_subcuenta = cuentaSeleccionada.nombre_scuenta;
+    this.newCntTransacciones.nombre_cuenta = cuentaSeleccionada.nombre_cuenta;
+    this.newCntTransacciones.nombre_grupo = cuentaSeleccionada.nombre_grupo;
+    this.newCntTransacciones.nombre_clase = cuentaSeleccionada.nombre_clase;
+
+    this.cntService.setCntTransaccionesTmp(this.newCntTransacciones).subscribe({
+      next: (value: ApiResponse<GenericMutationPayload>) => {
+        if (!value.ok) {
+          Swal.fire('Error', value.error?.message ?? 'No fue posible guardar el movimiento temporal.', 'error');
+          return;
+        }
+
+        this.getTransaccionesTemporales();
+        this.limpiarMovimiento();
+      },
+      error: (error) => Swal.fire(this.cntService.getErrorMessage(error)),
+      complete: () => this.load.hide()
+    });
    
 
   }

@@ -1,0 +1,27 @@
+.tipos-establ-table__toolbar {
+  caption-side: top;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  color: var(--app-text-soft, #6b7280);
+}
+
+.tipos-establ-table__page-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tipos-establ-table__page-size select {
+  width: 88px;
+}
+
+.app-pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}

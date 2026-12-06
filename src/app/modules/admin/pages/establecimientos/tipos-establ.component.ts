@@ -4,6 +4,8 @@ import { TiposEstablecimientosModel } from 'src/app/models/ventas/tipos-establec
 import { cajasServices } from 'src/app/services/Cajas.services';
 import { loading } from 'src/app/models/app.loading';
 import { CustomConsole } from 'src/app/models/CustomConsole';
+import { ApiResponse } from 'src/app/interfaces/api-response.interface';
+import { GenericMutationPayload, GenericRecordsPayload } from 'src/app/interfaces/generic-response.interface';
 @Component({
   selector: 'app-tipos-establ',
   templateUrl: './tipos-establ.component.html',
@@ -13,6 +15,9 @@ export class TiposEstablComponent implements OnInit {
    
   tiposEsta: TiposEstablecimientosModel[] = [];
   newTipEstabl : TiposEstablecimientosModel = new TiposEstablecimientosModel(undefined); 
+  paginaActual = 1;
+  tamanoPagina = 10;
+  readonly tamanosPagina = [5, 10, 20, 50];
   constructor( private serviceCaja : cajasServices ,     
     private loading : loading ) {
       this.getTiposEstablecimiento(); 
@@ -25,12 +30,12 @@ export class TiposEstablComponent implements OnInit {
   
   getTiposEstablecimiento(){ 
     this.serviceCaja.getAllTiposEstablecimientos()
-         .subscribe({next: (datos:any)=>{
+         .subscribe({next: (datos: ApiResponse<GenericRecordsPayload<TiposEstablecimientosModel>>)=>{
          CustomConsole.log(datos);
          this.tiposEsta = [];   
-    if (datos.numdata > 0 ){ 
+    if (datos.ok && datos.data.count > 0 ){ 
       
-      datos.data!.forEach((dato:TiposEstablecimientosModel , index:number )=>{
+      datos.data.records.forEach((dato:TiposEstablecimientosModel , index:number )=>{
         this.tiposEsta[index] = new TiposEstablecimientosModel( dato );
       }) 
       CustomConsole.log(this.tiposEsta);
@@ -41,7 +46,7 @@ export class TiposEstablComponent implements OnInit {
       error: (error) => {this.loading.hide();
         
     this.tiposEsta = [];
-        alert( error.error.error);
+        alert(this.serviceCaja.getErrorMessage(error));
       }}
       );
   }
@@ -49,6 +54,23 @@ export class TiposEstablComponent implements OnInit {
   setActualizaCaja(estaActualiza : TiposEstablecimientosModel){
     this.newTipEstabl = estaActualiza ; 
     CustomConsole.log('setActualizaCaja',this.newTipEstabl, estaActualiza);
+  }
+
+  get totalPaginas(): number {
+    return Math.max(1, Math.ceil(this.tiposEsta.length / this.tamanoPagina));
+  }
+
+  get tiposEstaPaginados(): TiposEstablecimientosModel[] {
+    const start = (this.paginaActual - 1) * this.tamanoPagina;
+    return this.tiposEsta.slice(start, start + this.tamanoPagina);
+  }
+
+  cambiarTamanoPagina(): void {
+    this.paginaActual = 1;
+  }
+
+  irAPagina(page: number): void {
+    this.paginaActual = Math.min(Math.max(page, 1), this.totalPaginas);
   }
  
 
@@ -71,14 +93,15 @@ export class TiposEstablComponent implements OnInit {
    
    this.loading.show(); 
    this.serviceCaja.setTipoEstablecimiento(this.newTipEstabl).subscribe(
-    (respuesta:any)=>{CustomConsole.log(respuesta)
+    (respuesta: ApiResponse<GenericMutationPayload>)=>{CustomConsole.log(respuesta)
      
-    if (respuesta.error === 'ok'){
+    if (respuesta.ok){
       alert('datos ingresados con exito');  
       this.newTipEstabl =  new TiposEstablecimientosModel(undefined);
       this.getTiposEstablecimiento();
+      this.paginaActual = 1;
     }else{
-      alert(respuesta.error);
+      alert(respuesta.error?.message || 'No fue posible guardar el tipo de establecimiento');
       this.loading.hide();
     }
     }

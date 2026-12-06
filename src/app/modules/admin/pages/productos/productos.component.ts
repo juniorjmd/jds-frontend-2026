@@ -13,11 +13,14 @@ import { MatDialog } from '@angular/material/dialog';
 import { BuscarProdDirectoComponent } from 'src/app/modules/pos/modals/buscar-prod-directo/buscar-prod-directo.component';
 import { responsePrd } from 'src/app/interfaces/odoo-prd';
 import Swal from 'sweetalert2';
-import { categoriaRequest, marcaRequest, presentacionPrdRequest, ProductoExitenciasRequest, ProductoRequest } from 'src/app/interfaces/producto-request';
 import { ModalUpdateProductoComponent } from '../../modals/modalUpdateProducto/modalUpdateProducto.component';
 import { PresentacionPrdModel } from 'src/app/models/presentacionPrdModel';
 import { PrdPreciosModule } from 'src/app/models/prd-precios/prd-precios.module';
 import { CustomConsole } from 'src/app/models/CustomConsole';
+import { InventarioPrechartResponse, InventarioProductMutationResponse, InventarioProductResponse, InventarioProductsResponse, InventarioWarehousesResponse } from 'src/app/interfaces/inventario-response.interface';
+import { ApiResponse } from 'src/app/interfaces/api-response.interface';
+import { GenericMultiRecordsPayload, GenericMutationPayload, GenericRecordsPayload } from 'src/app/interfaces/generic-response.interface';
+import { WarehouseTransfer, WarehouseTransferFilters, WarehouseTransferStatus } from 'src/app/interfaces/warehouse-transfer.interface';
 @Component({
   selector: 'app-productos',
   templateUrl: './productos.component.html',
@@ -37,6 +40,27 @@ export class ProductosComponent implements OnInit {
  
 
   bodegas :BodegasModule[] = [this.auxBodega];
+  trasladoOrigen:BodegasModule = this.auxBodega;
+  trasladoDestino:BodegasModule = this.auxBodega;
+  trasladoDescripcion = '';
+  trasladoObservaciones = '';
+  trasladoItems: Array<{ idProducto: string | number; nombre: string; cantidad: number; existenciaOrigen: number; existenciaDestino: number }> = [];
+  trasladando = false;
+  guardandoBorrador = false;
+  cargandoHistorialTraslados = false;
+  trasladoBorrador: WarehouseTransfer | null = null;
+  private requestIdBorradorPendiente: string | null = null;
+  private firmaRequestIdBorrador = '';
+  historialTraslados: WarehouseTransfer[] = [];
+  trasladoSeleccionado: WarehouseTransfer | null = null;
+  filtroTraslados: WarehouseTransferFilters = {
+    numero: '', estado: '', desde: '', hasta: '', producto: '', usuario: '',
+    id_bodega_origen: '', id_bodega_destino: ''
+  };
+  estadosTraslado: WarehouseTransferStatus[] = ['BORRADOR', 'EN_TRANSITO', 'RECIBIDO', 'CANCELADO'];
+  cerrarInventarioEnCurso = false;
+  private cerrarInventarioRequestId: string | null = null;
+  creandoProducto = false;
   inventario:any={
     nombre : '' , 
     bodega : this.bodegas[0] , 
@@ -83,14 +107,14 @@ export class ProductosComponent implements OnInit {
       }
      }
   getPresentacion(){
-    this.productoService.getPresentacioProducto().subscribe({next:(value:presentacionPrdRequest)=>{
+    this.productoService.getPresentacioProducto().subscribe({next:(value:ApiResponse<GenericRecordsPayload<PresentacionPrdModel>>)=>{
       let pre:PresentacionPrdModel = {
         id: 0,
         nombre: 'Ninguna',
         descripcion: '',
         sigla: ''
       };
-      this.presentacion = [pre, ...value.data];  
+      this.presentacion = [pre, ...value.data.records];  
     }});
   }
    getProductosPorFiltro(){
@@ -99,17 +123,17 @@ export class ProductosComponent implements OnInit {
      this.productoService.getProductosPorNombre( this.textFindProductos ,[0,30] ).subscribe(
 
       {next :
-       (respuesta:any)=>{
-         if (respuesta.error === 'ok'){
-            if (respuesta.numdata > 0 ){
-              const productos = respuesta.productos; 
+       (respuesta:InventarioProductsResponse)=>{
+         if (respuesta.ok){
+            if (respuesta.data.count > 0 ){
+              const productos = respuesta.data.products; 
               CustomConsole.log('producto general' , productos)
               this.Productos = productos   
             }else{ 
               Swal.fire(  "error",  'la busqueda no genero ningun resultado', "error" );
                } 
           }else{ 
-            Swal.fire(  "error", respuesta.error , "error"); 
+            Swal.fire(  "error", respuesta.error?.message ?? 'error en el servidor' , "error"); 
           } 
           CustomConsole.log('getProductosNombre',JSON.stringify(respuesta));
          
@@ -143,13 +167,13 @@ export class ProductosComponent implements OnInit {
     
       // Llamar al servicio para buscar el producto
       this.productoService.getProductoByIdOrCodBarra(this.codProducto).subscribe({
-        next: (val: ProductoRequest) => {
-          CustomConsole.log('dato retornado busqueda directa', val.data);
+        next: (val: InventarioProductResponse) => {
+          CustomConsole.log('dato retornado busqueda directa', val.data.products);
     
-          if (val.numdata > 1) {
-            this.auxPrd = val.data;
+          if (val.data.count > 1) {
+            this.auxPrd = val.data.products;
             // Crear el contenido HTML del modal
-            const items = val.data.map(producto => 
+            const items = val.data.products.map(producto => 
               `<li style="cursor: pointer; margin: 5px 0;" data-producto-id="${producto.id}">${producto.nombre}</li>`).join('');
             const listHTML = `<ul id="productList">${items}</ul>`;
     
@@ -175,9 +199,9 @@ export class ProductosComponent implements OnInit {
                 });
               }
             });
-          } else if (val.numdata === 1 && val.data[0]) {
+          } else if (val.data.count === 1 && val.data.products[0]) {
             // Agregar la cantidad si se encontró un solo producto
-            this.agregarCantidad(val.data[0]);
+            this.agregarCantidad(val.data.products[0]);
           } else {
             // Manejar el caso donde no se encontró ningún producto
             Swal.fire('No se encontró el producto', '', 'warning');
@@ -221,6 +245,307 @@ export class ProductosComponent implements OnInit {
      }
 
 
+     agregarProductoTraslado(): void {
+       if (!this.trasladoOrigen?.id || !this.trasladoDestino?.id) {
+         Swal.fire('Debe seleccionar las bodegas de origen y destino', '', 'warning');
+         return;
+       }
+       if (this.trasladoOrigen.id === this.trasladoDestino.id) {
+         Swal.fire('Las bodegas de origen y destino deben ser diferentes', '', 'warning');
+         return;
+       }
+
+       this.newAbrirDialog.open(BuscarProdDirectoComponent)
+         .afterClosed()
+         .subscribe((response: responsePrd) => {
+           if (!response?.confirmado || !response.datoDevolucion) {
+             return;
+           }
+           const prd = response.datoDevolucion;
+           const existing = this.trasladoItems.find((item) => String(item.idProducto) === String(prd.id));
+           if (existing) {
+             Swal.fire('El producto ya fue agregado al traslado', '', 'warning');
+             return;
+           }
+
+           Swal.fire({
+             title: `Cantidad a trasladar de "${prd.nombre}"`,
+             input: 'number',
+             inputValue: '1',
+             showCancelButton: true,
+             confirmButtonText: 'Agregar',
+             cancelButtonText: 'Cancelar'
+           }).then((result) => {
+             if (!result.isConfirmed) {
+               return;
+             }
+             const cantidad = Number(result.value);
+             if (!Number.isFinite(cantidad) || cantidad <= 0) {
+               Swal.fire('La cantidad debe ser mayor que cero', '', 'error');
+               return;
+             }
+             this.trasladoItems.push({
+               idProducto: prd.id!,
+               nombre: prd.nombre,
+               cantidad,
+               existenciaOrigen: 0,
+               existenciaDestino: 0
+             });
+             this.consultarExistenciasTraslado();
+           });
+         });
+     }
+
+     consultarExistenciasTraslado(): void {
+       this.trasladoItems.forEach((item) => {
+         this.productoService.getExistenciasPorId(item.idProducto).subscribe({
+           next: (response: ApiResponse<GenericRecordsPayload<PrdExistenciasModule>>) => {
+             const records = response.data.records ?? [];
+             const origen = records.find((record) => Number(record.id_bodega) === Number(this.trasladoOrigen.id));
+             const destino = records.find((record) => Number(record.id_bodega) === Number(this.trasladoDestino.id));
+             item.existenciaOrigen = Number(origen?.cant_actual ?? 0);
+             item.existenciaDestino = Number(destino?.cant_actual ?? 0);
+           },
+           error: (error) => Swal.fire(this.productoService.getErrorMessage(error), '', 'error')
+         });
+       });
+     }
+
+     guardarBorradorTraslado(): void {
+       if (this.guardandoBorrador || this.trasladando) {
+         return;
+       }
+       if (!this.trasladoOrigen?.id || !this.trasladoDestino?.id) {
+         Swal.fire('Debe seleccionar las bodegas de origen y destino', '', 'error');
+         return;
+       }
+       if (this.trasladoOrigen.id === this.trasladoDestino.id) {
+         Swal.fire('Las bodegas deben ser diferentes', '', 'error');
+         return;
+       }
+       if (this.trasladoItems.length === 0) {
+         Swal.fire('Debe agregar al menos un producto', '', 'error');
+         return;
+       }
+       if (!this.trasladoDescripcion.trim()) {
+         Swal.fire('Debe indicar el motivo del traslado', '', 'error');
+         return;
+       }
+       const invalido = this.trasladoItems.find((item) => !Number.isFinite(item.cantidad) || item.cantidad <= 0);
+       if (invalido) {
+         Swal.fire('Todas las cantidades deben ser mayores que cero', '', 'error');
+         return;
+       }
+       this.guardandoBorrador = true;
+       const payload = {
+         descripcion: this.trasladoDescripcion.trim(),
+         observaciones: this.trasladoObservaciones.trim(),
+         items: this.trasladoItems.map((item) => ({ idProducto: item.idProducto, cantidad: item.cantidad }))
+       };
+       const request = this.trasladoBorrador
+         ? this.productoService.actualizarBorradorTraslado(this.trasladoBorrador.id, payload)
+         : this.productoService.crearBorradorTraslado({
+           ...payload,
+           id_bodega_origen: Number(this.trasladoOrigen.id),
+           id_bodega_destino: Number(this.trasladoDestino.id),
+           request_id: this.obtenerRequestIdBorrador(payload)
+         });
+       request.subscribe({
+         next: (response) => {
+           this.trasladoBorrador = response.data.transfer;
+           this.requestIdBorradorPendiente = null;
+           this.firmaRequestIdBorrador = '';
+           this.cargarHistorialTraslados();
+           Swal.fire('Borrador guardado', 'Las existencias aún no han cambiado.', 'success');
+         },
+         error: (error) => {
+           this.guardandoBorrador = false;
+           Swal.fire(this.productoService.getErrorMessage(error), '', 'error');
+         },
+         complete: () => this.guardandoBorrador = false
+       });
+     }
+
+     despacharTraslado(): void {
+       if (!this.trasladoBorrador || this.trasladando || this.trasladoBorrador.estado !== 'BORRADOR') {
+         return;
+       }
+       const insuficiente = this.trasladoItems.find((item) => item.cantidad > item.existenciaOrigen);
+       if (insuficiente) {
+         Swal.fire(`La cantidad de "${insuficiente.nombre}" supera la existencia disponible`, '', 'error');
+         return;
+       }
+       Swal.fire({
+         title: '¿Despachar traslado?',
+         text: 'Las unidades se descontarán del origen y quedarán en tránsito hasta que el destino las reciba.',
+         icon: 'warning',
+         showCancelButton: true,
+         confirmButtonText: 'Despachar',
+         cancelButtonText: 'Cancelar'
+       }).then((result) => {
+         if (!result.isConfirmed || this.trasladando) {
+           return;
+         }
+         this.trasladando = true;
+         const payload = {
+           descripcion: this.trasladoDescripcion.trim(),
+           observaciones: this.trasladoObservaciones.trim(),
+           items: this.trasladoItems.map((item) => ({ idProducto: item.idProducto, cantidad: item.cantidad }))
+         };
+         this.productoService.despacharTraslado(this.trasladoBorrador!.id, payload).subscribe({
+           next: (response) => {
+             this.trasladoBorrador = response.data.transfer;
+             this.consultarExistenciasTraslado();
+             this.cargarHistorialTraslados();
+             Swal.fire('Traslado despachado', 'Las unidades ahora están en tránsito.', 'success');
+           },
+           error: (error) => {
+             this.trasladando = false;
+             Swal.fire(this.productoService.getErrorMessage(error), '', 'error');
+           },
+           complete: () => this.trasladando = false
+         });
+       });
+     }
+
+     cancelarTrasladoBorrador(): void {
+       if (!this.trasladoBorrador || this.trasladoBorrador.estado !== 'BORRADOR' || this.trasladando) {
+         return;
+       }
+       Swal.fire({
+         title: '¿Cancelar el borrador?',
+         text: 'No se modificarán las existencias.',
+         icon: 'warning',
+         showCancelButton: true,
+         confirmButtonText: 'Cancelar borrador',
+         cancelButtonText: 'Volver'
+       }).then((result) => {
+         if (!result.isConfirmed) {
+           return;
+         }
+         this.trasladando = true;
+         this.productoService.cancelarTraslado(this.trasladoBorrador!.id, this.trasladoObservaciones).subscribe({
+           next: () => {
+             this.trasladoBorrador = null;
+             this.trasladoItems = [];
+             this.cargarHistorialTraslados();
+           },
+           error: (error) => {
+             this.trasladando = false;
+             Swal.fire(this.productoService.getErrorMessage(error), '', 'error');
+           },
+           complete: () => this.trasladando = false
+         });
+       });
+     }
+
+     cargarHistorialTraslados(): void {
+       this.cargandoHistorialTraslados = true;
+       this.productoService.getTraslados(this.filtroTraslados).subscribe({
+         next: (response) => this.historialTraslados = response.data.transfers,
+         error: (error) => {
+           this.cargandoHistorialTraslados = false;
+           Swal.fire(this.productoService.getErrorMessage(error), '', 'error');
+         },
+         complete: () => this.cargandoHistorialTraslados = false
+       });
+     }
+
+     verDetalleTraslado(traslado: WarehouseTransfer): void {
+       this.productoService.getTraslado(traslado.id).subscribe({
+         next: (response) => this.trasladoSeleccionado = response.data.transfer,
+         error: (error) => Swal.fire(this.productoService.getErrorMessage(error), '', 'error')
+       });
+     }
+
+     recibirTraslado(traslado: WarehouseTransfer): void {
+       Swal.fire({
+         title: '¿Confirmar recepción?',
+         text: `Se sumarán las cantidades recibidas a ${traslado.bodega_destino ?? 'la bodega destino'}.`,
+         icon: 'question',
+         showCancelButton: true,
+         confirmButtonText: 'Recibir traslado',
+         cancelButtonText: 'Cancelar'
+       }).then((result) => {
+         if (!result.isConfirmed || this.trasladando) {
+           return;
+         }
+         this.trasladando = true;
+         this.productoService.recibirTraslado(traslado.id).subscribe({
+           next: () => {
+             this.cargarHistorialTraslados();
+             if (this.trasladoBorrador?.id === traslado.id) {
+               this.trasladoBorrador = null;
+               this.trasladoItems = [];
+             }
+             Swal.fire('Traslado recibido', '', 'success');
+           },
+           error: (error) => {
+             this.trasladando = false;
+             Swal.fire(this.productoService.getErrorMessage(error), '', 'error');
+           },
+           complete: () => this.trasladando = false
+         });
+       });
+     }
+
+     cargarTrasladoEnEdicion(traslado: WarehouseTransfer): void {
+       if (traslado.estado !== 'BORRADOR') {
+         return;
+       }
+       this.productoService.getTraslado(traslado.id).subscribe({
+         next: (response) => {
+           const transfer = response.data.transfer;
+           this.trasladoBorrador = transfer;
+           this.trasladoDescripcion = transfer.descripcion;
+           this.trasladoObservaciones = transfer.observaciones ?? '';
+           this.trasladoOrigen = this.bodegas.find((warehouse) => Number(warehouse.id) === transfer.id_bodega_origen) ?? this.auxBodega;
+           this.trasladoDestino = this.bodegas.find((warehouse) => Number(warehouse.id) === transfer.id_bodega_destino) ?? this.auxBodega;
+           this.trasladoItems = (transfer.productos ?? []).map((item) => ({
+             idProducto: item.idProducto,
+             nombre: item.nombre ?? String(item.idProducto),
+             cantidad: Number(item.cantidad),
+             existenciaOrigen: 0,
+             existenciaDestino: 0
+           }));
+           this.consultarExistenciasTraslado();
+           this.removeGetActivo('TrasladosPrdLink');
+         },
+         error: (error) => Swal.fire(this.productoService.getErrorMessage(error), '', 'error')
+       });
+     }
+
+     private obtenerRequestIdBorrador(payload: { descripcion: string; observaciones: string; items: Array<{ idProducto: string | number; cantidad: number }> }): string {
+       const signature = JSON.stringify({
+         ...payload,
+         id_bodega_origen: Number(this.trasladoOrigen.id),
+         id_bodega_destino: Number(this.trasladoDestino.id)
+       });
+       if (!this.requestIdBorradorPendiente || this.firmaRequestIdBorrador !== signature) {
+         this.requestIdBorradorPendiente = this.generarRequestId();
+         this.firmaRequestIdBorrador = signature;
+       }
+       return this.requestIdBorradorPendiente;
+     }
+
+     private generarRequestId(): string {
+       if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+         return crypto.randomUUID();
+       }
+       return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (character) => {
+         const random = Math.floor(Math.random() * 16);
+         return (character === 'x' ? random : (random & 0x3) | 0x8).toString(16);
+       });
+     }
+
+     quitarProductoTraslado(index: number): void {
+       this.trasladoItems.splice(index, 1);
+     }
+
+     totalUnidadesTraslado(): number {
+       return this.trasladoItems.reduce((total, item) => total + Number(item.cantidad || 0), 0);
+     }
+
      agregarCantidad(prd:ProductoModel){ 
       let nomInventario = this.inventario.bodega.nombre;
       Swal.fire({
@@ -234,25 +559,46 @@ export class ProductosComponent implements OnInit {
         /* Read more about isConfirmed, isDenied below */
         CustomConsole.log(result  );
         if (result.isConfirmed) {  
-          if(result.value <= 0){
-            Swal.fire( 'el valor debe ser mayor a cero', '', 'error');
+          const cantidad = Number(result.value);
+          const tipoInventario = Number(this.inventario.tipoInventario);
+          if(!Number.isFinite(cantidad)
+            || (tipoInventario === 1 && cantidad < 0)
+            || (tipoInventario === 2 && cantidad === 0)
+            || ![1, 2].includes(tipoInventario)
+            || Math.abs(cantidad) > 99999999.99){
+            Swal.fire('Cantidad inválida para el tipo de inventario seleccionado', '', 'error');
             return;
           }
-          let ingreso =    new AuxIngresoInventarioModule(prd.id! , result.value ,  this.inventario.bodega ) ; 
+          if(cantidad < 0 && this.inventario.descripcion.trim() === ''){
+            Swal.fire('Ingrese el motivo del ajuste negativo en la descripción del inventario', '', 'error');
+            return;
+          }
+          let ingreso = new AuxIngresoInventarioModule(
+            prd.id!,
+            cantidad,
+            this.inventario.bodega,
+            undefined,
+            undefined,
+            undefined,
+            undefined,
+            undefined,
+            this.inventario.tipoInventario
+          );
           this.productoService.guardarNuevoProductoPrecargue( ingreso  ).subscribe(
-            (respuesta:any)=>{CustomConsole.log(respuesta)
+            (respuesta:InventarioPrechartResponse)=>{CustomConsole.log(respuesta)
              
-            if (respuesta.error === 'ok'){  
+            if (respuesta.ok){  
+                this.cerrarInventarioRequestId = null;
                 CustomConsole.log(respuesta);
-           if (respuesta.numdata > 0 ){ 
-             this.AuxIngresoInventarioModule = respuesta.datos;  
+           if (respuesta.data.count > 0 ){ 
+             this.AuxIngresoInventarioModule = respuesta.data.items;  
            }else{
              this.AuxIngresoInventarioModule = [];     
              } 
              
            }else{ 
              try {
-              Swal.fire(respuesta.error, '', 'error');
+              Swal.fire(respuesta.error?.message ?? 'error en el servidor', '', 'error');
              } catch (error : any) {
               Swal.fire('error en el servidor', '', 'error');
              }
@@ -266,10 +612,10 @@ export class ProductosComponent implements OnInit {
      getBodegas(){ 
       this.bodegas   = [this.auxBodega];
       this.productoService.getbodegas( ).subscribe({next : 
-        (datos:any)=>{
+        (datos:InventarioWarehousesResponse)=>{
            CustomConsole.log('producto component - get bodegas' , datos);
-          if (datos.numdata > 0 ){ 
-            this.bodegas = datos.data!.map((x:any)=>x.obj) 
+          if (datos.data.count > 0 ){ 
+            this.bodegas = datos.data.warehouses
             this.bodegas.unshift(this.auxBodega);
           }else{
             this.bodegas   = [this.auxBodega];   }
@@ -284,6 +630,9 @@ export class ProductosComponent implements OnInit {
         , complete : ()=>this.loading.hide()    }  );
      }
      cerrarInventario(){
+      if (this.cerrarInventarioEnCurso) {
+        return;
+      }
       if(this.inventario.bodega.id <= 0)
       { Swal.fire('Debe escoger la bodega!!!', '', 'error');
       return;}
@@ -293,6 +642,14 @@ export class ProductosComponent implements OnInit {
       if(this.inventario.nombre.trim() === '')
       {  Swal.fire('Debe ingresar el nombre del inventario!!!', '', 'error');
       return;} 
+      if(this.inventario.tipoInventario === 2
+        && this.AuxIngresoInventarioModule.some((item) => Number(item.cantidad) < 0)
+        && this.inventario.descripcion.trim() === '')
+      {  Swal.fire('Debe indicar el motivo de los ajustes negativos en la descripción del inventario', '', 'error');
+      return;}
+      if(this.AuxIngresoInventarioModule.length === 0)
+      {  Swal.fire('Debe agregar al menos un producto al inventario!!!', '', 'error');
+      return;}
         let msg = '';
         CustomConsole.log("inventario cerrar" , this.inventario)
       switch(this.inventario.tipoInventario){
@@ -321,21 +678,23 @@ export class ProductosComponent implements OnInit {
         cancelButtonText: 'No, cancelar'
       }).then((result) => {
         if (result.isConfirmed) {
-          
+          this.cerrarInventarioEnCurso = true;
+          this.cerrarInventarioRequestId ??= this.generarRequestId();
       this.productoService.CERRAR_INVENTARIO(this.inventario.bodega.id, this.inventario.nombre ,this.inventario.descripcion
-        ,this.inventario.tipoInventario ).subscribe(
-          {next :       (respuesta:any)=>{CustomConsole.log(respuesta)        
-          if (respuesta.error === 'ok'){ 
+        ,this.inventario.tipoInventario, this.cerrarInventarioRequestId, this.AuxIngresoInventarioModule ).subscribe(
+          {next :       (respuesta:ApiResponse<GenericMutationPayload>)=>{CustomConsole.log(respuesta)        
+          if (respuesta.ok){ 
+            this.cerrarInventarioRequestId = null;
             this.AuxIngresoInventarioModule = [];   
             this.inventario ={
               nombre : '' , 
               bodega : 0 , 
               descripcion : ''
             }
-            Swal.fire('inventario Cerrado con exito', '', 'error');
+            Swal.fire('inventario Cerrado con exito', '', 'success');
          }else{ 
            try {
-            Swal.fire(respuesta.error, '', 'error');
+            Swal.fire(respuesta.error?.message ?? 'error en el servidor', '', 'error');
            } catch (error : any) {
             Swal.fire('error en el servidor', '', 'error');
            }
@@ -344,7 +703,10 @@ export class ProductosComponent implements OnInit {
          },error: error => 
           { Swal.fire(JSON.stringify(error)  )     
                      }  , complete:()=>
-          this.loading.hide()
+          {
+            this.cerrarInventarioEnCurso = false;
+            this.loading.hide();
+          }
         }
         )
           // Aquí pones la lógica para la acción confirmada
@@ -362,13 +724,14 @@ export class ProductosComponent implements OnInit {
       return;}
       
       this.productoService.borrarPrecarguePorBodega(this.inventario.bodega.id).subscribe(
-        (respuesta:any)=>{CustomConsole.log(respuesta)
+        (respuesta:InventarioPrechartResponse)=>{CustomConsole.log(respuesta)
         
-          if (respuesta.error === 'ok'){ 
+          if (respuesta.ok){ 
+            this.cerrarInventarioRequestId = null;
             this.AuxIngresoInventarioModule = [];   
          }else{ 
            try {
-            Swal.fire(respuesta.error, '', 'error');
+            Swal.fire(respuesta.error?.message ?? 'error en el servidor', '', 'error');
            } catch (error : any) {
             Swal.fire('error en el servidor', '', 'error');
            }
@@ -381,8 +744,12 @@ export class ProductosComponent implements OnInit {
      borrarIngreso(obj:AuxIngresoInventarioModule){
 
        this.productoService.eliminaritemIngresoInventario(obj.id)
-       .subscribe({next:(data)=> { Swal.fire( "Elemento eliminado con exito" , '', 'error');
-         this.cargarPrecargue()
+       .subscribe({next:(data:ApiResponse<GenericMutationPayload>)=> { 
+         if (data.ok) {
+           this.cerrarInventarioRequestId = null;
+           Swal.fire( "Elemento eliminado con exito" , '', 'success');
+           this.cargarPrecargue()
+         }
                     },
                     error:error=>Swal.fire( error.error.error, '', 'error')
                   }
@@ -393,10 +760,10 @@ export class ProductosComponent implements OnInit {
       {this.AuxIngresoInventarioModule=[];
       return;}
       this.productoService.getPrecarguePorBodega(this.inventario.bodega.id).subscribe({next:
-        (datos:any)=>{
+        (datos:ApiResponse<GenericRecordsPayload<AuxIngresoInventarioModule>>)=>{
            CustomConsole.log(datos);
-      if (datos.numdata > 0 ){ 
-        this.AuxIngresoInventarioModule = datos.data;  
+      if (datos.ok && datos.data.count > 0 ){ 
+        this.AuxIngresoInventarioModule = datos.data.records;  
       }else{
         this.AuxIngresoInventarioModule = [];      }
         } ,
@@ -432,11 +799,11 @@ export class ProductosComponent implements OnInit {
 
      existencias(prd:ProductoModel){
       this.productoService.getProductosExistencia(prd).subscribe({
-        next:(value:ProductoExitenciasRequest )=>{
+        next:(value:ApiResponse<GenericRecordsPayload<PrdExistenciasModule>> )=>{
            CustomConsole.log('producto existencia' , value)
-           if(value.error == 'ok'){
-            if(value.numdata> 0 ){
-              prd.existencias = value.data;
+           if(value.ok){
+            if(value.data.count > 0 ){
+              prd.existencias = value.data.records;
               if (prd.existencias.length > 0 ){ 
                 this.existenciasPrd = prd.existencias; 
                 CustomConsole.log(this.existenciasPrd);
@@ -492,7 +859,7 @@ export class ProductosComponent implements OnInit {
               Swal.fire( 'el producto ' + prd.nombre+ ' no posee existencias en ninguna bodega!!', '', 'error');
             }
            }else{
-            Swal.fire(value.error)
+            Swal.fire(value.error?.message ?? 'error en el servidor')
            }
         },
         error:(e)=> Swal.fire(JSON.stringify(e))
@@ -505,11 +872,11 @@ export class ProductosComponent implements OnInit {
       this.productoService.getProductosExistencia(prd).subscribe(
         {
           next:
-        (datos:any)=>{
+        (datos:ApiResponse<GenericRecordsPayload<PrdExistenciasModule>>)=>{
            CustomConsole.log(datos);
            
-      if (datos.numdata > 0 ){ 
-        this.existenciasPrd = datos.data; 
+      if (datos.ok && datos.data.count > 0 ){ 
+        this.existenciasPrd = datos.data.records; 
         CustomConsole.log(this.existenciasPrd);
         let pagosHtml:string =  `<h1>Producto : <br>${this.existenciasPrd[0].nombre_producto}</h1>
         <table class='table' style='font-size:12px'> 
@@ -577,21 +944,18 @@ export class ProductosComponent implements OnInit {
 
     this.loading.show()
     this.productoService.getCategorias_marcas().subscribe({
-      next: (datos:[categoriaRequest,marcaRequest])=>{
+      next: (datos:ApiResponse<GenericMultiRecordsPayload<any>>)=>{
          CustomConsole.log('getCategorias_marcas',datos);
-     let cont:number;    
-    if (datos[0].numdata > 0 ){ 
-      this.categorias = 
-      datos[0].data ;
+    if (datos.ok && (datos.data.records[0]?.length ?? 0) > 0 ){ 
+      this.categorias = datos.data.records[0] ;
       CustomConsole.log(this.categorias);
       this.categorias1 = this.categorias.filter(x=>x.idPadreCategoria == 0)
       this.categorias1.unshift(this.categoriaAux[0]);
     }else{
       this.categorias = [...this.categoriaAux ];
     }
-    if (datos[1].numdata > 0 ){ 
-      cont = 1 ; 
-      this.marcas = datos[1].data ;
+    if ((datos.data.records[1]?.length ?? 0) > 0 ){ 
+      this.marcas = datos.data.records[1] ;
       CustomConsole.log(this.marcas);
     }else{
       this.marcas = [this.marcasAux];
@@ -628,6 +992,9 @@ export class ProductosComponent implements OnInit {
      }
      enviarProducto(){
      
+      if (this.creandoProducto) {
+        return;
+      }
       if( this.newProducto.nombre.trim()  === ''){ 
         Swal.fire( 'Debe establecer minimo el nombre principal del  producto', '', 'error');
        return ;
@@ -678,17 +1045,18 @@ export class ProductosComponent implements OnInit {
       } 
 
       this.loading.show(); 
+      this.creandoProducto = true;
       this.productoService.guardarNuevoProducto(this.newProducto).subscribe(
         {next:
-       (respuesta:any)=>{CustomConsole.log(respuesta)
+       (respuesta:InventarioProductMutationResponse)=>{CustomConsole.log(respuesta)
         
-       if (respuesta.error === 'ok'){
+       if (respuesta.ok){
         this.buscar = true;
         Swal.fire('datos ingresados con exito'); 
          this.limpiarFormulario();
       }else{ 
         try {
-         Swal.fire(respuesta.error, '', 'error');
+         Swal.fire(respuesta.error?.message ?? 'error en el servidor', '', 'error');
         } catch (error : any) {
          Swal.fire('error en el servidor', '', 'error');
         }
@@ -699,7 +1067,7 @@ export class ProductosComponent implements OnInit {
        , error: error =>  {Swal.fire(JSON.stringify(error), '', 'error')  ;
         Swal.fire("enviar producto" ,  error)
        }
-       , complete: () =>  {this.loading.hide();} }
+       , complete: () =>  {this.creandoProducto = false; this.loading.hide();} }
       ) 
      }
 
@@ -709,12 +1077,12 @@ export class ProductosComponent implements OnInit {
     this.loading.show()
     this.productoService.getProductosGeneral([0,100]).subscribe({
       next: 
-      (datos:any)=>{
+      (datos:InventarioProductsResponse)=>{
          CustomConsole.log(datos);
          
-    if (datos.numdata > 0 ){ 
+    if (datos.data.count > 0 ){ 
       this.buscar =  false;
-      this.Productos = datos.productos 
+      this.Productos = datos.data.products 
       CustomConsole.log('getProductos',this.Productos);
     }else{
       this.Productos = [];

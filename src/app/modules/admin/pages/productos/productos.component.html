@@ -1,4 +1,5 @@
-<div class=".container-fluid contenedor">
+<app-inventario-layout>
+<div class="container-fluid contenedor">
 <ul class="nav nav-tabs">
     <li class="nav-item ">
         <a class="nav-link likcontPrd boton_activo active" id="ListadoPrdLink" (click)="removeGetActivo('ListadoPrdLink');getProductos()">Listado</a>
@@ -8,6 +9,13 @@
     </li>
     <li class="nav-item">
         <a class="nav-link likcontPrd boton_activo" id="ExistenciaPrdLink" (click)="removeGetActivo('ExistenciaPrdLink'); limpiarFormulario()">Existencias</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link likcontPrd boton_activo" id="TrasladosPrdLink" (click)="removeGetActivo('TrasladosPrdLink')">Traslados</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link likcontPrd boton_activo" id="HistorialTrasladosPrdLink"
+           (click)="removeGetActivo('HistorialTrasladosPrdLink'); cargarHistorialTraslados()">Historial de traslados</a>
     </li>
 </ul>
 
@@ -206,7 +214,7 @@
             <hr>
             <div class="row">
                 <div class="col-sm-12  col-lg-6  " >
-                    <button  class="btn btn-success"  style="width: 100%;" type="button" (click)="enviarProducto()">Crear Producto</button> 
+                    <button  class="btn btn-success"  style="width: 100%;" type="button" (click)="enviarProducto()" [disabled]="creandoProducto">{{creandoProducto ? 'Creando...' : 'Crear Producto'}}</button>
                 </div> 
                 <div class="col-sm-12 col-lg-6 ">
                     <button  class="btn btn-danger "  style="width: 100%;" (click)="limpiarFormulario()"> Cancelar </button>
@@ -243,9 +251,9 @@
             </div>
         </div>
         <div class="col-sm-3">
-            <div class="col-sm-10">Descripcion : </div>
+            <div class="col-sm-10">Descripción / motivo del ajuste : </div>
             <div class="col-sm-12">
-                <input type="text" [(ngModel)]="inventario.descripcion" class="form-control" placeholder="descripcion inventario ">
+                <input type="text" [(ngModel)]="inventario.descripcion" class="form-control" placeholder="Obligatorio si hay ajustes negativos">
             </div>
         </div>
          <div class="col-sm-3">
@@ -273,7 +281,7 @@
             <button class="btn btn-danger" (click)="borrarPrecarga()">Limpiar listado</button>
         </div>
         <div class="col-sm-12 col-lg-2">
-            <button class="btn btn-info" (click)="cerrarInventario()">cerrar inventario</button>
+            <button class="btn btn-info" (click)="cerrarInventario()" [disabled]="cerrarInventarioEnCurso">{{cerrarInventarioEnCurso ? 'Procesando...' : 'cerrar inventario'}}</button>
         </div>
     </div>
     <div class="row">
@@ -299,5 +307,179 @@
     </div>
 </div>
 
+<div class="container-fluid contPrd" style="display: none;" id="TrasladosPrdLinkDiv">
+    <div class="row">
+        <div class="col-sm-12">
+            <h2>Nuevo traslado de inventario</h2>
+            <p class="text-muted">Los borradores no modifican existencias. El despacho descuenta el origen y deja las unidades en tránsito; la recepción incrementa el destino.</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-3">
+            <label>Sucursal de origen</label>
+            <p class="form-control-plaintext text-muted">No disponible en el modelo actual de bodegas</p>
+        </div>
+        <div class="col-sm-3">
+            <label>Sucursal de destino</label>
+            <p class="form-control-plaintext text-muted">No disponible en el modelo actual de bodegas</p>
+        </div>
+        <div class="col-sm-3">
+            <label>Bodega de origen</label>
+            <select class="form-control" [(ngModel)]="trasladoOrigen" (change)="consultarExistenciasTraslado()" [disabled]="!!trasladoBorrador">
+                <option *ngFor="let bodega of bodegas" [ngValue]="bodega">{{bodega.nombre}}</option>
+            </select>
+        </div>
+        <div class="col-sm-3">
+            <label>Bodega de destino</label>
+            <select class="form-control" [(ngModel)]="trasladoDestino" (change)="consultarExistenciasTraslado()" [disabled]="!!trasladoBorrador">
+                <option *ngFor="let bodega of bodegas" [ngValue]="bodega">{{bodega.nombre}}</option>
+            </select>
+        </div>
+    </div>
+    <div class="row mt-2">
+        <div class="col-sm-3">
+            <label>Motivo del traslado</label>
+            <input type="text" class="form-control" [(ngModel)]="trasladoDescripcion" [readOnly]="trasladoBorrador?.estado !== 'BORRADOR' && !!trasladoBorrador">
+        </div>
+        <div class="col-sm-3">
+            <label>Observaciones</label>
+            <input type="text" class="form-control" [(ngModel)]="trasladoObservaciones">
+        </div>
+        <div class="col-sm-3">
+            <label>Número de traslado</label>
+            <p class="form-control-plaintext">{{trasladoBorrador?.numero || 'Se asignará al guardar'}}</p>
+        </div>
+        <div class="col-sm-3">
+            <label>Estado</label>
+            <p><span class="badge" [ngClass]="{
+                'bg-secondary': !trasladoBorrador || trasladoBorrador.estado === 'BORRADOR',
+                'bg-warning text-dark': trasladoBorrador?.estado === 'EN_TRANSITO',
+                'bg-success': trasladoBorrador?.estado === 'RECIBIDO',
+                'bg-danger': trasladoBorrador?.estado === 'CANCELADO'
+            }">{{trasladoBorrador?.estado || 'BORRADOR'}}</span></p>
+        </div>
+    </div>
+    <hr>
+    <div class="row">
+        <div class="col-sm-12">
+            <button class="btn btn-success" type="button" (click)="agregarProductoTraslado()" [disabled]="trasladoBorrador && trasladoBorrador.estado !== 'BORRADOR'">Agregar producto</button>
+        </div>
+    </div>
+    <div class="row mt-2">
+        <div class="col-sm-12" style="max-height: 370px; overflow-y: auto;">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Stock origen</th>
+                        <th>Trasladar</th>
+                        <th>En tránsito</th>
+                        <th>Stock destino</th>
+                        <th>Origen tras despachar</th>
+                        <th>Destino al recibir</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of trasladoItems; let i = index">
+                        <td>{{item.nombre}}</td>
+                        <td>{{item.existenciaOrigen}}</td>
+                        <td><input type="number" min="0.01" step="0.01" class="form-control" [(ngModel)]="item.cantidad" [disabled]="!!trasladoBorrador && trasladoBorrador.estado !== 'BORRADOR'"></td>
+                        <td>{{trasladoBorrador?.estado === 'EN_TRANSITO' ? item.cantidad : 0}}</td>
+                        <td>{{item.existenciaDestino}}</td>
+                        <td>{{item.existenciaOrigen - item.cantidad}}</td>
+                        <td>{{item.existenciaDestino + item.cantidad}}</td>
+                        <td><button class="btn btn-danger btn-sm" type="button" (click)="quitarProductoTraslado(i)" [disabled]="trasladoBorrador && trasladoBorrador.estado !== 'BORRADOR'">Eliminar</button></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p *ngIf="trasladoItems.length === 0">No hay productos agregados al traslado.</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-6">
+            <strong>Productos:</strong> {{trasladoItems.length}}
+            <span class="ml-3"><strong>Unidades:</strong> {{totalUnidadesTraslado()}}</span>
+            <p class="text-muted">El stock total de origen + tránsito + destino no cambia por este traslado.</p>
+        </div>
+        <div class="col-sm-6 text-right">
+            <button class="btn btn-outline-secondary mr-2" type="button" (click)="cancelarTrasladoBorrador()" [disabled]="!trasladoBorrador || trasladoBorrador.estado !== 'BORRADOR' || trasladando">Cancelar borrador</button>
+            <button class="btn btn-outline-primary mr-2" type="button" (click)="guardarBorradorTraslado()" [disabled]="guardandoBorrador || trasladando || (trasladoBorrador && trasladoBorrador.estado !== 'BORRADOR')">
+                {{guardandoBorrador ? 'Guardando...' : (trasladoBorrador ? 'Guardar cambios' : 'Guardar borrador')}}
+            </button>
+            <button class="btn btn-primary" type="button" (click)="despacharTraslado()" [disabled]="!trasladoBorrador || trasladoBorrador.estado !== 'BORRADOR' || trasladando || guardandoBorrador">
+                {{trasladando ? 'Procesando...' : 'Despachar traslado'}}
+            </button>
+        </div>
+    </div>
 </div>
+
+<div class="container-fluid contPrd" style="display: none;" id="HistorialTrasladosPrdLinkDiv">
+    <h2>Historial de traslados</h2>
+    <div class="row">
+        <div class="col-md-2"><label>Desde</label><input type="date" class="form-control" [(ngModel)]="filtroTraslados.desde"></div>
+        <div class="col-md-2"><label>Hasta</label><input type="date" class="form-control" [(ngModel)]="filtroTraslados.hasta"></div>
+        <div class="col-md-2"><label>Número</label><input class="form-control" [(ngModel)]="filtroTraslados.numero"></div>
+        <div class="col-md-2">
+            <label>Estado</label>
+            <select class="form-control" [(ngModel)]="filtroTraslados.estado">
+                <option value="">Todos</option>
+                <option *ngFor="let estado of estadosTraslado" [value]="estado">{{estado}}</option>
+            </select>
+        </div>
+        <div class="col-md-2"><label>Producto / código</label><input class="form-control" [(ngModel)]="filtroTraslados.producto"></div>
+        <div class="col-md-2"><label>Usuario (ID)</label><input class="form-control" [(ngModel)]="filtroTraslados.usuario"></div>
+        <div class="col-md-2 mt-2">
+            <label>Bodega origen</label>
+            <select class="form-control" [(ngModel)]="filtroTraslados['id_bodega_origen']">
+                <option value="">Todas</option><option *ngFor="let bodega of bodegas" [value]="bodega.id">{{bodega.nombre}}</option>
+            </select>
+        </div>
+        <div class="col-md-2 mt-2">
+            <label>Bodega destino</label>
+            <select class="form-control" [(ngModel)]="filtroTraslados['id_bodega_destino']">
+                <option value="">Todas</option><option *ngFor="let bodega of bodegas" [value]="bodega.id">{{bodega.nombre}}</option>
+            </select>
+        </div>
+        <div class="col-md-2 mt-4"><button class="btn btn-primary" type="button" (click)="cargarHistorialTraslados()" [disabled]="cargandoHistorialTraslados">{{cargandoHistorialTraslados ? 'Consultando...' : 'Filtrar'}}</button></div>
+    </div>
+    <div class="table-responsive mt-3">
+        <table class="table table-striped">
+            <thead><tr><th>Número</th><th>Creación</th><th>Origen</th><th>Destino</th><th>Productos</th><th>Estado</th><th>Creador</th><th>Despacho</th><th>Recepción</th><th>Acciones</th></tr></thead>
+            <tbody>
+                <tr *ngFor="let traslado of historialTraslados">
+                    <td>{{traslado.numero}}</td><td>{{traslado.fecha_creacion}}</td>
+                    <td>{{traslado.bodega_origen}}</td><td>{{traslado.bodega_destino}}</td>
+                    <td>{{traslado.productos_diferentes}}</td><td>{{traslado.estado}}</td>
+                    <td>{{traslado.usuario_creacion}}</td>
+                    <td>{{traslado.usuario_despacho}}<br>{{traslado.fecha_despacho}}</td>
+                    <td>{{traslado.usuario_recepcion}}<br>{{traslado.fecha_recepcion}}</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary" type="button" (click)="verDetalleTraslado(traslado)">Detalle</button>
+                        <button *ngIf="traslado.estado === 'BORRADOR'" class="btn btn-sm btn-outline-secondary ml-1" type="button" (click)="cargarTrasladoEnEdicion(traslado)">Editar</button>
+                        <button *ngIf="traslado.estado === 'EN_TRANSITO'" class="btn btn-sm btn-success ml-1" type="button" (click)="recibirTraslado(traslado)" [disabled]="trasladando">Recibir</button>
+                    </td>
+                </tr>
+                <tr *ngIf="!cargandoHistorialTraslados && historialTraslados.length === 0"><td colspan="10" class="text-center">No hay traslados que coincidan con los filtros.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <section *ngIf="trasladoSeleccionado" class="card p-3 mt-3">
+        <h3>{{trasladoSeleccionado.numero}} - {{trasladoSeleccionado.estado}}</h3>
+        <p>{{trasladoSeleccionado.descripcion}} {{trasladoSeleccionado.observaciones}}</p>
+        <div class="table-responsive">
+            <table class="table table-sm"><thead><tr><th>Producto</th><th>Código</th><th>Cantidad</th></tr></thead>
+                <tbody><tr *ngFor="let producto of trasladoSeleccionado.productos">
+                    <td>{{producto.nombre}}</td><td>{{producto.idProducto}}</td><td>{{producto.cantidad}}</td>
+                </tr></tbody>
+            </table>
+        </div>
+        <h4>Movimientos de estado</h4>
+        <ul><li *ngFor="let evento of trasladoSeleccionado.historial">{{evento.estado_anterior || 'Inicio'}} → {{evento.estado_nuevo}} | Usuario {{evento.usuario}} | {{evento.fecha}} {{evento.observaciones}}</li></ul>
+        <button class="btn btn-outline-secondary align-self-start" type="button" (click)="trasladoSeleccionado = null">Cerrar detalle</button>
+    </section>
+</div>
+
+</div>
+</app-inventario-layout>
 

@@ -32,10 +32,10 @@ export class DetalleOperacionesComponent implements OnInit {
       
         //CustomConsole.log('printer_soporte_final',value); 
        let printM =  new PrinterManager(this.cajasService);  
-      await printM.printSoporteMovimiento(false,value.data[0].obj); 
+      await printM.printSoporteMovimiento(false,value.data[0]); 
     },
     error:
-  e=> Swal.fire(e.error.error)
+  e=> Swal.fire(this.cntService.getErrorMessage(e))
    
   })
    
@@ -50,11 +50,11 @@ export class DetalleOperacionesComponent implements OnInit {
           {next:(result:cntTransaccionesRequest)=>{
            this.transacciones= result.data;
            //CustomConsole.log(this.transacciones)
-          },error:(e)=>Swal.fire(e.error.error)}
+          },error:(e)=>Swal.fire(this.cntService.getErrorMessage(e))}
         )
       }
 
-    },error : (e:any)=>Swal.fire(e.error.error)}) 
+    },error : (e:any)=>Swal.fire(this.cntService.getErrorMessage(e))}) 
     
 
 
