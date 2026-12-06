@@ -21,3 +21,9 @@
 - No publicar código en `main`, hacer merges, force push o despliegues sin
   autorización. Respetar las restricciones específicas de cada tarea y
   preservar cambios locales y remotos ajenos.
+
+## Política de pruebas de aceptación WAMP
+
+Las pruebas de aceptación de la aplicación deben seguir la política canónica
+publicada en [jds-docs-2026/AGENTS.md](https://github.com/juniorjmd/jds-docs-2026/blob/main/AGENTS.md#pruebas-de-aceptación-wamp).
+No duplicar aquí sus reglas.
