@@ -3,16 +3,16 @@ import { Injectable } from '@angular/core';
 import { Inventario } from 'src/app/interfaces/nInterfaces/inventario';
 import { httpOptions } from 'src/app/models/app.db.url';
 import { CustomConsole } from 'src/app/models/CustomConsole';
-import { ambiente } from 'src/app/modules/shared/shared.module';
+import { ConfigService } from '../config.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class InventarioService {
 
-  URL = ambiente.urlBaseBack + 'inventario/'; 
+  get URL(): string { return this.configService.url.inventario; } 
 
-  constructor(private http: HttpClient) { 
+  constructor(private http: HttpClient, private configService: ConfigService) { 
     CustomConsole.log('inventario service inicializado');
     
   }
