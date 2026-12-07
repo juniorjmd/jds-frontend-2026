@@ -5,10 +5,11 @@ import Swal from 'sweetalert2';
 
 import { LoginService } from 'src/app/services/login.services';
 import { DatosInicialesService } from 'src/app/services/DatosIniciales.services';
-import { vwsucursal } from 'src/app/models/app.db.interfaces';
 import { Modal1Component } from 'src/app/modules/shared/components/modal1/modal1.component';
 import { UsuarioModel } from 'src/app/models/usuario.model';
 import { CustomConsole } from 'src/app/models/CustomConsole';
+import { PublicBranchBranding } from 'src/app/interfaces/datos-iniciales-response.interface';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-login',
@@ -18,7 +19,7 @@ import { CustomConsole } from 'src/app/models/CustomConsole';
 })
 export class LoginComponent implements OnInit {
   usuario!: UsuarioModel;
-  sucursal: vwsucursal[] = [];
+  sucursal: PublicBranchBranding[] = [];
 
   isLoading = false;
   showPassword = false;
@@ -30,7 +31,7 @@ export class LoginComponent implements OnInit {
     private _Router: Router
   ) {}
 
-  get sucursalActual(): vwsucursal | undefined {
+  get sucursalActual(): PublicBranchBranding | undefined {
     return this.sucursal?.[0];
   }
 
@@ -40,13 +41,9 @@ export class LoginComponent implements OnInit {
   }
 
   getDatosInciales(): void {
-    this._datosInicialesService.getDatosIniSucursal().subscribe({
+    this._datosInicialesService.getPrincipalBranchBranding().subscribe({
       next: (data: any) => {
         this.sucursal = Array.isArray(data) ? data : [];
-
-        if (this.sucursal.length > 0) {
-          this._datosInicialesService.chageSucursal(this.sucursal[0]);
-        }
       },
       error: (error) => {
         CustomConsole.log('error retornado', error);
@@ -78,6 +75,12 @@ export class LoginComponent implements OnInit {
           CustomConsole.log('respuesta getLogin', datos.usuario);
 
           localStorage.setItem('sis41254#2@', datos.usuario.key_registro);
+
+          const branches = await firstValueFrom(this._datosInicialesService.getDatosIniSucursal());
+          if (branches.length === 0) {
+            throw new Error('No fue posible cargar el contexto de la empresa.');
+          }
+          this._datosInicialesService.chageSucursal(branches[0]);
           localStorage.setItem('#2@56YH7H82BF', `${datos.usuario.id}`);
 
           const digestBuffer = await this._loginService.digestMessage(new Date().toDateString());
@@ -92,9 +95,11 @@ export class LoginComponent implements OnInit {
             this._Router.navigate(['home']);
           }
         } catch (error) {
+          localStorage.removeItem('sis41254#2@');
+          localStorage.removeItem('#2@56YH7H82BF');
           this.isLoading = false;
           CustomConsole.log('error procesando login', error);
-          Swal.fire('Error', 'No fue posible completar el inicio de sesión.', 'error');
+          Swal.fire('Error', this._datosInicialesService.getErrorMessage(error), 'error');
         }
       },
       error: (error) => {

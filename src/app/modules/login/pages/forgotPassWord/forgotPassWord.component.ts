@@ -1,7 +1,7 @@
 import {  Component, OnInit } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { Router } from '@angular/router';
-import { vwsucursal } from 'src/app/models/app.db.interfaces';
+import { PublicBranchBranding } from 'src/app/interfaces/datos-iniciales-response.interface';
 import { CustomConsole } from 'src/app/models/CustomConsole';
 import { UsuarioModel } from 'src/app/models/usuario.model';
 import { DatosInicialesService } from 'src/app/services/DatosIniciales.services';
@@ -15,7 +15,7 @@ import Swal from 'sweetalert2';
 })
 export class ForgotPassWordComponent implements OnInit { 
   usuario!:UsuarioModel;
-  sucursal:vwsucursal[]=[]; 
+  sucursal:PublicBranchBranding[]=[];
   constructor(private _datosInicialesService : DatosInicialesService,
     private _loginService: LoginService,
     private _Router : Router ) {
@@ -23,10 +23,9 @@ export class ForgotPassWordComponent implements OnInit {
    }
 getDatosInciales(){
 
-  this._datosInicialesService.getDatosIniSucursal().subscribe({
+  this._datosInicialesService.getPrincipalBranchBranding().subscribe({
     next: (data:any)=>{
       this.sucursal = data;
-      this._datosInicialesService.chageSucursal(this.sucursal[0]) 
     } , error: error => {CustomConsole.log('error retornado',error)
       Swal.fire('_datosInicialesService - error', this._datosInicialesService.getErrorMessage(error) , 'error') 
     }

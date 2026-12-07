@@ -6,7 +6,6 @@ import { DatosInicialesService } from '../../../../services/DatosIniciales.servi
 import { RecursoDetalle, Usuario } from 'src/app/interfaces/usuario.interface';
 import { ModalService } from 'src/app/modal.service';
 import { usuarioService } from 'src/app/services/usuario.services';
-import Swal from 'sweetalert2';
 import { CustomConsole } from 'src/app/models/CustomConsole';
 import { ModuleBannerService } from 'src/app/services/module-banner.service';
 import { Subscription, filter } from 'rxjs';
@@ -42,6 +41,8 @@ export class NavbarComponent implements OnInit, OnDestroy {
   };
 
   margin = 0;
+  private sucursalSubscription?: Subscription;
+
   constructor(private modalService: ModalService,
     private _datosInicialesService: DatosInicialesService,private usuarioService : usuarioService,
     private _ServLogin: LoginService,
@@ -51,16 +52,12 @@ export class NavbarComponent implements OnInit, OnDestroy {
   ) {
    
     this.llaveIncio = '';
-    this._datosInicialesService.getDatosIniSucursal().subscribe({
-      next: (data: any) => {
-        this.sucursal = data;
-        CustomConsole.log('getDatosIniSucursal',this.sucursal);
-      },
-      error: (error) => Swal.fire('getDatosIniSucursal error ',JSON.stringify(error)),
-    });
     this.moduleBanner = this.moduleBannerService.state;
   }
   ngOnInit(): void {
+    this.sucursalSubscription = this._datosInicialesService.currentSucursal.subscribe((sucursal) => {
+      this.sucursal = sucursal ? [sucursal] : [];
+    });
     this.usuarioService.currentUsuario.subscribe((usuario) => {  this.usuario = usuario ; 
       CustomConsole.log('usuarioLogueado' , this.usuario);
       
@@ -74,6 +71,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.navigationSubscription?.unsubscribe();
+    this.sucursalSubscription?.unsubscribe();
   }
 
   toggleSidebar(): void {

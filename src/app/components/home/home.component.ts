@@ -57,16 +57,16 @@ export class HomeComponent implements OnInit {
       this.inicioService.setArrayVendedores(datos.data.records)
     },error:error=>Swal.fire(JSON.stringify(error))
     })
-    this.inicioService.getDatosIniSucursal().subscribe({next :  (data:any)=>{
-       data;
-      this.inicioService.chageSucursal(data[0])
-      //console.log('sucursal',data[0]);
-    } ,
-    error: error => {
-      Swal.fire(JSON.stringify(error))
-       
-    }}
-      ); 
+    if (!this.inicioService.getCurrentSucursal()) {
+      this.inicioService.getDatosIniSucursal().subscribe({
+        next: (data) => {
+          if (data.length > 0) {
+            this.inicioService.chageSucursal(data[0]);
+          }
+        },
+        error: (error) => Swal.fire(JSON.stringify(error))
+      });
+    }
     
      
       this.serviceCaja.getCuentasContablesEstablecimientoUsuario().subscribe({next:(value:ApiResponse<{ records: cajaModel[]; count: number }>)=>{

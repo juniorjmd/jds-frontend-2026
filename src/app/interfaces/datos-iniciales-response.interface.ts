@@ -1,9 +1,4 @@
-import { vwsucursal } from '../models/app.db.interfaces';
-import { ApiResponse } from './api-response.interface';
-
-export interface DatosInicialesBranchData {
-  branches: vwsucursal[];
-  count: number;
+export interface PublicBranchBranding {
+  nombre_suc: string;
+  logo?: string | null;
 }
-
-export type DatosInicialesBranchResponse = ApiResponse<DatosInicialesBranchData>;

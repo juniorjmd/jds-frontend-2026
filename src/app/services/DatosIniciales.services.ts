@@ -3,7 +3,7 @@ import { vwsucursal } from 'src/app/models/app.db.interfaces';
 import { actions } from 'src/app/models/app.db.actions';
 import { httpOptions, url } from 'src/app/models/app.db.url';
 import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, map, Observable } from 'rxjs';
+import { BehaviorSubject, filter, map, Observable } from 'rxjs';
 import { cajaModel } from '../models/ventas/cajas.model';
 import { vistas } from '../models/app.db.view';
 import { ProductosVendidosRequest } from '../interfaces/producto-request';
@@ -13,7 +13,7 @@ import { TABLA } from '../models/app.db.tables';
 import { ParametrosModel } from '../models/parametros/parametros.model';
 import { CustomConsole } from '../models/CustomConsole';
 import { ConfigService } from './config.service';
-import { DatosInicialesBranchResponse } from '../interfaces/datos-iniciales-response.interface';
+import { PublicBranchBranding } from '../interfaces/datos-iniciales-response.interface';
 import { ApiResponse } from '../interfaces/api-response.interface';
 import { GenericRecordsPayload } from '../interfaces/generic-response.interface';
 import { UsuarioConVentaModel, UsuarioModel } from '../models/usuario.model';
@@ -27,8 +27,10 @@ export class DatosInicialesService {
     private sucursal:vwsucursal[] = [] ;
 
 
-    private sucursalSource = new BehaviorSubject<any>(null);
-    currentSucursal = this.sucursalSource.asObservable(); 
+    private sucursalSource = new BehaviorSubject<vwsucursal | null>(null);
+    currentSucursal: Observable<vwsucursal> = this.sucursalSource.asObservable().pipe(
+        filter((sucursal): sucursal is vwsucursal => sucursal !== null)
+    );
     private continue = new BehaviorSubject<boolean>(false);
     continueVenta = this.continue.asObservable(); 
     private validarExistencia = new BehaviorSubject<any>(null);
@@ -48,10 +50,13 @@ constructor(private http: HttpClient , private configService: ConfigService){
         this.validarExistencia.next(sucursal);
     }
     chageParametroExistencia(sucursal:ParametrosModel){
-        this.sucursalSource.next(sucursal);
+        this.validarExistencia.next(sucursal);
     }
     chageSucursal(sucursal:vwsucursal){
         this.sucursalSource.next(sucursal);
+    }
+    getCurrentSucursal(): vwsucursal | null {
+        return this.sucursalSource.value;
     }
     chageContinueVenta(val:boolean){
         this.continue.next(val);
@@ -122,14 +127,26 @@ constructor(private http: HttpClient , private configService: ConfigService){
           }
       
     }
-    getDatosIniSucursal():Observable<vwsucursal[]>{ 
+    getPrincipalBranchBranding(): Observable<PublicBranchBranding[]> {
+        return this.getPrincipalBranchData<PublicBranchBranding>(httpOptions().headers);
+    }
+
+    getDatosIniSucursal(): Observable<vwsucursal[]> {
+        return this.getPrincipalBranchData<vwsucursal>(httpOptions().headers);
+    }
+
+    private getPrincipalBranchData<TBranch>(
+        headers: ReturnType<typeof httpOptions>['headers']
+    ): Observable<TBranch[]> {
         let datos = {"action": actions.datosInicialesSucursal};
-        console.log('ingreso aqui - getDatosIniSucursal')
         CustomConsole.log('servicios datos iniciales inicializado ' ,this.configService.url.datosIniciales , datos, this.configService.url.httpOptionsSinAutorizacion);
         return this.http
-          .post<DatosInicialesBranchResponse>(this.configService.url.datosIniciales , datos, this.configService.url.httpOptionsSinAutorizacion as any)
-          .pipe(map((response: any) => response.data.branches as vwsucursal[]));
-      
+          .post<ApiResponse<{ branches: TBranch[]; count: number }>>(
+            this.configService.url.datosIniciales,
+            datos,
+            { headers }
+          )
+          .pipe(map((response) => response.data.branches));
     }
 
     getErrorMessage(error: any): string {
