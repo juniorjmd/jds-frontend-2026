@@ -1,5 +1,5 @@
 {
-  "baseURL": "http://127.0.0.1:8098/api/",
+  "baseURL": "/api/",
   "endpoints": {
     "action": "",
     "inventario": "inventario/",

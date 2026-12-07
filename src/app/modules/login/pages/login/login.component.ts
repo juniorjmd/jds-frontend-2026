@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgForm } from '@angular/forms';
+import { timeout } from 'rxjs';
 import Swal from 'sweetalert2';
 
 import { LoginService } from 'src/app/services/login.services';
@@ -20,6 +21,8 @@ export class LoginComponent implements OnInit {
   usuario!: UsuarioModel;
   sucursal: vwsucursal[] = [];
 
+  initialState: 'loading' | 'ready' | 'error' = 'loading';
+  private initialRequestPending = false;
   isLoading = false;
   showPassword = false;
   anioActual = new Date().getFullYear();
@@ -40,21 +43,32 @@ export class LoginComponent implements OnInit {
   }
 
   getDatosInciales(): void {
-    this._datosInicialesService.getDatosIniSucursal().subscribe({
+    if (this.initialRequestPending) {
+      return;
+    }
+    this.initialRequestPending = true;
+    this.initialState = 'loading';
+    this._datosInicialesService.getDatosIniSucursal().pipe(timeout(15000)).subscribe({
       next: (data: any) => {
+        this.initialRequestPending = false;
         this.sucursal = Array.isArray(data) ? data : [];
-
-        if (this.sucursal.length > 0) {
-          this._datosInicialesService.chageSucursal(this.sucursal[0]);
+        const marca = this.sucursal[0];
+        if (marca && ((typeof marca.nombre_suc === 'string' && marca.nombre_suc.trim()) || (typeof marca.logo === 'string' && marca.logo.trim()))) {
+          this._datosInicialesService.chageSucursal(marca);
+          this.initialState = 'ready';
+        } else {
+          this.initialState = 'error';
         }
       },
-      error: (error) => {
-        CustomConsole.log('error retornado', error);
-        Swal.fire(
-          '_datosInicialesService - error',
-          this._datosInicialesService.getErrorMessage(error),
-          'error'
-        );
+      error: () => {
+        this.initialRequestPending = false;
+        this.initialState = 'error';
+      },
+      complete: () => {
+        this.initialRequestPending = false;
+        if (this.initialState === 'loading') {
+          this.initialState = 'error';
+        }
       }
     });
   }

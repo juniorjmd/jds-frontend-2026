@@ -1,4 +1,4 @@
-<section *ngIf="sucursal.length > 0; else loadingSucursal" class="login-page">
+<section *ngIf="initialState === 'ready'; else loadingSucursal" class="login-page">
   <div class="login-page__wrapper">
     <header class="login-brand">
       <h1 class="login-brand__title">Sofdla POS</h1>
@@ -112,9 +112,16 @@
 
 <ng-template #loadingSucursal>
   <section class="login-loading">
-    <div class="text-center">
+    <div class="text-center" *ngIf="initialState === 'loading'; else initialError">
       <div class="spinner-border mb-3" aria-hidden="true"></div>
       <div role="status">Cargando información inicial...</div>
     </div>
+    <ng-template #initialError>
+      <div class="login-panel app-panel text-center">
+        <h2 class="login-panel__title" role="alert">No pudimos cargar la información inicial</h2>
+        <p class="login-panel__copy mb-3">Vuelve a intentarlo. Si el problema continúa, contacta al administrador.</p>
+        <button type="button" class="btn app-btn-primary login-form__submit w-100" (click)="getDatosInciales()">Reintentar</button>
+      </div>
+    </ng-template>
   </section>
 </ng-template>
