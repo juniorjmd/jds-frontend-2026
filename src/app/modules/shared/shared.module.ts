@@ -8,7 +8,7 @@ import { TableTrComponent } from './components/table-tr/table-tr.component';
 import { TableComponent } from './components/table/table.component';
 import { UlLinkComponent } from './components/ul-link/ul-link.component';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable'; 
-import { columnasTablaCnfg, confAmbiente } from './config';
+import { columnasTablaCnfg } from './config';
 import { DropdownFndComponent } from './components/dropdown-fnd/dropdown-fnd.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -101,4 +101,3 @@ import { MenuItemLiCheckComponent } from './components/menu-item-li-check/menu-i
 export class SharedModule { }
 
 export const colTablaCnfg =  columnasTablaCnfg
-export const ambiente =  confAmbiente;

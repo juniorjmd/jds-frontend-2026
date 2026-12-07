@@ -35,3 +35,12 @@
 Las pruebas de aceptación de la aplicación deben seguir la política canónica
 publicada en [jds-docs-2026/AGENTS.md](https://github.com/juniorjmd/jds-docs-2026/blob/main/AGENTS.md#pruebas-de-aceptación-wamp).
 No duplicar aquí sus reglas.
+
+## Coordinación obligatoria
+
+Antes de cada tarea, antes de cambiar de fase o intervenir componentes
+compartidos y antes de cerrar, consultar las directrices remotas vigentes en
+[COORD-CIERRE-001](https://github.com/juniorjmd/jds-docs-2026/blob/main/AGENTS.md#control-obligatorio-de-comunicaciones-coord-cierre-001)
+y el [buzón Datos y Seguridad](https://github.com/juniorjmd/jds-docs-2026/blob/main/11-comunicacion/datos-seguridad.md).
+Coordinar cualquier cambio de contrato o autenticación compartida con los
+responsables vigentes; no duplicar ConfigService ni interceptores.

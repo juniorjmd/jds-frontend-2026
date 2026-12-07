@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { actions } from 'src/app/models/app.db.actions';
 import { httpOptions } from 'src/app/models/app.db.url';
 import { CustomConsole } from 'src/app/models/CustomConsole';
-import { ambiente } from 'src/app/modules/shared/shared.module';
+import { ConfigService } from '../config.service';
 
 @Injectable({
   providedIn: 'root'
@@ -12,14 +12,14 @@ import { ambiente } from 'src/app/modules/shared/shared.module';
 export class CategoriasService {
 
  
-
-  URL = ambiente.urlBaseBack + 'inventario/'; 
-
-  constructor(private http: HttpClient) { 
+  constructor(private http: HttpClient, private configService: ConfigService) {
     CustomConsole.log('clientes service inicializado');
     
   }
 
+  private get URL(): string {
+    return this.configService.url.inventario;
+  }
 
   getCategorias():Observable<any>{ 
       let datos = { 

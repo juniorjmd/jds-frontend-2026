@@ -1,5 +1,5 @@
 {
-  "baseURL": "http://jds-backend.test/api/",
+  "baseURL": "/api/",
   "endpoints": {
     "action": "",
     "inventario": "inventario/",
