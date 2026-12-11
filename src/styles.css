@@ -983,11 +983,6 @@ html {
     min-height: 44px;
     border-radius: var(--app-radius-sm);
 }
-.sofdla-dialog .sofdla-dialog-actions button:not(:disabled).sofdla-danger {
-    background: var(--app-danger);
-    border-color: var(--app-danger);
-    color: white;
-}
 .sofdla-dialog .sofdla-dialog-close {
     flex: 0 0 44px;
     width: 44px;
@@ -1008,7 +1003,7 @@ html {
     .sofdla-dialog .sofdla-dialog-actions button { flex: 1 1 100%; }
 }
 
-.sofdla-dialog-destructive .sofdla-dialog-actions button:last-child:not(:disabled) {
+.sofdla-dialog.sofdla-dialog-destructive .sofdla-dialog-actions button:last-child:not(:disabled) {
     background: var(--app-danger);
     border-color: var(--app-danger);
     color: white;
