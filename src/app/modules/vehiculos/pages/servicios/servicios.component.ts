@@ -64,7 +64,8 @@ export class ServiciosComponent implements OnInit, OnDestroy {
   abrirModalServicio(servicio?: ServiciosModule): void {
     this.dialog
       .open(ServicioVehiculoDialogComponent, {
-        width: 'min(760px, 95vw)',
+        width: '560px',
+        panelClass: 'sofdla-dialog',
         autoFocus: false,
         data: {
           servicio,

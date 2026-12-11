@@ -13,6 +13,7 @@ import { ServicioVehiculoDialogComponent } from './modals/servicio-vehiculo-dial
 import { TipoVehiculoDialogComponent } from './modals/tipo-vehiculo-dialog/tipo-vehiculo-dialog.component';
 import { TipoServicioDialogComponent } from './modals/tipo-servicio-dialog/tipo-servicio-dialog.component';
 import { FormsModule } from '@angular/forms';
+import { MatDialogModule } from '@angular/material/dialog';
 import { RouterModule } from '@angular/router';
 
 
@@ -26,7 +27,7 @@ import { RouterModule } from '@angular/router';
   ],
   imports: [
     CommonModule,FormsModule,RouterModule, 
-    VehiculosRoutingModule, 
+    VehiculosRoutingModule, MatDialogModule,
   ]
 })
 export class VehiculosModule { }

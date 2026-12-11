@@ -25,7 +25,8 @@ export class TiposComponent implements OnInit, OnDestroy {
 
   abrirModalTipoVehiculo(tipoVehiculo?: TipoVehiculoModule): void {
     this.dialog.open(TipoVehiculoDialogComponent, {
-      width: 'min(720px, 95vw)',
+      width: '560px',
+      panelClass: 'sofdla-dialog',
       autoFocus: false,
       data: { tipoVehiculo }
     }).afterClosed().subscribe((resultado?: TipoVehiculoDialogResult) => {
