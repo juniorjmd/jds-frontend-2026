@@ -383,7 +383,7 @@ export class VentasComponent implements AfterViewInit, OnInit, OnDestroy {
           if(value.data.count > 0 ){
           if(value.data.count > 1 ){
             this.buscarClose = false;
-            this.newAbrirDialog.open(BuscarProdDirectoComponent, { data: value.data.products })
+            this.newAbrirDialog.open(BuscarProdDirectoComponent, { panelClass: 'sofdla-dialog', width: '760px', data: value.data.products })
             .afterClosed()
                   .pipe(
                     tap((response: responsePrd) => {
@@ -1077,7 +1077,7 @@ export class VentasComponent implements AfterViewInit, OnInit, OnDestroy {
       return;
     }
     this.buscarClose = false;
-    this.newAbrirDialog.open(BuscarProdDirectoComponent, { data: undefined })
+    this.newAbrirDialog.open(BuscarProdDirectoComponent, { panelClass: 'sofdla-dialog', width: '760px', data: undefined })
       .afterClosed()
       .pipe(
         tap((response: responsePrd) => {

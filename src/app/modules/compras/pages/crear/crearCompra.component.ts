@@ -292,7 +292,7 @@ export class CreateComprasComponent implements AfterViewInit, OnInit {
         next:(value:InventarioProductResponse)=>{CustomConsole.log(value)
         if(value.data.count > 1 ){
           this.buscarClose = false;
-          this.newAbrirDialog.open(BuscarProdDirectoComponent, { data: value.data.products })
+          this.newAbrirDialog.open(BuscarProdDirectoComponent, { panelClass: 'sofdla-dialog', width: '760px', data: value.data.products })
           .afterClosed()
                 .pipe(
                   tap((response: responsePrd) => {
@@ -940,7 +940,7 @@ export class CreateComprasComponent implements AfterViewInit, OnInit {
       return;
     }
     this.buscarClose = false;
-    this.newAbrirDialog.open(BuscarProdDirectoComponent, { data: this.codigoProducto })
+    this.newAbrirDialog.open(BuscarProdDirectoComponent, { panelClass: 'sofdla-dialog', width: '760px', data: this.codigoProducto })
       .afterClosed()
       .pipe(
         tap((response: responsePrd) => {

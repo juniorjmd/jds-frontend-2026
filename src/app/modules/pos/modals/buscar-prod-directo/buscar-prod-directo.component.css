@@ -1,7 +1,5 @@
-.text-wrap {
-    white-space: normal;
-    word-wrap: break-word;
-}
-.listaPrdBusqueda:hover{
-    background-color: cornflowerblue;
-}
+:host { display: flex; flex-direction: column; min-height: 0; }
+.sofdla-product-results { overflow-x: auto; max-width: 100%; margin-top: 1rem; }
+.sofdla-product-results table { min-width: 600px; margin-bottom: 0; }
+.sofdla-product-select { border: 0; background: transparent; color: var(--app-primary); text-align: left; text-decoration: underline; min-height: 44px; padding: .25rem; }
+.listaPrdBusqueda:hover { background-color: var(--app-surface); }

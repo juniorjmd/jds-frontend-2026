@@ -230,7 +230,7 @@ export class ProductosComponent implements OnInit {
        }
        
        CustomConsole.log(JSON.stringify(this.inventario.bodega))
-      this.newAbrirDialog.open(BuscarProdDirectoComponent   )
+      this.newAbrirDialog.open(BuscarProdDirectoComponent, { panelClass: 'sofdla-dialog', width: '760px' })
       .afterClosed()
       .subscribe(( response:responsePrd  )=>{
         CustomConsole.log(response);
@@ -255,7 +255,7 @@ export class ProductosComponent implements OnInit {
          return;
        }
 
-       this.newAbrirDialog.open(BuscarProdDirectoComponent)
+       this.newAbrirDialog.open(BuscarProdDirectoComponent, { panelClass: 'sofdla-dialog', width: '760px' })
          .afterClosed()
          .subscribe((response: responsePrd) => {
            if (!response?.confirmado || !response.datoDevolucion) {
