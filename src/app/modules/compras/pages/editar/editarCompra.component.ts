@@ -419,7 +419,11 @@ export class EditarComprasComponent implements AfterViewInit, OnInit {
         linea  = (arrAux == undefined)?linea:arrAux;
       }
     
-    this.newAbrirDialog.open(ModalUpdateProductoCompraComponent, { data: {...linea} })
+    this.newAbrirDialog.open(ModalUpdateProductoCompraComponent, {
+      width: '680px',
+      panelClass: 'sofdla-dialog',
+      data: {...linea}
+    })
       .afterClosed()
       .pipe(
         tap((confirmado: Boolean) => {

@@ -467,7 +467,11 @@ export class VentasComponent implements AfterViewInit, OnInit, OnDestroy {
   }
   editar(linea: DocumentoListado){
 
-    this.newAbrirDialog.open(ModalUpdateProductoVentaComponent, { data: {...linea} })
+    this.newAbrirDialog.open(ModalUpdateProductoVentaComponent, {
+      width: '680px',
+      panelClass: 'sofdla-dialog',
+      data: {...linea}
+    })
       .afterClosed()
       .pipe(
         tap((confirmado: Boolean) => {
