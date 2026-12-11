@@ -1,16 +1,10 @@
-<section class="bodega-dialog">
-    <header class="bodega-dialog__header">
-        <div class="bodega-dialog__copy">
-            <span class="app-badge">Bodegas</span>
-            <h2 class="bodega-dialog__title">{{ titulo }}</h2>
-            <p class="bodega-dialog__subtitle">Centraliza la configuracion de la bodega sin salir del listado principal.</p>
-        </div>
-
-        <button type="button" class="bodega-dialog__close" (click)="cerrar()" aria-label="Cerrar modal">
-            <i class="bi bi-x-lg"></i>
-        </button>
-    </header>
-
+<header mat-dialog-title class="sofdla-dialog-title">
+    <span>{{ titulo }}</span>
+    <button type="button" class="sofdla-dialog-close" (click)="cerrar()" aria-label="Cerrar modal">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
+</header>
+<mat-dialog-content class="sofdla-dialog-body">
     <div class="row g-3">
         <div class="col-md-6">
             <label class="bodega-dialog__label" for="bodegaNombre">Nombre</label>
@@ -33,16 +27,16 @@
         </div>
 
         <div class="col-12">
-            <label class="bodega-dialog__label" for="bodegaDescripcion">Descripcion</label>
-            <textarea id="bodegaDescripcion" rows="4" class="form-control app-input bodega-dialog__textarea" [(ngModel)]="bodega.descripcion" placeholder="Descripcion de la bodega"></textarea>
+            <label class="bodega-dialog__label" for="bodegaDescripción">Descripción</label>
+            <textarea id="bodegaDescripción" rows="4" class="form-control app-input bodega-dialog__textarea" [(ngModel)]="bodega.descripcion" placeholder="Descripción de la bodega"></textarea>
         </div>
     </div>
 
-    <footer class="app-toolbar bodega-dialog__footer">
+    </mat-dialog-content>
+<mat-dialog-actions class="sofdla-dialog-actions">
         <button type="button" class="app-chip-button" (click)="cerrar()">Cancelar</button>
         <button type="button" class="app-chip-button app-chip-button--primary" (click)="guardar()">
-            <i class="bi bi-save"></i>
+            <i class="bi bi-save" aria-hidden="true"></i>
             {{ esEdicion ? 'Guardar cambios' : 'Guardar bodega' }}
         </button>
-    </footer>
-</section>
+    </mat-dialog-actions>

@@ -89,7 +89,9 @@ export class BodegasComponent {
   abrirModalBodega(bodega?: BodegasModule): void {
     this.dialog
       .open(BodegaDialogComponent, {
-        width: 'min(760px, 95vw)',
+        width: '560px',
+        panelClass: 'sofdla-dialog',
+        maxHeight: 'calc(100vh - 2rem)',
         autoFocus: false,
         data: { bodega }
       })

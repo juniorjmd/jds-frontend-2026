@@ -33,7 +33,7 @@ export class PaisesComponent implements OnInit {
    borrarPais(pais:PaisModel ){
      
     this.dialogo.
-    open(DialogoConfirmacionComponent,{data:`Realmente quieres eliminar el país ${pais.nombre}`})
+    open(DialogoConfirmacionComponent,{panelClass: ['sofdla-dialog', 'sofdla-dialog-destructive'], width: '420px', data:`Realmente quieres eliminar el país ${pais.nombre}`})
     .afterClosed()
     .subscribe((confirmado: Boolean)=>{
       if (confirmado){
