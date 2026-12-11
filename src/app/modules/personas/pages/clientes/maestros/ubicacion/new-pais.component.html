@@ -1,23 +1,22 @@
-<form #f="ngForm" (ngSubmit)="ingresarPais(f)"  class="container ">
-    <div class="modal-header">
-        <h4 class="modal-title" id="modal-basic-title">Nuevo Pais</h4>
-        <button type="button" class="close" aria-label="Close" id='cerrarCrearPais' (click)="cerrarDialogo();limpiarForm()">
+<form #f="ngForm" (ngSubmit)="ingresarPais(f)"  class="sofdla-country-form">
+    <div class="sofdla-dialog-title" mat-dialog-title>
+        <span id="modal-basic-title">Datos del país</span>
+        <button type="button" class="sofdla-dialog-close" aria-label="Cerrar formulario" id='cerrarCrearPais' (click)="cerrarDialogo();limpiarForm()">
         <span aria-hidden="true">&times;</span>
       </button>
     </div>
-    <div class="modal-body row">
+    <div mat-dialog-content class="sofdla-dialog-body"><div class="row g-3">
         <div class="col-md-6">
-            <label for="inputEmail4" class="form-label">codigo</label>
-            <input type="hidden" [(ngModel)]="pais.id" id='idPais' name="id" class="form-control">
-            <input type="text" [(ngModel)]="pais.cod_pais" id="codPais" name="cod_pais" class="form-control">
+            <label for="codPais" class="form-label">Código</label>
+            <input type="hidden" [(ngModel)]="pais.id" id='idPais' name="id" class="form-control app-input">
+            <input type="text" [(ngModel)]="pais.cod_pais" id="codPais" name="cod_pais" class="form-control app-input">
         </div>
         <div class="col-md-6">
-            <label for="inputPassword4" class="form-label">Nombre</label>
-            <input type="text" [(ngModel)]="pais.nombre" id="nombrePais" name="nombre" class="form-control">
+            <label for="nombrePais" class="form-label">Nombre</label>
+            <input type="text" [(ngModel)]="pais.nombre" id="nombrePais" name="nombre" class="form-control app-input">
         </div>
-    </div>
-<hr>
-    <div class="modal-footer">
-        <button type="submit" class="btn btn-outline-dark" id='btnActionModal'>Guardar</button>
+    </div></div>
+    <div mat-dialog-actions class="sofdla-dialog-actions">
+        <button type="submit" class="app-chip-button app-chip-button--primary" id='btnActionModal'>Guardar</button>
     </div>
 </form>

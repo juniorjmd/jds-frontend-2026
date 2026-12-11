@@ -25,7 +25,8 @@ export class TiposServiciosComponent implements OnInit, OnDestroy {
 
   abrirModalTipoServicio(tipoServicio?: TiposServiciosModule): void {
     this.dialog.open(TipoServicioDialogComponent, {
-      width: 'min(720px, 95vw)',
+      width: '560px',
+      panelClass: 'sofdla-dialog',
       autoFocus: false,
       data: { tipoServicio }
     }).afterClosed().subscribe((resultado?: TipoServicioDialogResult) => {

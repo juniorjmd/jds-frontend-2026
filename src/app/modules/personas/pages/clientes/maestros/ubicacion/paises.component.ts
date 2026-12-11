@@ -72,7 +72,7 @@ export class PaisesComponent implements OnInit {
      this.changePais.nombre = nombre;
      let activaModal : HTMLElement = document.getElementById('activaModal')!;
      //activaModal.click()
-     this.newPais.open(NewPaisComponent,{data:this.changePais})
+     this.newPais.open(NewPaisComponent,{panelClass: 'sofdla-dialog', width: '560px', data:this.changePais})
      .afterClosed()
      .subscribe((confirmado: Boolean)=>{
        if (confirmado)
