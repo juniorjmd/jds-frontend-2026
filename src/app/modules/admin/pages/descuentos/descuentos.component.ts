@@ -72,6 +72,7 @@ export class DescuentosComponent {
     this.dialog
       .open(DescuentoDialogComponent, {
         width: 'min(720px, 95vw)',
+        panelClass: 'sofdla-dialog',
         autoFocus: false,
         data: {
           descuento
