@@ -451,7 +451,7 @@ export class VentasComponent implements AfterViewInit, OnInit, OnDestroy {
   }
 
   moverDocumentoCaja() {
-    this.newAbrirDialog.open(MoverDocumentosComponent, { data: this.documentoActivo })
+    this.newAbrirDialog.open(MoverDocumentosComponent, { data: this.documentoActivo, panelClass: 'sofdla-dialog', width: '640px' })
       .afterClosed()
       .pipe(
         tap((confirmado: Boolean) => {
