@@ -107,7 +107,7 @@ CustomConsole.log((act.estado! == 1 ) );
       }, error:error=>Swal.fire(error.error.error)       })
     }
     editarFecha(actividad:ActividadesDescuentoModel){
-      this.newAbrirDialog.open(ModalChangeFechaActividadComponent, { data:  {...actividad} })
+      this.newAbrirDialog.open(ModalChangeFechaActividadComponent, { data:  {...actividad}, panelClass: 'sofdla-dialog', width: '720px' })
       .afterClosed()
       .pipe(
         tap((confirmado: Boolean) => {      
@@ -124,7 +124,7 @@ CustomConsole.log((act.estado! == 1 ) );
 
     excluirProductos(detalle:ActividadesDescuentoModel){
       
-      this.newAbrirDialog.open(ModalInOutDetalleActividad , { data:  detalle })
+      this.newAbrirDialog.open(ModalInOutDetalleActividad , { data:  detalle, panelClass: 'sofdla-dialog', width: '760px' })
       .afterClosed().subscribe({
         next: () => {},
         error: (error) => Swal.fire('Error:', error),
