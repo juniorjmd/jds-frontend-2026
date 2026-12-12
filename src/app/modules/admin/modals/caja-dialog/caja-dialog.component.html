@@ -1,18 +1,13 @@
-<div class="caja-dialog">
-    <div class="caja-dialog__header">
-        <div class="caja-dialog__copy">
-            <span class="app-badge">Admin</span>
-            <h2 class="caja-dialog__title">{{ titulo }}</h2>
-            <p class="caja-dialog__subtitle">{{ subtitulo }}</p>
-        </div>
-
-        <button type="button" class="caja-dialog__close" (click)="cerrar()" aria-label="Cerrar formulario">
-            <i class="bi bi-x-lg"></i>
-        </button>
-    </div>
-
+<header mat-dialog-title class="sofdla-dialog-title">
+    <span>{{ titulo }}</span>
+    <button type="button" class="sofdla-dialog-close" (click)="cerrar()" aria-label="Cerrar formulario">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
+</header>
+<mat-dialog-content class="sofdla-dialog-body">
+    <p class="caja-dialog__subtitle">{{ subtitulo }}</p>
     <div class="row g-3">
-        <div class="col-md-4">
+        <div class="col-md-6">
             <label class="caja-dialog__label" for="cajaNombre">Nombre</label>
             <input
                 id="cajaNombre"
@@ -22,7 +17,7 @@
                 placeholder="Nombre de la caja">
         </div>
 
-        <div class="col-md-4">
+        <div class="col-md-6">
             <label class="caja-dialog__label" for="cajaEstado">Estado</label>
             <select
                 id="cajaEstado"
@@ -33,7 +28,7 @@
             </select>
         </div>
 
-        <div class="col-md-4">
+        <div class="col-md-6">
             <label class="caja-dialog__label" for="cajaEstablecimiento">Establecimiento</label>
             <select
                 id="cajaEstablecimiento"
@@ -44,16 +39,16 @@
             </select>
         </div>
 
-        <div class="col-md-4">
-            <label class="caja-dialog__label" for="cajaDescripcion">Descripcion</label>
+        <div class="col-md-6">
+            <label class="caja-dialog__label" for="cajaDescripcion">Descripción</label>
             <textarea
                 id="cajaDescripcion"
                 [(ngModel)]="caja.descripcion"
                 class="form-control app-input caja-dialog__textarea"
-                placeholder="Descripcion breve de la caja"></textarea>
+                placeholder="Descripción breve de la caja"></textarea>
         </div>
 
-        <div class="col-md-4">
+        <div class="col-md-6">
             <label class="caja-dialog__label" for="cajaCuentaEfectivo">Cuenta para efectivo</label>
             <div class="caja-dialog__account-picker">
                 <input
@@ -62,13 +57,13 @@
                     [(ngModel)]="caja.nombre_scuenta_venta"
                     class="form-control app-input"
                     placeholder="Cuenta efectivo">
-                <button type="button" class="caja-dialog__account-action" (click)="buscarCuentasContablesEfectivo()">
-                    <i class="bi bi-search"></i>
+                <button type="button" class="caja-dialog__account-action" (click)="buscarCuentasContablesEfectivo()" aria-label="Buscar cuenta de efectivo">
+                    <i class="bi bi-search" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
 
-        <div class="col-md-4">
+        <div class="col-md-6">
             <label class="caja-dialog__label" for="cajaCuentaGastos">Cuenta para gastos</label>
             <div class="caja-dialog__account-picker">
                 <input
@@ -77,17 +72,17 @@
                     [(ngModel)]="caja.nombre_scuenta_gastos"
                     class="form-control app-input"
                     placeholder="Cuenta gastos">
-                <button type="button" class="caja-dialog__account-action" (click)="buscarCuentasContablesGastos()">
-                    <i class="bi bi-search"></i>
+                <button type="button" class="caja-dialog__account-action" (click)="buscarCuentasContablesGastos()" aria-label="Buscar cuenta de gastos">
+                    <i class="bi bi-search" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
     </div>
 
-    <div class="app-toolbar caja-dialog__actions">
+</mat-dialog-content>
+<mat-dialog-actions class="sofdla-dialog-actions">
         <button type="button" class="app-chip-button" (click)="cerrar()">Cancelar</button>
         <button type="button" class="app-chip-button app-chip-button--primary" (click)="guardar()">
             {{ esEdicion ? 'Guardar cambios' : 'Crear caja' }}
         </button>
-    </div>
-</div>
+</mat-dialog-actions>
