@@ -1,0 +1,8 @@
+:host { display:flex; flex-direction:column; min-height:0; }
+.gasto-fields { display:grid; gap:1rem; }
+.gasto-fields label { display:block; font-weight:600; margin-bottom:.4rem; }
+.gasto-fields .form-control, .gasto-fields button { min-height:44px; }
+.gasto-fields textarea { min-height:100px; resize:vertical; }
+.gasto-fields .input-group { margin-bottom:0 !important; }
+.gasto-fields .text-danger { margin-top:.35rem; }
+.gasto-fields button:focus-visible { outline:2px solid #0f766e; outline-offset:2px; }
