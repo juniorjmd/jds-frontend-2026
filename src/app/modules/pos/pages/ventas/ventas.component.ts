@@ -1061,7 +1061,7 @@ export class VentasComponent implements AfterViewInit, OnInit, OnDestroy {
     if (this.documentoActivo?.campo_info_5 != undefined && this.documentoActivo?.campo_info_5 == 'NO_FACTURABLE'){
       return;
     }
-    this.newAbrirDialog.open(NewGastoComponent, { data: null })
+    this.newAbrirDialog.open(NewGastoComponent, { data: null, panelClass: 'sofdla-dialog', width: '640px' })
     .afterClosed()
     .pipe(
       tap((response: {result : boolean , documento :  DocumentosModel } ) => {
