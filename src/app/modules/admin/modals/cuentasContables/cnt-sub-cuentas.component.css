@@ -1,0 +1,8 @@
+:host { display: block; min-width: 0; }
+.subcuentas-body { color: var(--app-text); }
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; margin-bottom: .4rem; font-weight: 600; }
+.form-control, .btn { min-height: 44px; }
+.subcuentas-scroll { overflow: auto; max-height: 40vh; }
+.subcuentas-action { min-width: 44px; min-height: 44px; border: 1px solid var(--app-border, #cbd5e1); border-radius: 8px; background: transparent; color: var(--app-primary, #0f766e); }
+.subcuentas-action:focus-visible { outline: 2px solid var(--app-primary, #0f766e); outline-offset: 2px; }
