@@ -1,24 +1,13 @@
-<section class="actividad-productos-dialog">
-  <header class="actividad-productos-dialog__header">
-    <div class="actividad-productos-dialog__copy">
-      <span class="app-badge">Actividad</span>
-      <h2>Productos disponibles</h2>
-      <p>Elige productos para incluir o excluir de la actividad.</p>
-    </div>
+<header mat-dialog-title class="sofdla-dialog-title"><span>Productos disponibles</span><button type="button" class="sofdla-dialog-close" (click)="cerrar()" aria-label="Cerrar"><i class="bi bi-x-lg" aria-hidden="true"></i></button></header>
 
-    <button type="button" class="actividad-productos-dialog__close" (click)="cerrar()" aria-label="Cerrar">
-      <i class="bi bi-x-lg"></i>
-    </button>
-  </header>
-
-  <div class="actividad-productos-dialog__body">
+  <mat-dialog-content class="sofdla-dialog-body">
     <div class="actividad-productos-dialog__filter">
       <input
         type="text"
         [(ngModel)]="filtroName"
         (keyup.enter)="filtrarPorNombre()"
         class="form-control"
-        placeholder="Buscar producto..." />
+        aria-label="Buscar producto" placeholder="Buscar producto..." />
     </div>
 
     <div class="actividad-productos-dialog__table-wrapper">
@@ -32,12 +21,11 @@
         </thead>
         <tbody>
           <tr (click)="enviarProducto(item)" [ngClass]="{'ModalItemSelected': !item.selected}" *ngFor="let item of productosFiltrados">
-            <td>{{item.nombre}}</td>
+            <td><button type="button" class="actividad-producto-select" (click)="$event.stopPropagation(); enviarProducto(item)" [attr.aria-pressed]="!item.selected">{{item.nombre}}</button></td>
             <td>{{item.nombre2}}</td>
             <td>{{item.nombre3}}</td>
           </tr>
         </tbody>
       </table>
     </div>
-  </div>
-</section>
+  </mat-dialog-content>
