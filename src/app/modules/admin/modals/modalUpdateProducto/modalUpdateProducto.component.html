@@ -1,67 +1,59 @@
-<section class="producto-dialog">
-  <header class="producto-dialog__header">
-    <div class="producto-dialog__copy">
-      <span class="app-badge">Productos</span>
-      <h2>Edición de producto</h2>
-      <p>Actualiza los datos del producto sin salir del diálogo.</p>
-    </div>
+<header mat-dialog-title class="sofdla-dialog-title">
+  <span>Edición de producto</span>
+  <button type="button" class="sofdla-dialog-close" (click)="cerrar()" aria-label="Cerrar"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+</header>
 
-    <button type="button" class="producto-dialog__close" (click)="cerrar()" aria-label="Cerrar">
-      <i class="bi bi-x-lg"></i>
-    </button>
-  </header>
-
-  <div class="producto-dialog__body">
+  <mat-dialog-content class="sofdla-dialog-body">
     <div class="row g-3">
       <div class="col-md-6">
-        <label class="producto-dialog__label">Nombre</label>
-        <input type="text" [(ngModel)]="newProducto.nombre" class="form-control" placeholder="Nombre principal">
+        <label class="producto-dialog__label" for="edit-product-1">Nombre</label>
+        <input id="edit-product-1" type="text" [(ngModel)]="newProducto.nombre" class="form-control" placeholder="Nombre principal">
       </div>
 
       <div class="col-md-6">
-        <label class="producto-dialog__label">Nombre 2</label>
-        <input type="text" [(ngModel)]="newProducto.nombre2" class="form-control" placeholder="Nombre secundario">
+        <label class="producto-dialog__label" for="edit-product-2">Nombre 2</label>
+        <input id="edit-product-2" type="text" [(ngModel)]="newProducto.nombre2" class="form-control" placeholder="Nombre secundario">
       </div>
 
       <div class="col-md-6">
-        <label class="producto-dialog__label">Nombre 3</label>
-        <input type="text" [(ngModel)]="newProducto.nombre3" class="form-control" placeholder="Nombre terciario">
+        <label class="producto-dialog__label" for="edit-product-3">Nombre 3</label>
+        <input id="edit-product-3" type="text" [(ngModel)]="newProducto.nombre3" class="form-control" placeholder="Nombre terciario">
       </div>
 
       <div class="col-md-6">
-        <label class="producto-dialog__label">Ref. proveedor</label>
-        <input type="text" [(ngModel)]="newProducto.cod_prd_externo" class="form-control" placeholder="Referencia del proveedor">
+        <label class="producto-dialog__label" for="edit-product-4">Ref. proveedor</label>
+        <input id="edit-product-4" type="text" [(ngModel)]="newProducto.cod_prd_externo" class="form-control" placeholder="Referencia del proveedor">
       </div>
 
       <div class="col-12">
-        <label class="producto-dialog__label">Categoría</label>
-        <input type="text" readonly [(ngModel)]="newProducto.categoria!.nombre" class="form-control" placeholder="Categoría">
+        <label class="producto-dialog__label" for="edit-product-5">Categoría</label>
+        <input id="edit-product-5" type="text" readonly [(ngModel)]="newProducto.categoria!.nombre" class="form-control" placeholder="Categoría">
       </div>
 
       <div class="col-md-6">
-        <label class="producto-dialog__label">Marca</label>
-        <select class="form-control" [(ngModel)]="newProducto.idMarca">
+        <label class="producto-dialog__label" for="edit-product-6">Marca</label>
+        <select id="edit-product-6" class="form-control" [(ngModel)]="newProducto.idMarca">
           <option *ngFor="let marca of marcas" [value]="marca.id">{{marca.nombre}}</option>
         </select>
       </div>
 
       <div class="col-md-3">
-        <label class="producto-dialog__label">Tipo de producto</label>
-        <select class="form-control" [(ngModel)]="newProducto.tipo_producto">
+        <label class="producto-dialog__label" for="edit-product-7">Tipo de producto</label>
+        <select id="edit-product-7" class="form-control" [(ngModel)]="newProducto.tipo_producto">
           <option *ngFor="let tipProducto of tipProductos" [value]="tipProducto.id">{{tipProducto.nombre}}</option>
         </select>
       </div>
 
       <div class="col-md-3">
-        <label class="producto-dialog__label">Presentación</label>
-        <select class="form-control" [(ngModel)]="newProducto.presentacion">
+        <label class="producto-dialog__label" for="edit-product-8">Presentación</label>
+        <select id="edit-product-8" class="form-control" [(ngModel)]="newProducto.presentacion">
           <option *ngFor="let tipProducto of presentacion" [value]="tipProducto.id">{{tipProducto.nombre}}</option>
         </select>
       </div>
 
       <div class="col-12">
-        <label class="producto-dialog__label">Información tributaria</label>
-        <div class="btn-group btn-group-toggle" data-toggle="buttons">
+        <span class="producto-dialog__label" id="edit-product-tax">Información tributaria</span>
+        <div class="btn-group btn-group-toggle" data-toggle="buttons" role="group" aria-labelledby="edit-product-tax">
           <label class="btn btn-secondary" [class.active]="newProducto.infoTributaria === 'GRABADO'">
             <input type="radio" name="options" (click)="newProducto.porcent_iva=0" [(ngModel)]="newProducto.infoTributaria" autocomplete="off" value="GRABADO"> Grabado
           </label>
@@ -75,8 +67,8 @@
       </div>
 
       <div class="col-md-4">
-        <label class="producto-dialog__label">IVA (%)</label>
-        <input type="number" [readOnly]="newProducto.infoTributaria !== 'GRABADO'" [(ngModel)]="newProducto.porcent_iva" class="form-control" placeholder="IVA">
+        <label class="producto-dialog__label" for="edit-product-9">IVA (%)</label>
+        <input id="edit-product-9" type="number" [readOnly]="newProducto.infoTributaria !== 'GRABADO'" [(ngModel)]="newProducto.porcent_iva" class="form-control" placeholder="IVA">
       </div>
 
       <div class="col-md-8 producto-dialog__switch-group">
@@ -87,21 +79,21 @@
       </div>
 
       <div class="col-12">
-        <label class="producto-dialog__label">Precio de compra</label>
-        <input type="number" [(ngModel)]="newProducto.precioCompra" class="form-control" placeholder="Precio de compra">
+        <label class="producto-dialog__label" for="edit-product-10">Precio de compra</label>
+        <input id="edit-product-10" type="number" [(ngModel)]="newProducto.precioCompra" class="form-control" placeholder="Precio de compra">
       </div>
 
       <div class="col-md-4">
-        <label class="producto-dialog__label">Precio 1</label>
-        <input type="number" [(ngModel)]="newProducto.precios[0].precio_con_iva" class="form-control" placeholder="Precio 1">
+        <label class="producto-dialog__label" for="edit-product-11">Precio 1</label>
+        <input id="edit-product-11" type="number" [(ngModel)]="newProducto.precios[0].precio_con_iva" class="form-control" placeholder="Precio 1">
       </div>
       <div class="col-md-4">
-        <label class="producto-dialog__label">Precio 2</label>
-        <input type="number" [(ngModel)]="newProducto.precios[1].precio_con_iva" class="form-control" placeholder="Precio 2">
+        <label class="producto-dialog__label" for="edit-product-12">Precio 2</label>
+        <input id="edit-product-12" type="number" [(ngModel)]="newProducto.precios[1].precio_con_iva" class="form-control" placeholder="Precio 2">
       </div>
       <div class="col-md-4">
-        <label class="producto-dialog__label">Precio 3</label>
-        <input type="number" [(ngModel)]="newProducto.precios[2].precio_con_iva" class="form-control" placeholder="Precio 3">
+        <label class="producto-dialog__label" for="edit-product-13">Precio 3</label>
+        <input id="edit-product-13" type="number" [(ngModel)]="newProducto.precios[2].precio_con_iva" class="form-control" placeholder="Precio 3">
       </div>
 
       <div class="col-12">
@@ -109,19 +101,18 @@
       </div>
 
       <div class="col-md-8">
-        <label class="producto-dialog__label">Código de barras</label>
-        <input type="text" [(ngModel)]="newProducto.barcode" class="form-control" placeholder="Código de barras">
+        <label class="producto-dialog__label" for="edit-product-14">Código de barras</label>
+        <input id="edit-product-14" type="text" [(ngModel)]="newProducto.barcode" class="form-control" placeholder="Código de barras">
       </div>
 
       <div class="col-md-4">
-        <label class="producto-dialog__label">Descripción</label>
-        <input type="text" [(ngModel)]="newProducto.descripcion" class="form-control" placeholder="Descripción adicional">
+        <label class="producto-dialog__label" for="edit-product-15">Descripción</label>
+        <input id="edit-product-15" type="text" [(ngModel)]="newProducto.descripcion" class="form-control" placeholder="Descripción adicional">
       </div>
     </div>
-  </div>
-
-  <footer class="app-toolbar producto-dialog__footer">
+  </mat-dialog-content>
+  <mat-dialog-actions class="sofdla-dialog-actions">
     <button type="button" class="app-chip-button app-chip-button--secondary" (click)="limpiarFormulario()">Cancelar</button>
     <button type="button" class="app-chip-button app-chip-button--primary" (click)="enviarProducto()">Actualizar producto</button>
-  </footer>
-</section>
+  </mat-dialog-actions>
+
