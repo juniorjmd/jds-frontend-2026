@@ -1,0 +1,20 @@
+:host { display: block; min-width: 0; }
+.container-fluid { padding: .75rem; min-width: 0; }
+.table { margin-bottom: 0; }
+.table th { color: var(--app-text); font-size: .875rem; }
+.table td { vertical-align: middle; }
+.table .table { background: transparent; }
+.form-control { min-height: 44px; border-color: #64748b; }
+input[type=number] { text-align: right; font-variant-numeric: tabular-nums; min-width: 7rem; }
+input[readonly] { background: #f1f5f9; color: #334155; }
+.btn { min-height: 44px; white-space: normal; }
+.btn-success { background: #0f766e; border-color: #0f766e; color: white; }
+.btn-success:hover { background: #115e59; }
+.btn:focus-visible, .form-control:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
+.pagos-scroll { overflow:auto; max-height:min(420px,45vh); }
+.pagos-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.75rem; padding-top:1rem; }
+.pagos-actions .btn-outline-primary { color:#0f766e; border-color:#0f766e; }
+.pagos-actions .btn-outline-primary:hover { color:white; background:#0f766e; }
+@media(max-width:480px) { .pagos-actions { flex-direction:column; } }
+
+.pagos-title { font-size:1.25rem; font-weight:600; margin-bottom:1rem; }
