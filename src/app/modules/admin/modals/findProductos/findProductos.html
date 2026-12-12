@@ -1,16 +1,16 @@
 
 <div class="container-fluid pt-4 pb-4 modal_container ">
 <div class="row"   >
-    <div class="col-sm-12" style="height: 400px; overflow-y: auto; min-width: 400px;">
+    <div class="col-sm-12 selector-scroll">
         <table class="table">
             <tr>
-                <th colspan="3"><input type="text" [(ngModel)] ='filtroName' (keyup.enter)="filtrarPorNombre()" class="form-control"> <th>
-            </tr>
+                <th colspan="3"><input type="text" [(ngModel)] ='filtroName' (keyup.enter)="filtrarPorNombre()" class="form-control app-input" aria-label="Buscar productos" placeholder="Buscar productos"> </th>
+                </tr>
             <tr>
-                <th colspan="3">Productos Disponibles<th>
-            </tr>
+                <th colspan="3">Productos disponibles</th>
+                </tr>
             <tr  (click)="enviarProducto(item)" [ngClass]="{'itemSelected': item.selected}" *ngFor="let item of productosFiltrados">
-                <td>{{item.nombre}}</td><td>{{item.nombre2}}</td><td>{{item.nombre3}}</td>
+                <td><button type="button" class="selector-item" (click)="$event.stopPropagation(); enviarProducto(item)" [attr.aria-pressed]="!!item.selected">{{item.nombre}}</button></td><td>{{item.nombre2}}</td><td>{{item.nombre3}}</td>
             </tr>
         </table>
     </div>
