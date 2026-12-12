@@ -783,7 +783,7 @@ export class ProductosComponent implements OnInit {
       CustomConsole.log('producto enviado', prd);
       
       this.limpiarFormulario() 
-      this.newAbrirDialog.open(ModalUpdateProductoComponent , { data:  prd }  )
+      this.newAbrirDialog.open(ModalUpdateProductoComponent , { data:  prd, panelClass: 'sofdla-dialog', width: '860px' }  )
       .afterClosed()
       .subscribe(( response:responsePrd  )=>{
         CustomConsole.log(response);
