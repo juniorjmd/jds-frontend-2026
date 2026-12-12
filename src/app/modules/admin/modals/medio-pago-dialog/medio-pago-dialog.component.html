@@ -1,16 +1,11 @@
-<div class="medio-dialog">
-    <div class="medio-dialog__header">
-        <div class="medio-dialog__copy">
-            <span class="app-badge">Admin</span>
-            <h2 class="medio-dialog__title">{{ titulo }}</h2>
-            <p class="medio-dialog__subtitle">{{ subtitulo }}</p>
-        </div>
-
-        <button type="button" class="medio-dialog__close" (click)="cerrar()" aria-label="Cerrar formulario">
-            <i class="bi bi-x-lg"></i>
-        </button>
-    </div>
-
+<header mat-dialog-title class="sofdla-dialog-title">
+    <span>{{ titulo }}</span>
+    <button type="button" class="sofdla-dialog-close" (click)="cerrar()" aria-label="Cerrar formulario">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
+</header>
+<mat-dialog-content class="sofdla-dialog-body">
+    <p class="medio-dialog__subtitle">{{ subtitulo }}</p>
     <div class="row g-3">
         <div class="col-md-6">
             <label class="medio-dialog__label" for="medioNombre">Nombre</label>
@@ -43,8 +38,8 @@
                     class="form-control app-input"
                     readonly
                     placeholder="Cuenta medio de pago">
-                <button type="button" class="medio-dialog__account-action" (click)="buscarCuentasContables()">
-                    <i class="bi bi-search"></i>
+                <button type="button" class="medio-dialog__account-action" (click)="buscarCuentasContables()" aria-label="Buscar cuenta contable">
+                    <i class="bi bi-search" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
@@ -61,19 +56,19 @@
         </div>
 
         <div class="col-12">
-            <label class="medio-dialog__label" for="medioDescripcion">Descripcion</label>
+            <label class="medio-dialog__label" for="medioDescripcion">Descripción</label>
             <textarea
                 id="medioDescripcion"
                 [(ngModel)]="medio.descripcion"
                 class="form-control app-input medio-dialog__textarea"
-                placeholder="Descripcion breve del medio de pago"></textarea>
+                placeholder="Descripción breve del medio de pago"></textarea>
         </div>
     </div>
 
-    <div class="app-toolbar medio-dialog__actions">
+</mat-dialog-content>
+<mat-dialog-actions class="sofdla-dialog-actions">
         <button type="button" class="app-chip-button" (click)="cerrar()">Cancelar</button>
         <button type="button" class="app-chip-button app-chip-button--primary" (click)="guardar()">
             {{ esEdicion ? 'Guardar cambios' : 'Crear medio' }}
         </button>
-    </div>
-</div>
+</mat-dialog-actions>
