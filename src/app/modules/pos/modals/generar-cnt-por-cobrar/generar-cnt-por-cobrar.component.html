@@ -1,4 +1,4 @@
-<div class="container-fluid mt-4">
+<div class="credito-dialog">
     <div *ngIf="listo">
 
         <table class="table table-striped table-bordered">
@@ -24,7 +24,7 @@
                     <th>Cuotas => </th>
                     <th style="width: 25%;"  > 
                         <input   type="number" placeholder="cuotas" 
-                        aria-label="Buscar" class="o_input form-control "
+                        aria-label="Número de cuotas" class="o_input form-control "
                         [(ngModel)] = "pagoPorCredito.aux1"
                         >
                     </th>  
@@ -44,7 +44,7 @@
                 </tr>
             </thead>
             </table>
-            <div style="overflow-y:auto ; height: 400px;">
+            <div class="credito-scroll">
             <table class="table table-striped table-bordered">
             <thead>
                 <tr>
@@ -95,16 +95,13 @@
                         </table>
                     </td>
                 </tr>
-                <tr>
-                    <td colspan="3" class="text-center">
-                        <hr>
-                        <button class="btn btn-success" (click)="finalizarOk()">Cerrar Factura</button>
-                        <button class="btn btn-warning" style="margin-left: 5%;" (click)="cancelar()">Continuar Facturando</button>
-                        <hr>
-                    </td>
-                </tr>
+
             </tbody>
         </table></div>
+        <div class="credito-actions">
+          <button class="btn btn-outline-secondary" (click)="cancelar()">Continuar Facturando</button>
+          <button class="btn btn-primary" (click)="finalizarOk()">Cerrar Factura</button>
+        </div>
     </div>
-    <div *ngIf="!listo"><i class="bi bi-arrow-repeat" style="font-size: 2rem;"></i></div>
+    <div *ngIf="!listo" role="status"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Cargando medios de pago…</div>
 </div>
