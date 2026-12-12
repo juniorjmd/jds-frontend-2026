@@ -5,14 +5,14 @@
     <ng-container *ngIf="!buscarPorNombre">
         <div class="col-sm-5">
             <div class="form-group">
-                <select class="form-control" [(ngModel)]="NwCliente.tipoIdentificacion"   placeholder=" ">
+                <select class="form-control" [(ngModel)]="NwCliente.tipoIdentificacion"   aria-label="Tipo de identificación">
                     <option *ngFor='let tipid of maestro?.tipo_id_clientes' [ngValue]="tipid.id">{{tipid.display_name}}</option>
                 </select>
             </div>
         </div>
         <div class="col-sm-7">
             <div class="form-group">
-                <input type="text" autocomplete="off" (keyup.enter)='buscarCliente()' placeholder="Identificación" [(ngModel)]="NwCliente.numIdentificacion" class="form-control" aria-describedby="helpId">
+                <input type="text" autocomplete="off" (keyup.enter)='buscarCliente()' placeholder="Identificación" aria-label="Identificación" [(ngModel)]="NwCliente.numIdentificacion" class="form-control">
             </div>
         </div>
     </ng-container>
@@ -26,7 +26,7 @@
         <div class="col-sm-7">
             <div class="form-group">
                 <input type="text" autocomplete="off" (keyup.enter)='buscarClientePorNombre()' 
-                placeholder="Nombre del cliente" [(ngModel)]="NwCliente.nombreCompleto" class="form-control" aria-describedby="helpId">
+                placeholder="Nombre del cliente" aria-label="Nombre del cliente" [(ngModel)]="NwCliente.nombreCompleto" class="form-control">
             </div>
         </div>
     </ng-container>
@@ -42,22 +42,22 @@
             <div class="col-sm-2" *ngIf="empresaShwich"> 
                     <div class="form-check form-switch">
                     <input (change)="asignarDefaultTipoId()" class="form-check-input" 
-                    type="checkbox" id="flexSwitchCheckDefault" [(ngModel)]="NwCliente.is_empresa">
-                    <label class="form-check-label" for="flexSwitchCheckDefault">Empresa</label>
+                    type="checkbox" id="persona-empresa" [(ngModel)]="NwCliente.is_empresa">
+                    <label class="form-check-label" for="persona-empresa">Empresa</label>
                 </div>
             </div>
             <div class="col-sm-2" *ngIf="empresaShwich"> 
                 <div class="form-check form-switch">
                 <input class="form-check-input" 
-                type="checkbox" id="flexSwitchCheckDefault" [(ngModel)]="NwCliente.retefuenteCompras">
-                <label class="form-check-label" for="flexSwitchCheckDefault">Retef. Compras</label>
+                type="checkbox" id="persona-ret-compra" [(ngModel)]="NwCliente.retefuenteCompras">
+                <label class="form-check-label" for="persona-ret-compra">Retef. Compras</label>
             </div>
         </div>
         <div class="col-sm-2" *ngIf="empresaShwich"> 
             <div class="form-check form-switch">
             <input  class="form-check-input" 
-            type="checkbox" id="flexSwitchCheckDefault" [(ngModel)]="NwCliente.retefuentesVentas">
-            <label class="form-check-label" for="flexSwitchCheckDefault">Retef. ventas</label>
+            type="checkbox" id="persona-ret-venta" [(ngModel)]="NwCliente.retefuentesVentas">
+            <label class="form-check-label" for="persona-ret-venta">Retef. ventas</label>
         </div>
     </div>
 
@@ -101,30 +101,30 @@
         <div class="row pt-3" *ngIf="NwCliente.is_empresa"> 
             <div class="col-sm-8">
                 <div class="form-group">
-                    <input type="text" autocomplete="off" placeholder="Razon social" [(ngModel)]="NwCliente.nombre" class="form-control" aria-describedby="helpId">
+                    <input type="text" autocomplete="off" placeholder="Razon social" aria-label="Razon social" [(ngModel)]="NwCliente.nombre" class="form-control">
                 </div>
             </div> 
         </div>
         <div class="row pt-3" *ngIf="!NwCliente.is_empresa"> 
             <div class="col-sm-6">
                 <div class="form-group">
-                    <input type="text" autocomplete="off" placeholder="Nombre" [(ngModel)]="NwCliente.nombre" class="form-control" aria-describedby="helpId">
+                    <input type="text" autocomplete="off" placeholder="Nombre" aria-label="Nombre" [(ngModel)]="NwCliente.nombre" class="form-control">
                 </div>
             </div>
             <div class="col-sm-6" >
                 <div class="form-group">
-                    <input type="text" autocomplete="off" placeholder="Segundo nombre" [(ngModel)]="NwCliente.sec_nombre" class="form-control" aria-describedby="helpId">
+                    <input type="text" autocomplete="off" placeholder="Segundo nombre" aria-label="Segundo nombre" [(ngModel)]="NwCliente.sec_nombre" class="form-control">
                 </div>
             </div>
         </div>
         <div class="row pt-3" *ngIf="!NwCliente.is_empresa"> 
             <div class="col-sm-6">
                 <div class="form-group">
-                    <input type="text" autocomplete="off" placeholder="Apellido" [(ngModel)]="NwCliente.apellido" class="form-control" aria-describedby="helpId">
+                    <input type="text" autocomplete="off" placeholder="Apellido" aria-label="Apellido" [(ngModel)]="NwCliente.apellido" class="form-control">
                 </div>
             </div><div class="col-sm-6">
                 <div class="form-group">
-                    <input type="text" autocomplete="off" placeholder="Segundo Apellido" [(ngModel)]="NwCliente.sec_apellido" class="form-control" aria-describedby="helpId">
+                    <input type="text" autocomplete="off" placeholder="Segundo Apellido" aria-label="Segundo Apellido" [(ngModel)]="NwCliente.sec_apellido" class="form-control">
                 </div>
             </div>
            
@@ -133,8 +133,8 @@
         <div class="row pt-3">
             <div class="col-sm-4"  *ngIf="!NwCliente.is_empresa">
                 <div class="form-group">
-                    <label for="direccion">Compañia : </label>
-                    <select class="form-control" [(ngModel)]="NwCliente.padre_id">
+                    <label for="persona-compania">Compañia : </label>
+                    <select id="persona-compania" class="form-control" [(ngModel)]="NwCliente.padre_id">
                         <option class="noMostrar" [ngValue]='false'>Compañía - ninguna</option>
                         <option class="noMostrar" *ngFor='let empresas of maestro?.empresas'  [ngValue]='empresas.id'>{{empresas.nombreCompleto}}</option>
                     </select>
@@ -143,16 +143,16 @@
 
             <div class="col-sm-4">
                 <div class="form-group">
-                    <label for="direccion">Tipo Id.</label>
-                    <select class="form-control" [(ngModel)]="NwCliente.tipoIdentificacion">
+                    <label for="persona-tipo-id">Tipo Id.</label>
+                    <select id="persona-tipo-id" class="form-control" [(ngModel)]="NwCliente.tipoIdentificacion">
                         <option *ngFor='let tipid of maestro?.tipo_id_clientes' [ngValue]="tipid.id">{{tipid.display_name}}</option>
                     </select>
                 </div>
             </div>
 
             <div class="col-sm-4">
-                <div class="form-group"> <label for="direccion">Identificación</label>
-                    <input type="text" autocomplete="off" placeholder="Identificación" [(ngModel)]="NwCliente.numIdentificacion" class="form-control" aria-describedby="helpId">
+                <div class="form-group"> <label for="persona-identificacion">Identificación</label>
+                    <input id="persona-identificacion" type="text" autocomplete="off" placeholder="Identificación" aria-label="Identificación" [(ngModel)]="NwCliente.numIdentificacion" class="form-control">
                 </div>
             </div>
         </div>
@@ -163,19 +163,19 @@
                 
                 <div class="form-group  pt-3">
                     <label for="telefono">Teléfono</label>
-                    <input type="text" autocomplete="off" [(ngModel)]='NwCliente.telefono' class="form-control">
+                    <input type="text" autocomplete="off" id="telefono" [(ngModel)]='NwCliente.telefono' class="form-control">
                 </div>
             </div>
             <div class="col-sm-4">
                 <div class="form-group pt-3">
                     <label for="celular">Celular</label>
-                    <input type="text" autocomplete="off" [(ngModel)]='NwCliente.telefono2' class="form-control">
+                    <input type="text" autocomplete="off" id="celular" [(ngModel)]='NwCliente.telefono2' class="form-control">
                 </div>
             </div>
             <div class="col-sm-4">
                 <div class="form-group pt-3">
                     <label for="email">Correo Electrónico</label>
-                    <input type="text" autocomplete="off" [(ngModel)]='NwCliente.email' class="form-control">
+                    <input type="text" autocomplete="off" id="email" [(ngModel)]='NwCliente.email' class="form-control">
                 </div> 
             </div>
         </div>
@@ -183,8 +183,8 @@
         <div class="row  pt-3">
             <div class="col-sm-5"> 
                 <div class="form-group">
-                    <label for="direccion">Tipo de dirección</label>
-                    <select class="form-control" >
+                    <label for="persona-tipo-direccion">Tipo de dirección</label>
+                    <select id="persona-tipo-direccion" class="form-control" >
                         <option *ngFor='let tipdireccion of tipo_direccion' [value]="tipdireccion.dato">{{tipdireccion.label}}</option>
                     </select>
                 </div>
@@ -192,37 +192,37 @@
             </div>
         <div class="row  pt-3">
                     <div class="col-sm-4"> 
-                            <label for="direccion">Dirección</label>
+                            <span>Dirección</span>
                         </div></div>
         <div class="row  pt-3">
             
             <div class="col-sm-4">
                 <div class="form-group"> 
-                    <input type="text" autocomplete="off" [(ngModel)]="NwCliente.calle" class="form-control" placeholder="Calle...">
+                    <input type="text" autocomplete="off" [(ngModel)]="NwCliente.calle" class="form-control" placeholder="Calle..." aria-label="Calle...">
                 </div>
 
             </div>
             <div class="col-sm-4">
                 <div class="form-group">
-                    <input type="text" autocomplete="off" [(ngModel)]="NwCliente.calle2" class="form-control" placeholder="Calle 2...">
+                    <input type="text" autocomplete="off" [(ngModel)]="NwCliente.calle2" class="form-control" placeholder="Calle 2..." aria-label="Calle 2...">
                 </div>
             </div>
         </div>
   
             <div class="row">
-                <div class="col-sm-4"> <label for="direccion">País</label>
-                    <select class="form-control" [(ngModel)]="NwCliente.pais" (change)="getDepartamento()">
+                <div class="col-sm-4"> <label for="persona-pais">País</label>
+                    <select id="persona-pais" class="form-control" [(ngModel)]="NwCliente.pais" (change)="getDepartamento()">
                             <option *ngFor='let pais of  paises' [ngValue]="pais.id">{{pais.nombre}}</option>
                     </select>
                 </div>
-                <div class="col-sm-4"> <label for="direccion">Departamento</label>
-                    <select class="form-control" [(ngModel)]="NwCliente.departamento" (change)="getCiudad()"> 
+                <div class="col-sm-4"> <label for="persona-departamento">Departamento</label>
+                    <select id="persona-departamento" class="form-control" [(ngModel)]="NwCliente.departamento" (change)="getCiudad()"> 
                         <option *ngFor='let dep of departamentos ' [ngValue]="dep.id">{{dep.nombre}}</option>
                     </select>
                 </div> 
-                <div class="col-sm-4"> <label for="direccion">Ciudad</label>
-                    <select class="form-control" [(ngModel)]="NwCliente.ciudad" > 
-                        <option *ngFor='let Ciudad of Ciudades  ' [ngValue]="Ciudad.id">{{Ciudad.nombre}}<option>
+                <div class="col-sm-4"> <label for="persona-ciudad">Ciudad</label>
+                    <select id="persona-ciudad" class="form-control" [(ngModel)]="NwCliente.ciudad" > 
+                        <option *ngFor='let Ciudad of Ciudades  ' [ngValue]="Ciudad.id">{{Ciudad.nombre}}</option>
                     </select>
                 </div> 
             </div>
