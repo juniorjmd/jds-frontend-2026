@@ -98,6 +98,7 @@ export class ContadoresComponent implements OnInit {
     this.dialog
       .open(ContadorDialogComponent, {
         width: 'min(860px, 96vw)',
+        panelClass: 'sofdla-dialog',
         autoFocus: false,
         data: {
           contador,
