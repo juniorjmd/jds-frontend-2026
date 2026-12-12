@@ -1,17 +1,12 @@
-<section class="descuento-dialog">
-    <header class="descuento-dialog__header">
-        <div>
-            <span class="app-badge">Descuentos</span>
-            <h2>{{ titulo }}</h2>
-            <p>{{ subtitulo }}</p>
-        </div>
+<header mat-dialog-title class="sofdla-dialog-title">
+    <span>{{ titulo }}</span>
+    <button type="button" class="sofdla-dialog-close" (click)="cerrar()" aria-label="Cerrar modal">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
+</header>
 
-        <button type="button" class="descuento-dialog__close" (click)="cerrar()" aria-label="Cerrar modal">
-            <i class="bi bi-x-lg"></i>
-        </button>
-    </header>
-
-    <div class="descuento-dialog__body">
+    <mat-dialog-content class="sofdla-dialog-body">
+        <p class="descuento-dialog__subtitle">{{ subtitulo }}</p>
         <div class="descuento-dialog__grid">
             <label class="descuento-dialog__field">
                 <span>Nombre</span>
@@ -41,7 +36,7 @@
             </label>
 
             <label class="descuento-dialog__field descuento-dialog__field--full">
-                <span>Descripcion</span>
+                <span>Descripción</span>
                 <textarea
                     rows="4"
                     class="form-control app-input"
@@ -49,13 +44,11 @@
                     placeholder="Descripcion del descuento"></textarea>
             </label>
         </div>
-    </div>
-
-    <footer class="descuento-dialog__footer">
+    </mat-dialog-content>
+    <mat-dialog-actions class="sofdla-dialog-actions">
         <button type="button" class="app-chip-button" (click)="cerrar()">Cancelar</button>
         <button type="button" class="app-chip-button app-chip-button--primary" (click)="guardar()">
-            <i class="bi bi-save"></i>
+            <i class="bi bi-save" aria-hidden="true"></i>
             {{ esEdicion ? 'Guardar cambios' : 'Guardar descuento' }}
         </button>
-    </footer>
-</section>
+    </mat-dialog-actions>
