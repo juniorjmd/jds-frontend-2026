@@ -26,7 +26,7 @@ private newAbrirDialog =  inject(MatDialog)
    private productoService:ProductoService
     ) {this.getAllCategorias() }
   crearCategoria(){
-    this.newAbrirDialog.open(AdminCategoriasComponent, { data:  null })
+    this.newAbrirDialog.open(AdminCategoriasComponent, { data:  null, panelClass: 'sofdla-dialog', width: '720px' })
     .afterClosed() 
     .pipe(
       tap((response: any) => {
