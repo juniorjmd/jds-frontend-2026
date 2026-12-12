@@ -1,18 +1,19 @@
 <!-- subcuenta.component.html -->
- <div class="container-fluid " style="background-color: aliceblue !important; margin-top: 20px;">
+ <h2 mat-dialog-title>Subcuentas contables</h2>
+<mat-dialog-content class="subcuentas-body">
 <div class="row ">
-  <div class="col">
+  <div class="col-12 col-md-6">
     <div class="form-group">
-    <label for="codCuenta">Clase</label>
-    <select id="codCuenta" (change)="filtrarSubCuentasPorClase()" class="form-control"   name="cod_cuenta"  [(ngModel)]="codClase"    >
+    <label for="subcuentaClase">Clase</label>
+    <select id="subcuentaClase" (change)="filtrarSubCuentasPorClase()" class="form-control"   name="cod_cuenta"  [(ngModel)]="codClase"    >
       <option *ngFor="let cuenta of clases" [value]="cuenta.cod_clase">{{ cuenta.cod_clase }} - {{ cuenta.nombre_clase }}</option>
     </select>
   </div>
 </div>
-<div class="col">
+<div class="col-12 col-md-6">
   <div class="form-group">
-  <label for="codCuenta">Grupo</label>
-  <select id="codCuenta" (change)="filtrarSubCuentasPorGrupo()" class="form-control" [(ngModel)]="codGrupo" name="cod_cuenta"     >
+  <label for="subcuentaGrupo">Grupo</label>
+  <select id="subcuentaGrupo" (change)="filtrarSubCuentasPorGrupo()" class="form-control" [(ngModel)]="codGrupo" name="cod_cuenta"     >
     <option *ngFor="let cuenta of grupos" [value]="cuenta.cod_grupo">{{ cuenta.cod_grupo }} - {{ cuenta.nombre_grupo }}</option>
   </select>
 </div>
@@ -20,7 +21,7 @@
 </div>
 <form #subcuentaForm="ngForm">
   <div class="row">
-    <div class="col">
+    <div class="col-12 col-md-6">
         <div class="form-group">
         <label for="codCuenta">Cuenta</label>
         <select id="codCuenta" (change)="filtrarSubCuentas()" class="form-control" [(ngModel)]="newSubcuenta.cod_cuenta" name="cod_cuenta" required   >
@@ -28,24 +29,24 @@
         </select>
       </div>
     </div>
-    <div class="col"> <div class="form-group">
+    <div class="col-12 col-md-6"> <div class="form-group">
       <label for="nroCuenta">subCuenta</label> 
       <div class="input-group mb-3">
       <span class="input-group-text" id="basic-addon1">{{newSubcuenta.cod_cuenta}}</span>
       <input type="text"  appOnlyNumber id="nroCuenta" required  class="form-control" [(ngModel)]="newSubcuenta.digitoShow" name="nro_cuenta" >
     </div></div></div>
   
-  <div class="col">  
+  <div class="col-12 col-md-6">  
     <div class="form-group">
       <label for="nombreCuenta">Nombre de Cuenta</label>
       <input type="text" id="nombreCuenta" class="form-control" required (keyup.enter)="filtrarPorNombre()" [(ngModel)]="newSubcuenta.nombre_scuenta" name="nombre_cuenta" >
     </div>
   </div>
   
-  <div class="col">   <div class="input-group mb-3"> <button type="submit" class="btn btn-primary" [disabled]="!subcuentaForm.form.valid"
+  <div class="col-12 col-md-6">   <div class="input-group mb-3"> <button type="submit" class="btn btn-primary" [disabled]="!subcuentaForm.form.valid"
     (click)="enviarNewRegistro()" 
     >Guardar</button>
-    <button type="button" (click)="cancelar()" class="btn btn-danger"  >Cancelar</button>
+    <button type="button" (click)="cancelar()" class="btn btn-outline-secondary"  >Cancelar</button>
   </div>     </div>   </div>  
    
   </form>
@@ -56,7 +57,7 @@
       </div>
     </div>
     <div class="row">
-      <div class="col-sm-12 contenedorTablas2">
+      <div class="col-sm-12 contenedorTablas2 subcuentas-scroll">
          <table class="table table-striped">
           <thead class="thead-dark">
             <tr>
@@ -76,11 +77,11 @@
               <td>{{ subcuenta.nombre_cuenta!.trim() }}</td>
               <td>{{ subcuenta.nro_scuenta }}</td>
               <td>{{ subcuenta.nombre_scuenta }}</td>  <td> 
-                  <i class="bi bi-pencil-fill" style="cursor: pointer;"   (click)="modificarSubcuenta(subcuenta)" ></i> 
+                  <button type="button" class="subcuentas-action" (click)="modificarSubcuenta(subcuenta)" aria-label="Modificar subcuenta"><i class="bi bi-pencil-fill" aria-hidden="true"></i></button> 
                 
               </td>
               <td> 
-                  <i class="bi bi-cursor-fill" style="cursor: pointer;"   (click)="retornarRegistroBusqueda(subcuenta)" ></i> 
+                  <button type="button" class="subcuentas-action" (click)="retornarRegistroBusqueda(subcuenta)" aria-label="Seleccionar subcuenta"><i class="bi bi-cursor-fill" aria-hidden="true"></i></button> 
                 
               </td>
             </tr>
@@ -89,6 +90,4 @@
       </div>
     </div>
   </div>
-  <br>
-  <br>
-</div>
+  </mat-dialog-content>
