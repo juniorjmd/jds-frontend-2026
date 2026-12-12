@@ -79,7 +79,8 @@ export class MediosDePagoComponent implements OnInit {
   abrirModalMedio(medio?: MediosDePago): void {
     this.dialog
       .open(MedioPagoDialogComponent, {
-        width: 'min(760px, 95vw)',
+        width: '760px',
+        panelClass: 'sofdla-dialog',
         autoFocus: false,
         data: {
           medio,
