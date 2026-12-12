@@ -1,10 +1,11 @@
 <div class="container-fluid">
     <div *ngIf="listo">
-        <table class="table table-striped table-bordered">
+        <div class="pagos-scroll"><table class="table table-striped table-bordered">
             <thead>
                 <tr>
                     <th>Medio de Pago</th>
-                    <th>Cantidad</th>
+                    <th>Agregar</th>
+                    <th colspan="2">Importe y detalle del pago</th>
                 </tr>
             </thead>
             <tbody>
@@ -13,7 +14,7 @@
                     <td style="align-content: center;">{{pago.nombreMedio}}
                         </td>
                         <td style="align-content: center;"> 
-                            <button  *ngIf="i !== indexEfectivo" class="btn btn-warning"  
+                            <button  *ngIf="i !== indexEfectivo" class="btn btn-outline-secondary" aria-label="Agregar otro pago"  
                             [disabled] ="pagos[i].soloLectura"
                             (click)="adicionarOtroBono(i)">+</button></td>
                     <td  style="align-content: center;" *ngIf="i === indexEfectivo">
@@ -58,7 +59,7 @@
                  </ng-container>
                  <ng-container *ngIf="pagos[i].nombreMedio == 'BONOS'">
                         <td style="align-content: center;">{{pago.nombreMedio}} </td >
-                            <td style="align-content: center;">   <button class="btn btn-warning"
+                            <td style="align-content: center;">   <button class="btn btn-outline-secondary" aria-label="Agregar otro pago"
                                 [disabled] ="pagos[i].soloLectura"
                                 (click)="adicionarOtroBono(i)">+</button>                 </td>
                         <td><input type="text"
@@ -74,17 +75,14 @@
 
 
                 </tr>
-                <tr>
-                    <td colspan="4" class="text-center">
-                        <hr>
-                        <button class="btn btn-danger" (click)="finalizarOkCredito()">CrearCredito</button>
-                        <button class="btn btn-success"  style="margin-left: 5%;"  (click)="finalizarOk()">Cerrar Factura</button>
-                        <button class="btn btn-warning" style="margin-left: 5%;" (click)="cancelar()">Continuar Facturando</button>
-                        <hr>
-                    </td>
-                </tr>
+
             </tbody>
-        </table>
+        </table></div>
+        <div class="pagos-actions">
+          <button class="btn btn-outline-secondary" (click)="cancelar()">Continuar facturando</button>
+          <button class="btn btn-outline-primary" (click)="finalizarOkCredito()">Crear crédito</button>
+          <button class="btn btn-success" (click)="finalizarOk()">Cerrar factura</button>
+        </div>
     </div>
-    <div *ngIf="!listo"><i class="bi bi-arrow-repeat" style="font-size: 2rem;"></i></div>
+    <div *ngIf="!listo" role="status"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Cargando medios de pago…</div>
 </div>
