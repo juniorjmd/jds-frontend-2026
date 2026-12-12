@@ -82,7 +82,8 @@ export class CajasNuevaComponent implements OnInit {
   abrirModalCaja(caja?: cajaModel): void {
     this.newAbrirDialog
       .open(CajaDialogComponent, {
-        width: 'min(860px, 95vw)',
+        width: '860px',
+        panelClass: 'sofdla-dialog',
         autoFocus: false,
         data: {
           caja,
