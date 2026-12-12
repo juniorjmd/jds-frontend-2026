@@ -1,0 +1,15 @@
+:host { display:block; min-width:0; }
+.cartera-dialog { padding:1rem; min-width:0; }
+.cartera-title { font-size:1.25rem; font-weight:600; margin-bottom:1rem; }
+.cartera-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; margin-bottom:1rem; }
+.cartera-options { grid-column:1/-1; }
+.cartera-summary .card { height:100%; border-radius:8px; }
+.cartera-summary .card-text { overflow-wrap:anywhere; font-weight:600; }
+.cartera-scroll { max-height:min(350px,45vh); overflow:auto; }
+.cartera-scroll th { position:sticky; top:0; background:var(--app-surface,#fff); }
+.cartera-scroll .form-control { min-width:7rem; }
+.cartera-dialog .btn-group { flex-wrap:wrap; gap:.25rem; }
+.cartera-dialog button,.cartera-dialog input { min-height:44px; }
+.cartera-confirm { background:#0f766e; border-color:#0f766e; }
+.cartera-dialog button:focus-visible,.cartera-dialog input:focus-visible { outline:2px solid #0f766e; outline-offset:2px; }
+@media(max-width:600px) { .cartera-summary { grid-template-columns:1fr; } }
