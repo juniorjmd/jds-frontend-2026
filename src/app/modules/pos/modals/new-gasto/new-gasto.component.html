@@ -1,6 +1,6 @@
-<div class="container mt-5">
-    <h2>Registrar Gasto</h2>
+<h2 mat-dialog-title class="sofdla-dialog-title">Registrar gasto</h2>
     <form [formGroup]="gastoForm!" (ngSubmit)="onSubmit()">
+      <mat-dialog-content class="sofdla-dialog-body gasto-fields">
       <div class="form-group">
         <label for="nombre">Nombre del Gasto</label>
         <input type="text" id="nombre" class="form-control" formControlName="nombre">
@@ -12,8 +12,8 @@
       <div class="form-group">
         <label for="tercero">Tercero</label>
         <div class="input-group mb-3">
-          <input type="text" id="nombre" readonly class="form-control" formControlName="tercero">
-          <button (click)="buscarTerceroGasto()" class="btn btn-info">?</button>
+          <input type="text" id="tercero" readonly class="form-control" formControlName="tercero">
+          <button (click)="buscarTerceroGasto()" class="btn btn-outline-secondary" aria-label="Buscar tercero">Buscar</button>
         </div> 
         <div *ngIf="gastoForm?.get('tercero')?.invalid && (gastoForm?.get('tercero')?.dirty || gastoForm?.get('tercero')?.touched)" class="text-danger">
           El tercero es requerido.
@@ -35,6 +35,8 @@
           La descripción es requerida.
         </div>
       </div>
+      </mat-dialog-content>
+      <mat-dialog-actions class="sofdla-dialog-actions">
       <button type="submit" class="btn btn-primary" [disabled]="gastoForm?.invalid">Registrar</button>
+      </mat-dialog-actions>
     </form>
-  </div>
