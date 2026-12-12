@@ -42,6 +42,43 @@ describe('cajasServices', () => {
     localStorage.removeItem('sis41254#2@');
   });
 
+  it('should reuse a purchase request id until the operation succeeds', () => {
+    service.setPagoDocumentoCompraCredito(
+      'contado',
+      55,
+      [{ idMedioDePago: 1, valorPagado: 10000 } as any],
+      1,
+      30
+    ).subscribe();
+    service.setPagoDocumentoCompraCredito(
+      'contado',
+      55,
+      [{ idMedioDePago: 1, valorPagado: 10000 } as any],
+      1,
+      30
+    ).subscribe();
+
+    const requests = httpMock.match((request) => request.url.includes('ventas'));
+    expect(requests.length).toBe(2);
+    const first = requests[0];
+    const second = requests[1];
+    expect(first.request.body._request_id).toBe(second.request.body._request_id);
+
+    first.flush({ error: 'ok', numdata: 1, data: { documentoFinal: {} } });
+    second.flush({ error: 'ok', numdata: 1, data: { documentoFinal: {} } });
+
+    service.setPagoDocumentoCompraCredito(
+      'contado',
+      55,
+      [{ idMedioDePago: 1, valorPagado: 10000 } as any],
+      1,
+      30
+    ).subscribe();
+
+    const next = httpMock.expectOne((request) => request.url.includes('ventas'));
+    expect(next.request.body._request_id).not.toBe(first.request.body._request_id);
+  });
+
   it('should return open box data in the standard api response', () => {
     let actualResponse: any;
 
