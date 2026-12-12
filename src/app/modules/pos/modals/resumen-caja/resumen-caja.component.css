@@ -1,0 +1,9 @@
+:host { display:block; min-width:0; }
+.caja-body { min-width:0; overflow-wrap:anywhere; }
+.caja-body label { display:block; font-weight:600; margin-bottom:.5rem; }
+.caja-body input,.caja-actions button { min-height:44px; }
+.caja-actions { gap:.5rem; flex-wrap:wrap; }
+.caja-actions .btn-primary { background:#0f766e; border-color:#0f766e; }
+.caja-body input:focus-visible,.caja-actions button:focus-visible { outline:2px solid #0f766e; outline-offset:2px; }
+.caja-detalle { padding:1rem; border:1px solid var(--app-border,#cbd5e1); border-radius:8px; margin:1rem 0; font-variant-numeric:tabular-nums; }
+.caja-detalle p { margin-bottom:.5rem; }
