@@ -43,3 +43,19 @@ Thumbs.db
 
 # Local deployment private key
 /deploy_key
+
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.key
+
+# Logs and temporary files
+logs/
+*.log
+*.tmp
+*.temp
+*.bak
