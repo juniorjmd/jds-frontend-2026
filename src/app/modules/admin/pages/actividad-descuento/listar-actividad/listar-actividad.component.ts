@@ -131,49 +131,66 @@ CustomConsole.log((act.estado! == 1 ) );
         complete: () => CustomConsole.log('ModalInOutDetalleActividad completo')
       });  
     }
+    private filaTitulo(cuerpo: HTMLTableSectionElement, texto: string, colSpan?: number): void {
+      const celda = cuerpo.insertRow().insertCell();
+      celda.textContent = texto;
+      if (colSpan !== undefined) {
+        celda.colSpan = colSpan;
+      }
+    }
+
+    private filaDetalle(cuerpo: HTMLTableSectionElement, textos: unknown[]): void {
+      const fila = cuerpo.insertRow();
+      fila.style.textAlign = 'left';
+      textos.forEach(texto => {
+        fila.insertCell().textContent = String(texto);
+      });
+    }
+
     verDetalle(detalle:ActividadesDescuentoModel){
       CustomConsole.log(detalle);
       this.serviceAct.getDetalleActividad(detalle).subscribe({next:(value:ApiResponse<GenericRecordsPayload<any>>)=>{ 
 
         CustomConsole.log('data response detalle' , value.data.records);
-        let html = '<table class ="table" >';
       if(value.data.count > 0 ){
+        const tabla = document.createElement('table');
+        tabla.className = 'table';
+        const cuerpo = tabla.createTBody();
         switch(detalle.tipo){
           case 'PRD' : 
               this.productos = value.data.records ;
-              html += `<tr><td> Productos en descuento </td></tr>      `;
+              this.filaTitulo(cuerpo, ' Productos en descuento ');
             this.productos.forEach(x=>{
-              html += `<tr style=" text-align: left; "><td>cod : ${x.id}</td> <td> Nombre : ${x.nombre} | ${x.nombre2} | ${x.nombre3} </td></tr>      `;
+              this.filaDetalle(cuerpo, [`cod : ${x.id}`, ` Nombre : ${x.nombre} | ${x.nombre2} | ${x.nombre3} `]);
             })
           break;
           case 'CAT' : 
           this.categorias = value.data.records ;
           
-          html += `<tr><td colspan='2'>  Categorias en descuento </td></tr>      `;
+          this.filaTitulo(cuerpo, '  Categorias en descuento ', 2);
           this.categorias.forEach(x=>{
-            html += `<tr style=" text-align: left; "><td>cod : ${x.id} </td> <td> Nombre : ${x.nombre}  </td></tr>      `;
+            this.filaDetalle(cuerpo, [`cod : ${x.id} `, ` Nombre : ${x.nombre}  `]);
           })
           break;
           case 'CLI' : 
           this.clientes = value.data.records ;
-          html += `<tr><td colspan='2'>  Clientes con descuento </td></tr>      `;
+          this.filaTitulo(cuerpo, '  Clientes con descuento ', 2);
           this.clientes.forEach(x=>{
-            html += `<tr style=" text-align: left; "><td>Identificacion : ${x.numIdentificacion} </td> <td style='text-align=center'> Nombre : ${x.nombreCompleto}  </td></tr>      `;
+            this.filaDetalle(cuerpo, [`Identificacion : ${x.numIdentificacion} `, ` Nombre : ${x.nombreCompleto}  `]);
           })
           break;
           case 'BRD' : 
           this.marcas = value.data.records ;
           this.marcas.forEach(x=>{
-            html += `<tr style=" text-align: left; "><td>cod : ${x.id} </td><td>  Nombre : ${x.nombre}  </td></tr>      `;
+            this.filaDetalle(cuerpo, [`cod : ${x.id} `, `  Nombre : ${x.nombre}  `]);
           })
           break;
         }
-        html += '</table>'
-        Swal.fire({title:`Detalle actividad ${detalle.nombre}`,html });
+        Swal.fire({titleText:`Detalle actividad ${detalle.nombre}`,html:tabla });
         
       }   
             
-      },error:error=>Swal.fire('error', error.error.error,'error')})
+      },error:error=>Swal.fire({icon:'error', title:'error', text:String(error?.error?.error ?? '')})})
       
     }
 
