@@ -42,7 +42,7 @@ testem.log
 Thumbs.db
 
 # Local deployment private key
-/deploy_key
+deploy_key
 
 # Local credentials and environment files
 .env
