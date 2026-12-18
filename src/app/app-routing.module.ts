@@ -7,11 +7,33 @@ import { MiUsuarioComponent } from './components/mi-usuario/mi-usuario.component
 import { EnviosComponent } from './components/envios/envios.component'; 
 import { ParametrosComponent } from './components/parametros/parametros.component'; 
 
+import { inject } from '@angular/core';
+import { CanActivateFn, Router } from '@angular/router';
+import { map } from 'rxjs';
+import { LoginService } from './services/login.services';
+
+const sessionGuard: CanActivateFn = (route) => {
+  const login = inject(LoginService);
+  const router = inject(Router);
+  return login.ensureSessionValidated().pipe(map(valid => {
+    if (!valid) {
+      return router.createUrlTree(['/login']);
+    }
+    const changingPassword = route.routeConfig?.path === 'cambiarPass';
+    if (login.requiresPasswordChange()) {
+      return changingPassword || router.createUrlTree(['/cambiarPass']);
+    }
+    return changingPassword ? router.createUrlTree(['/home/inicio']) : true;
+  }));
+};
+
  const routes:  Routes = [ 
   { path: 'login', loadChildren: () => import('./modules/login/login.module').then(m => m.LoginModule) },
-  { path: 'cambiarPass',component : MiUsuarioComponent ,},
+  { path: 'cambiarPass', component: MiUsuarioComponent, canActivate: [sessionGuard] },
     { path : 'home' , 
-    component : HomeComponent ,
+    component : HomeComponent,
+    canActivate: [sessionGuard],
+    canActivateChild: [sessionGuard],
       children : [             
         { path : 'admin', loadChildren: () => import('./modules/admin/admin.module').then(m => m.AdminModule) },
         { path : 'vehiculos', loadChildren: () => import('./modules/vehiculos/vehiculos.module').then(m => m.VehiculosModule) },

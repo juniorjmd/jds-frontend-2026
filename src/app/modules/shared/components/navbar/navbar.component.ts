@@ -153,7 +153,10 @@ export class NavbarComponent implements OnInit, OnDestroy, AfterViewChecked {
     const message = '¿Estás seguro de que deseas cerrar sesión?';
     this.modalService.openConfirmationModal(message).then((result) => {
       if (result) {
-        this._Router.navigate(['/']);
+        this._ServLogin.logout().subscribe({
+          next: () => this._Router.navigate(['/login']),
+          error: () => this._Router.navigate(['/login'])
+        });
       } else {
         CustomConsole.log('Cancelado');
       }
