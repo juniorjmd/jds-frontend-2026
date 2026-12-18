@@ -15,12 +15,13 @@
   Verificar ambos remotos y entregar enlaces al informe y a los commits de
   código. Si no se puede publicar, declarar el bloqueo; no afirmar pruebas no
   ejecutadas. Si se prohíbe publicar código, publicar solo el informe.
-- Actualizar `04-auditorias/ux/coordinacion_funcional_visual.md` cuando cambien
+- Actualizar [el canal oficial de comunicaciones](https://github.com/juniorjmd/jds-docs-2026/blob/main/11-comunicacion/README.md) cuando cambien
   contratos, servicios, autenticación, componentes, rutas, interfaces, eventos
   o comportamiento compartido, conservando el trabajo de otros agentes.
 - No publicar código en `main`, hacer merges, force push o despliegues sin
   autorización. Respetar las restricciones específicas de cada tarea y
   preservar cambios locales y remotos ajenos.
+- Aplicar las reglas de [seguridad y Git](https://github.com/juniorjmd/jds-docs-2026/blob/main/AGENTS.md#seguridad-y-git) de DOCS. Preservar ramas, worktrees, cambios y repositorios anidados. Mantener credenciales, llaves y datos reales fuera del historial y de las comunicaciones.
 
 ## Política de pruebas de aceptación WAMP
 
