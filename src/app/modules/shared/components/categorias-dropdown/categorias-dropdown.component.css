@@ -1,0 +1,11 @@
+:host { display: block; width: 100%; min-width: 0; }
+.btn-group { display: flex; width: 100%; min-width: 0; }
+.btn-group > .btn, .form-control { min-height: 44px; border-color: #64748b; }
+.btn-outline-success { flex: 1 1 auto; min-width: 0; color: #0f172a; background: #fff; white-space: normal; overflow-wrap: anywhere; text-align: left; }
+.dropdown-toggle { flex: 0 0 44px; color: #0f766e; background: #fff; }
+.dropdown-toggle:hover, .dropdown-toggle.show { color: #fff; background: #0f766e; }
+.ddMarcasFiltro { min-width: 0; }
+.dropdown-menu { max-width: min(90vw, 420px); max-height: min(400px, 60vh); overflow-y: auto; border-color: #cbd5e1; border-radius: 10px; padding: .35rem; }
+.dropdown-item { min-height: 44px; white-space: normal; overflow-wrap: anywhere; padding: .65rem; border-radius: 6px; cursor: pointer; }
+.dropdown-item:hover { background: #f0fdfa; color: #134e4a; }
+.btn:focus-visible, .form-control:focus-visible, .dropdown-item:focus-visible { outline: 2px solid #0f766e; outline-offset: -2px; }

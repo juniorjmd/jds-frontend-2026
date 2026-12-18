@@ -40,6 +40,15 @@
     <div class="row">
         <div class="col-sm-12">
             <table class="table" style="min-width: 900px;" *ngIf="tiposEsta.length > 0">
+                <caption class="tipos-establ-table__toolbar">
+                    <span>{{ tiposEsta.length }} registros</span>
+                    <span class="tipos-establ-table__page-size">
+                        Mostrar
+                        <select class="form-control app-select" [(ngModel)]="tamanoPagina" (ngModelChange)="cambiarTamanoPagina()">
+                            <option *ngFor="let size of tamanosPagina" [ngValue]="size">{{ size }}</option>
+                        </select>
+                    </span>
+                </caption>
                 <tr>
                     <th>Nombre</th>
                     <th>Descripcion</th>
@@ -48,7 +57,7 @@
                     <th>Usuario Estado</th>
                     <th>opcion</th>
                 </tr>
-                <tr *ngFor="let tipoEstablecimiento of tiposEsta">
+                <tr *ngFor="let tipoEstablecimiento of tiposEstaPaginados">
                     <td>{{tipoEstablecimiento.nombre}}</td>
                     <td>{{tipoEstablecimiento.descripcion}}</td>
                     <td>{{tipoEstablecimiento.nombreEstado}}</td>
@@ -59,6 +68,11 @@
                     </td>
                 </tr>
             </table>
+            <div class="app-pagination" *ngIf="tiposEsta.length > tamanoPagina">
+                <button type="button" class="app-chip-button" (click)="irAPagina(paginaActual - 1)" [disabled]="paginaActual === 1">Anterior</button>
+                <span>Pagina {{ paginaActual }} de {{ totalPaginas }}</span>
+                <button type="button" class="app-chip-button" (click)="irAPagina(paginaActual + 1)" [disabled]="paginaActual === totalPaginas">Siguiente</button>
+            </div>
         </div>
     </div>
 </div>

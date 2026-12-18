@@ -1,86 +1,54 @@
-<div class="container-fluid modal_container">
+<h2 mat-dialog-title>Ingreso de vehículos</h2>
+<mat-dialog-content class="vehiculo-body">
+<p class="vehiculo-contexto">{{cajaEStablecida.nombreEstablecimiento}} · {{cajaEStablecida.nombre}}</p>
     <div class="row">
-        <div class="col-sm-12">
-            <h4 class=""> {{cajaEStablecida.nombreEstablecimiento}}:::{{cajaEStablecida.nombre}}            </h4>
+        <div class="vehiculo-field"><span># Placa</span>
+            <input type="text" aria-label="Número de placa" [(ngModel)]="ingreso.placaVehiculo" (keyup.enter)="validarPlaca()" (blur)="validarPlaca()" class="form-control" placeholder="Número de placa">
         </div>
     </div>
     <div class="row">
-        <div class="col-sm-12">
-            <h2 class="centrado">Ingreso de vehículos</h2>
-        </div>
-    </div>
-    <br>
-    <div class="row">
-        <div class="col-sm-3"></div>
-        <div class="col-sm-2"># Placa</div>
-        <div class="col-sm-3">
-            <input type="text" [(ngModel)]="ingreso.placaVehiculo" (keyup.enter)="validarPlaca()" (blur)="validarPlaca()" class="form-control" placeholder="Número de placa">
-        </div>
-    </div>
-    <br>
-    <div class="row">
-        <div class="col-sm-3"></div>
-        <div class="col-sm-2">Propietario</div>
-        <div class="col-sm-3">
+        <div class="vehiculo-field"><span>Propietario</span>
             <div class="input-group">
-                <input type="text" readonly [(ngModel)]="ingreso.nombrePropietario" class="form-control" placeholder="Nombre propietario">
-                <button class="btn btn-outline-secondary" type="button" (click)="asignarPropietario()">
-                    <i class="bi bi-person-plus"></i>
+                <input type="text" readonly aria-label="Propietario" [(ngModel)]="ingreso.nombrePropietario" class="form-control" placeholder="Nombre propietario">
+                <button class="btn btn-outline-secondary" type="button" aria-label="Buscar propietario" (click)="asignarPropietario()">
+                    <i class="bi bi-person-plus" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
     </div>
-    <br> 
     <div class="row">
-        <div class="col-sm-3"></div>
-        <div class="col-sm-2">Tipo de vehículo</div>
-        <div class="col-sm-3">
-            <select class="form-control" (change)="getServiciosVehiculos()" [(ngModel)]="ingreso.cod_tipo_vehiculo">
+        <div class="vehiculo-field"><span>Tipo de vehículo</span>
+            <select class="form-control" (change)="getServiciosVehiculos()" aria-label="Tipo de vehículo" [(ngModel)]="ingreso.cod_tipo_vehiculo">
                 <option  [ngValue]="0">Escoger Tipo Vehículo</option>
                 <option *ngFor="let vehiculo of tiposVehiculo" [ngValue]="vehiculo.id">{{vehiculo.nombre}}</option> 
             </select>
         </div>
     </div>
-    <br>
     <div class="row">
-        <div class="col-sm-3"></div>
-        <div class="col-sm-2">Tipo de servicio</div>
-        <div class="col-sm-3">
-            <select class="form-control" [(ngModel)]="tipo_servicio" (change)="mostrarServicioPorTipo()"> 
+        <div class="vehiculo-field"><span>Tipo de servicio</span>
+            <select class="form-control" aria-label="Tipo de servicio" [(ngModel)]="tipo_servicio" (change)="mostrarServicioPorTipo()"> 
                 <option [ngValue]="0">Escoger Tipo de servicio</option> 
                 <option *ngFor="let tpServicio of tiposServicio" [ngValue]="tpServicio.id">{{tpServicio.nombre}}</option> 
             </select>
         </div>
     </div>
-    <br>
     <div class="row">
-        <div class="col-sm-3"></div>
-        <div class="col-sm-2">Servicio</div>
-        <div class="col-sm-3">
-            <select class="form-control" (change)="optenerValor()" [(ngModel)]="ingreso.cod_servicio">
+        <div class="vehiculo-field"><span>Servicio</span>
+            <select class="form-control" (change)="optenerValor()" aria-label="Servicio" [(ngModel)]="ingreso.cod_servicio">
                 <option *ngFor="let Servicio of serviciosAmostrar" [value]="Servicio.cod_servicio">{{Servicio.nombreServicio}}</option> 
             </select>
         </div>
     </div>
-    <br>
     <div class="row">
-        <div class="col-sm-3"></div>
-        <div class="col-sm-2">Empleado Asignado</div>
-        <div class="col-sm-3">
-            <select class="form-control" [(ngModel)]="ingreso.lavador"> 
+        <div class="vehiculo-field"><span>Empleado Asignado</span>
+            <select class="form-control" aria-label="Empleado asignado" [(ngModel)]="ingreso.lavador"> 
                 <option value="0">Escoger lavador</option> 
                 <option *ngFor="let empleado of empleados" [value]="empleado.id">{{empleado.persona?.nombreCompleto}}</option> 
             </select>
         </div>
     </div>
-    <div class="row">
-        <div class="col-sm-3"></div>
-        <div class="col-sm-5">
-            <div class="btn-group btn-group-toggle" data-toggle="buttons">
-                <button type="button" (click)="generarIngresoApatios()" class="btn btn-success">Enviar</button>
-                <button type="button" (click)="cancelar()" class="btn btn-danger">Cancelar</button>
-            </div>
-        </div>
-        <br>
-    </div>
-</div>
+    </mat-dialog-content>
+<mat-dialog-actions align="end" class="vehiculo-actions">
+<button type="button" (click)="cancelar()" class="btn btn-outline-secondary">Cancelar</button>
+<button type="button" (click)="generarIngresoApatios()" class="btn btn-primary">Enviar</button>
+</mat-dialog-actions>

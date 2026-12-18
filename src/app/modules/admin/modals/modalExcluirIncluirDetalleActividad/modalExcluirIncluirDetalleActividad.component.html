@@ -1,16 +1,31 @@
-<div class="container-fluid pt-4 pb-4 modal_container ">
-    <div class="row"   >
-        <div class="col-sm-12" style="height: 400px; overflow-y: auto; min-width: 400px;">
-            <table class="table">
-                <tr>
-                    <th colspan="3"><input type="text" [(ngModel)] ='filtroName' (keyup.enter)="filtrarPorNombre()" class="form-control"> <th>
-                </tr>
-                <tr>
-                    <th colspan="3">Productos Disponibles<th>
-                </tr>
-                <tr  (click)="enviarProducto(item)" [ngClass]="{'ModalItemSelected': !item.selected}" *ngFor="let item of productosFiltrados">
-                    <td>{{item.nombre}}</td><td>{{item.nombre2}}</td><td>{{item.nombre3}}</td>
-                </tr>
-            </table>
-        </div>
-    </div> </div>
+<header mat-dialog-title class="sofdla-dialog-title"><span>Productos disponibles</span><button type="button" class="sofdla-dialog-close" (click)="cerrar()" aria-label="Cerrar"><i class="bi bi-x-lg" aria-hidden="true"></i></button></header>
+
+  <mat-dialog-content class="sofdla-dialog-body">
+    <div class="actividad-productos-dialog__filter">
+      <input
+        type="text"
+        [(ngModel)]="filtroName"
+        (keyup.enter)="filtrarPorNombre()"
+        class="form-control"
+        aria-label="Buscar producto" placeholder="Buscar producto..." />
+    </div>
+
+    <div class="actividad-productos-dialog__table-wrapper">
+      <table class="table actividad-productos-dialog__table">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Nombre 2</th>
+            <th>Nombre 3</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr (click)="enviarProducto(item)" [ngClass]="{'ModalItemSelected': !item.selected}" *ngFor="let item of productosFiltrados">
+            <td><button type="button" class="actividad-producto-select" (click)="$event.stopPropagation(); enviarProducto(item)" [attr.aria-pressed]="!item.selected">{{item.nombre}}</button></td>
+            <td>{{item.nombre2}}</td>
+            <td>{{item.nombre3}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </mat-dialog-content>

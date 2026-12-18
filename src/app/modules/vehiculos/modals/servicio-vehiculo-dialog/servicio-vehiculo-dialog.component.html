@@ -1,0 +1,68 @@
+<header class="sofdla-dialog-title">
+    <h2 mat-dialog-title class="m-0 p-0">{{ titulo }}</h2>
+    <button type="button" class="sofdla-dialog-close" (click)="cerrar()" aria-label="Cerrar formulario">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
+</header>
+<div mat-dialog-content class="sofdla-dialog-body">
+    <div class="row g-3">
+        <div class="col-sm-6">
+            <label class="form-label fw-semibold" for="servicioNombre">Nombre</label>
+            <input
+                id="servicioNombre"
+                type="text"
+                [(ngModel)]="servicio.nombre"
+                class="form-control app-input"
+                placeholder="Nombre del servicio">
+        </div>
+
+        <div class="col-sm-6">
+            <label class="form-label fw-semibold" for="servicioEstado">Estado</label>
+            <select
+                id="servicioEstado"
+                [(ngModel)]="servicio.estado"
+                class="form-control app-select">
+                <option [ngValue]="0">Escoger estado</option>
+                <option [ngValue]="1">Activo</option>
+                <option [ngValue]="2">Inactivo</option>
+            </select>
+        </div>
+
+        <div class="col-sm-6">
+            <label class="form-label fw-semibold" for="servicioTipo">Tipo de servicio</label>
+            <select
+                id="servicioTipo"
+                [(ngModel)]="servicio.tipo_servicio"
+                class="form-control app-select">
+                <option [ngValue]="0">Escoger tipo de servicio</option>
+                <option *ngFor="let tipo of data.tiposServicio" [ngValue]="tipo.id">{{ tipo.nombre }}</option>
+            </select>
+        </div>
+
+        <div class="col-sm-6">
+            <label class="form-label fw-semibold" for="servicioPrecio">Precio general</label>
+            <input
+                id="servicioPrecio"
+                type="number"
+                [(ngModel)]="servicio.precio_general"
+                class="form-control app-input"
+                placeholder="0">
+        </div>
+
+        <div class="col-12">
+            <label class="form-label fw-semibold" for="servicioDescripcion">Descripción</label>
+            <textarea
+                id="servicioDescripcion"
+                [(ngModel)]="servicio.descripcion"
+                class="form-control app-input"
+                rows="4"
+                placeholder="Descripción breve del servicio"></textarea>
+        </div>
+    </div>
+</div>
+<div mat-dialog-actions class="sofdla-dialog-actions">
+    <button type="button" class="app-chip-button" (click)="cerrar()">Cancelar</button>
+    <button type="button" class="app-chip-button app-chip-button--primary" (click)="guardar()">
+        {{ esEdicion ? 'Guardar cambios' : 'Crear servicio' }}
+    </button>
+</div>

@@ -45,7 +45,7 @@ eliminar(item:CntOperacionPrestablecidas){
   },error:e=>Swal.fire(this.cntService.getErrorMessage(e))})
 }
 editar(item:CntOperacionPrestablecidas){
-  this.newAbrirDialog.open(newTrasladoDeMuchasAUnaComponent, { data:  item })
+  this.newAbrirDialog.open(newTrasladoDeMuchasAUnaComponent, { data:  item, panelClass: 'sofdla-dialog', width: '720px' })
 .afterClosed() 
 .pipe(
   tap((response: responseSubC) => {
@@ -75,7 +75,7 @@ ejecutarPerforma(item:CntOperacionPrestablecidas){
     },error:e=>Swal.fire(this.cntService.getErrorMessage(e))})
   }
 openModal() {  
-this.newAbrirDialog.open(newTrasladoDeMuchasAUnaComponent, { data:  null })
+this.newAbrirDialog.open(newTrasladoDeMuchasAUnaComponent, { data:  null, panelClass: 'sofdla-dialog', width: '720px' })
 .afterClosed() 
 .pipe(
   tap((response: responseSubC) => {

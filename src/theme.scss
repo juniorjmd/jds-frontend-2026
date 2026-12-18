@@ -1,0 +1,35 @@
+@use '@angular/material' as mat;
+@use 'sass:map';
+
+@include mat.core();
+
+$sofdla-teal: map.merge(mat.$teal-palette, (
+  100: #ccfbf1,
+  500: #0d9488,
+  700: #0f766e,
+  800: #115e59,
+  900: #134e4a,
+  contrast: map.merge(map.get(mat.$teal-palette, contrast), (
+    100: #134e4a,
+    700: #ffffff,
+    800: #ffffff,
+    900: #ffffff
+  ))
+));
+$sofdla-red: map.merge(mat.$red-palette, (
+  700: #b91c1c,
+  contrast: map.merge(map.get(mat.$red-palette, contrast), (700: #ffffff))
+));
+
+$primary: mat.define-palette($sofdla-teal, 700, 100, 900);
+$accent: mat.define-palette($sofdla-teal, 800, 100, 900);
+$warn: mat.define-palette($sofdla-red, 700);
+$typography: mat.define-typography-config($font-family: 'Segoe UI, Tahoma, Geneva, Verdana, sans-serif');
+
+$theme: mat.define-light-theme((
+  color: (primary: $primary, accent: $accent, warn: $warn),
+  typography: $typography,
+  density: 0
+));
+
+@include mat.all-component-themes($theme);

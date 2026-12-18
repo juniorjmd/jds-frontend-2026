@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { RouterTestingModule } from '@angular/router/testing';
 
 import { DevolucionesComponent } from './devoluciones.component';
 
@@ -8,7 +9,8 @@ describe('DevolucionesComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [DevolucionesComponent]
+      declarations: [DevolucionesComponent],
+      imports: [RouterTestingModule]
     });
     fixture = TestBed.createComponent(DevolucionesComponent);
     component = fixture.componentInstance;

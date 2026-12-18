@@ -1,3 +1,7 @@
-:host {
-  display: block;
-}
+:host { display:flex; flex-direction:column; min-height:0; }
+.actividad-productos-dialog__filter { margin-bottom:1rem; }
+.actividad-productos-dialog__table-wrapper { overflow:auto; max-height:420px; }
+.actividad-productos-dialog__table td { overflow-wrap:anywhere; }
+.actividad-productos-dialog__table tr.ModalItemSelected > td { background:#f0fdfa; }
+.actividad-producto-select { background:transparent; border:0; color:inherit; text-align:left; min-height:44px; }
+.actividad-producto-select:focus-visible { outline:2px solid #0f766e; }

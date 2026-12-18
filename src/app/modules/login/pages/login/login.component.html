@@ -1,74 +1,127 @@
-<body *ngIf="sucursal.length > 0">
-    <div class="container d-flex align-items-center justify-content-center min-vh-100">
-      <div class="w-100" style="max-width: 400px;">
-        <!-- Loading Indicator (oculto por defecto) -->
-        <div id="cont_Load_gif" class="text-center my-3" style="display: none;">
-          <span class="text-muted">Cargando&nbsp;</span>
-          <div class="spinner-border text-primary" role="status" style="width: 1.5rem; height: 1.5rem;">
-            <span class="visually-hidden">Cargando...</span>
-          </div>
-        </div>
-        
-        <!-- Título y Logo -->
-        <div class="text-center mb-4">
-          <h1>
-            {{ sucursal[0].nombre_suc }}
-            <img [src]="sucursal[0].logo" alt="Logo" width="50" height="50">
-          </h1>
-        </div>
-        
-        <!-- Tarjeta de Login -->
-        <div class="card shadow-sm">
-          <div class="card-body">
-            <form (ngSubmit)="login(f)" #f="ngForm">
-              <!-- Campo de Usuario/Email -->
-              <div class="mb-3">
-                <label for="username" class="form-label">
-                  <i class="fa fa-user"></i> Usuario o Email
-                </label>
-                <input type="text"
-                       id="username"
-                       name="name"
-                       [(ngModel)]="usuario.Login"
-                       class="form-control"
-                       placeholder="Ingrese su usuario o email"
-                       required>
-              </div>
-              
-              <!-- Campo de Contraseña -->
-              <div class="mb-3">
-                <label for="password" class="form-label">
-                  <i class="fa fa-lock"></i> Contraseña
-                </label>
-                <input type="password"
-                       id="password"
-                       name="password"
-                       [(ngModel)]="usuario.pass"
-                       class="form-control"
-                       placeholder="Ingrese su contraseña"
-                       required>
-              </div>
-              
-              
-              
-              <!-- Enlace para recuperar contraseña -->
-              <div class="mb-3 text-end">
-                <a [routerLink]="['forgotPassword']" class="text-decoration-none">¿Olvidaste tu contraseña?</a>
-              </div>
-              
-              <!-- Botón de Envío -->
-              <button id="btnIngresar" type="submit" class="btn btn-primary w-100">
-                Iniciar Sesión
-              </button>
-            </form>
-          </div>
-        </div>
-        
-        <!-- Footer -->
-        <div class="text-center mt-3">
-          sofdla.com.co &#169;2025
-        </div>
+<section *ngIf="initialState === 'ready'; else loadingSucursal" class="login-page">
+  <div class="login-page__wrapper">
+    <header class="login-brand">
+      <h1 class="login-brand__title">Sofdla POS</h1>
+      <div class="login-brand__intro">
+        <p class="login-brand__headline">Tu operación, en un solo lugar.</p>
+        <p>Ventas, inventario, caja y clientes. Una plataforma para tu gestión diaria.</p>
       </div>
+    </header>
+
+    <!-- Panel de acceso -->
+    <section class="login-panel app-panel" aria-labelledby="login-title">
+      <div class="login-panel__header">
+        <div class="login-panel__header-main" *ngIf="sucursalActual?.logo || sucursalActual?.nombre_suc">
+          <div class="login-panel__logo-wrap" *ngIf="sucursalActual?.logo">
+            <img [src]="sucursalActual?.logo" alt="Logo de la sucursal" class="login-panel__logo">
+          </div>
+          <div class="login-panel__header-text" *ngIf="sucursalActual?.nombre_suc">
+            <span class="login-panel__copy">Sucursal</span>
+            <div class="login-context-name">{{ sucursalActual?.nombre_suc }}</div>
+          </div>
+        </div>
+        <h2 id="login-title" class="login-panel__title">Iniciar sesión</h2>
+        <p class="login-panel__copy">Ingresa tus credenciales para continuar.</p>
+      </div>
+
+      <form (ngSubmit)="login(f)" #f="ngForm" class="login-form" novalidate>
+        <div class="mb-3">
+          <label for="username" class="form-label login-label">Usuario</label>
+          <input
+            id="username"
+            type="text"
+            name="name"
+            [(ngModel)]="usuario.Login"
+            #usernameModel="ngModel"
+            class="form-control app-input"
+            [class.is-invalid]="f.submitted && usernameModel.invalid"
+            [attr.aria-invalid]="f.submitted && usernameModel.invalid"
+            [attr.aria-describedby]="f.submitted && usernameModel.invalid ? 'username-error' : null"
+            placeholder="Ingresa tu usuario"
+            autocomplete="username"
+            required
+          >
+
+          <div id="username-error" role="alert" class="invalid-feedback" *ngIf="f.submitted && usernameModel.invalid">
+            Ingresa tu usuario.
+          </div>
+        </div>
+
+        <div class="mb-2">
+          <label for="password" class="form-label login-label">Contraseña</label>
+
+          <div class="password-wrap">
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              name="password"
+              [(ngModel)]="usuario.pass"
+              #passwordModel="ngModel"
+              class="form-control app-input app-input--password"
+              [class.is-invalid]="f.submitted && passwordModel.invalid"
+              [attr.aria-invalid]="f.submitted && passwordModel.invalid"
+              [attr.aria-describedby]="f.submitted && passwordModel.invalid ? 'password-error' : null"
+              placeholder="Ingresa tu contraseña"
+              autocomplete="current-password"
+              required
+            >
+
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="togglePassword()"
+              [attr.aria-label]="showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+            >
+              <i aria-hidden="true" class="bi" [ngClass]="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+            </button>
+          </div>
+
+          <div id="password-error" role="alert" class="invalid-feedback d-block" *ngIf="f.submitted && passwordModel.invalid">
+            Ingresa tu contraseña.
+          </div>
+        </div>
+
+        <div class="login-form__meta">
+          <a [routerLink]="['forgotPassword']" class="login-form__link">
+            ¿Olvidaste tu contraseña?
+          </a>
+        </div>
+
+        <button
+          id="btnIngresar"
+          type="submit"
+          class="btn app-btn-primary w-100 login-form__submit"
+          [disabled]="isLoading"
+        >
+          <span *ngIf="!isLoading">Iniciar sesión</span>
+
+          <span *ngIf="isLoading" class="d-inline-flex align-items-center gap-2">
+            <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+            Validando…
+          </span>
+        </button>
+        <span class="visually-hidden" role="status">{{ isLoading ? 'Validando credenciales' : '' }}</span>
+      </form>
+
+      <div class="login-panel__footer">
+        <span>sofdla.net © {{ anioActual }}</span>
+      </div>
+    </section>
+  </div>
+</section>
+
+<ng-template #loadingSucursal>
+  <section class="login-loading">
+    <div class="text-center" *ngIf="initialState === 'loading'; else initialError">
+      <div class="spinner-border mb-3" aria-hidden="true"></div>
+      <div role="status">Cargando información inicial...</div>
     </div>
-  </body>
-  
+    <ng-template #initialError>
+      <div class="login-panel app-panel text-center">
+        <h2 class="login-panel__title" role="alert">No pudimos cargar la información inicial</h2>
+        <p class="login-panel__copy mb-3">Vuelve a intentarlo. Si el problema continúa, contacta al administrador.</p>
+        <button type="button" class="btn app-btn-primary login-form__submit w-100" (click)="getDatosInciales()">Reintentar</button>
+      </div>
+    </ng-template>
+  </section>
+</ng-template>

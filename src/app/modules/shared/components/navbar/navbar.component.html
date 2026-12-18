@@ -1,79 +1,114 @@
-<nav
-  *ngIf="sucursal.length > 0"
-  class="mb-3 navbar navbar-expand-lg navbar-light px-4 top-0 sticky-top d-flex  justify-content-between align-items-center text-light"
-  style="background-color: #c9a8a9"
->
+<div *ngIf="sucursal.length > 0" class="app-shell-nav">
+  <header class="app-topbar sticky-top">
+    <div class="app-topbar__surface">
+      <div class="app-topbar__brand d-flex align-items-center">
+        <button
+          type="button"
+          class="btn app-topbar__menu-toggle"
+          [attr.aria-expanded]="isSidebarExpanded"
+          [attr.aria-label]="isSidebarExpanded ? 'Cerrar menú principal' : 'Mostrar menú principal'"
+          aria-controls="app-main-sidebar"
+          (click)="$event.stopPropagation(); toggleSidebar()"
+        >
+          <i class="bi" [ngClass]="isSidebarExpanded ? 'bi-x-lg' : 'bi-list'"></i>
+        </button>
+        <button type="button" class="app-topbar__home" (click)="changeModule('vfff,inicio')" aria-label="Ir a inicio">
+        <span class="app-topbar__logo-wrap">
+          <img
+            [src]="sucursal[0].logo"
+            width="40"
+            height="40"
+            alt="Logo"
+            loading="lazy"
+            class="app-topbar__logo"
+          />
+        </span>
+        <span class="app-topbar__brand-copy d-flex flex-column">
+          <strong>{{ sucursal[0].nombre_suc }}</strong>
+          <span class="app-topbar__eyebrow">POS unificado / operación central</span>
+        </span>
+        </button>
+      </div>
 
-    <img
-    style="cursor: pointe;"
-    class=""
-    (click)="changeModule('vfff,inicio')"
-      [src]="sucursal[0].logo"
-      width="30"
-      height="30"
-      alt=""
-      loading="lazy"
-    />
-    <button class="btn  " (click)="goBack()">
-      ← Atrás
-    </button>
- 
+      <div class="app-topbar__search d-flex align-items-center">
+        <ng-container *ngIf="moduleBanner(); else defaultModuleBanner">
+          <div class="app-topbar__module-banner d-flex">
+            <div class="app-topbar__module-main d-flex align-items-center">
+              <strong>{{ moduleBanner()!.title }}</strong>
+              <button
+                *ngIf="moduleBanner()!.helpText"
+                type="button"
+                class="btn app-topbar__module-help"
+                [attr.aria-expanded]="isHelpOpen"
+                aria-controls="app-module-help"
+                (click)="isHelpOpen = !isHelpOpen"
+                aria-label="Ayuda del módulo"
+              >
+                ?
+              </button>
+            </div>
 
-  <div
-    class=" d-flex justify-content-around align-items-center"
-    style="font-size: 10px; width: 80%;"
-    id="navbarText"
-  >
-     <div class="collapse navbar-collapse" id="navbarNavMenu">
-      <ul class="navbar-nav  ">
-        <ng-container *ngFor="let recurso of this.usuario?.permisos">
-          <shared-menu-item-li [recurso]="recurso"></shared-menu-item-li>
+            <p id="app-module-help" class="app-topbar__help-text" *ngIf="isHelpOpen && moduleBanner()!.helpText">{{ moduleBanner()!.helpText }}</p>
+            <div class="app-topbar__module-meta" *ngIf="moduleBanner()!.meta?.length">
+              <div class="app-topbar__module-chip" *ngFor="let item of moduleBanner()!.meta">
+                <span>{{ item.label }}</span>
+                <strong>{{ item.value }}</strong>
+              </div>
+            </div>
+          </div>
         </ng-container>
-      </ul>
+
+        <ng-template #defaultModuleBanner>
+          <div class="app-topbar__module-banner d-flex">
+            <div class="app-topbar__module-main d-flex align-items-center">
+              <strong>{{ getCurrentModuleTitle() }}</strong>
+            </div>
+          </div>
+        </ng-template>
+      </div>
+
+      <div class="app-topbar__actions d-flex align-items-center">
+        <div
+          class="app-topbar__user"
+        >
+          <button
+            class="app-topbar__user-button"
+            type="button"
+            [attr.aria-expanded]="isDropdownActive"
+            [attr.aria-label]="'Usuario activo: ' + (usuario?.nombre || 'Usuario')"
+            aria-controls="app-user-menu"
+            (click)="toggleDropdown($event)"
+          >
+            <span class="app-topbar__user-avatar">{{ usuario?.nombre?.charAt(0) || 'U' }}</span>
+            <span class="app-topbar__user-meta">
+              <small>Usuario activo</small>
+              <strong>{{ usuario?.nombre }}</strong>
+            </span>
+          </button>
+
+          <div id="app-user-menu" class="app-topbar__user-menu" *ngIf="isDropdownActive" (click)="$event.stopPropagation()">
+            <a class="app-topbar__user-link" [routerLink]="['miUsuario']" (click)="hideDropdown()">Mi Usuario</a>
+            <button type="button" class="app-topbar__user-link is-danger" (click)="confirmLogout()">
+              Cerrar sesion
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <ul class="navbar-nav mr-auto" style="margin-right: 0px !important">
-      <li class="nav-item dropdown" 
-      (mouseenter)="showDropdown()" 
-      (mouseleave)="hideDropdown()"
-      [ngClass]="{ 'show': isDropdownActive }">
-        <a 
-          class="nav-link dropdown-toggle"
-          id="navbarDropdown"
-          role="button"
-          data-toggle="dropdown"
-          aria-haspopup="true"
-          aria-expanded="false"
-        > 
-          <i class="fas fa-users-cog"></i>
-          {{ usuario?.nombre }}
-        </a>
-        <div
-          [ngClass]="{ 'dropdown-menu': isDropdownActive }"
-          style="
-            background-color: lightslategray;
-            position: absolute;
-            width: 100%;
-          "
-          class="py-1 text-center"
-          aria-labelledby="navbarDropdown"
-        >
-          <a class="dropdown-item" [routerLink]="['miUsuario']">
-            <i class="fa fa-user-circle"></i> Mi Usuario</a
-          >
-          <div class="dropdown-divider"></div>
+  </header>
 
-          <span
-            style="cursor: pointer"
-            class="dropdown-item text-light"
-            (click)="confirmLogout()"
-            >Cerrar Sesión</span
-          >
-        </div>
+  <div class="app-sidebar-backdrop" *ngIf="isSidebarExpanded" (click)="closeSidebar(true)"></div>
 
-
-
-      </li>
-    </ul>
-  </div>
-</nav>
+  <aside id="app-main-sidebar" class="app-sidebar" [ngClass]="{ 'is-expanded': isSidebarExpanded, 'app-sidebar-collapsed': !isSidebarExpanded }">
+    <div class="app-sidebar__surface d-flex flex-column" (click)="$event.stopPropagation()">
+      <nav class="app-sidebar__nav" aria-label="Menú principal" (click)="handleSidebarNavClick($event)">
+        <ul class="app-sidebar__menu d-flex flex-column">
+          <ng-container *ngFor="let recurso of this.usuario?.permisos">
+            <shared-menu-item-li [recurso]="recurso" [sidebarExpanded]="isSidebarExpanded" (expandSidebar)="isSidebarExpanded = true"></shared-menu-item-li>
+          </ng-container>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+</div>

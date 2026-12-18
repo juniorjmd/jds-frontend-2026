@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { CreditosResumenRequest, proveedorHistorico, proveedorHistoricoRequest } from 'src/app/interfaces/producto-request';
+import { CreditosResumenRequest, proveedorHistorico } from 'src/app/interfaces/producto-request';
 import { ResumenCreditos } from 'src/app/interfaces/resumenCuentas';
 import { CustomConsole } from 'src/app/models/CustomConsole';
 import { PrinterManager } from 'src/app/models/printerManager';
@@ -9,6 +9,8 @@ import { cajasServices } from 'src/app/services/Cajas.services';
 import { ClientesService } from 'src/app/services/Clientes.services';
 import { DocumentoService } from 'src/app/services/documento.service';
 import Swal from 'sweetalert2';
+import { ApiResponse } from 'src/app/interfaces/api-response.interface';
+import { GenericRecordsPayload } from 'src/app/interfaces/generic-response.interface';
 
 @Component({
   selector: 'app-repCliente', 
@@ -37,15 +39,15 @@ export class repClienteComponent  {
     this.fecha1 = fecha.getFullYear().toString() +'-'+ (fecha.getMonth() + 1).toString().padStart(2,'0')+'-01';
     this.fecha2 = fecha.getFullYear().toString() +'-'+ (fecha.getMonth() + 1).toString().padStart(2,'0')+'-'+ (fecha.getDate()).toString().padStart(2,'0') ;
     this.maximo = this.fecha2 ; 
-    this.clienteService.getClienteParaHistorico().subscribe({next:(prov:proveedorHistoricoRequest)=>{
+    this.clienteService.getClienteParaHistorico().subscribe({next:(prov:ApiResponse<GenericRecordsPayload<proveedorHistorico>>)=>{
       let aux : proveedorHistorico = {
         idTercero: 0,
         terceroNombre: 'Seleccione un cliente',
         fin: new Date( this.fecha2 ) ,
         inicio: new Date( this.fecha1),
       }
-      this.proveedores= [{...aux},...prov.data];
-      this.proveedoresFiltrados= [{...aux},...prov.data];
+      this.proveedores= [{...aux},...prov.data.records];
+      this.proveedoresFiltrados= [{...aux},...prov.data.records];
     },error:e=>Swal.fire(JSON.stringify(e))})
   }
 
@@ -84,7 +86,7 @@ export class repClienteComponent  {
      CustomConsole.log('getDocumentos_recuest', datos );
      
 if (datos.numdata > 0 ){  
-  this.documentos =  datos.data.map((x:any)=> x.objeto)
+  this.documentos = datos.data
 } else{
 Swal.fire('No existen datos relacionados con la busqueda')
 } 
@@ -94,8 +96,8 @@ Swal.fire('No existen datos relacionados con la busqueda')
 
   buscarDocumento(orden:number){
     this.srvDocumentos.getDocumentosByOrden(orden).subscribe({next:(val:any)=>{
-      if (val.numdata > 0 ){ 
-        let doc:DocumentosModel =  val.data.map((x:any)=> x.objeto)[0]||undefined; 
+      if ((val.data?.records?.length || 0) > 0 ){ 
+        let doc:DocumentosModel =  val.data.records[0] || undefined; 
         if (doc != undefined){
           this.VerFactura(doc)
         }

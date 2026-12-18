@@ -1,8 +1,14 @@
-<div class="container-fluid">
-    <ul class="list-group">
-        <li *ngFor="let caja of cajasActivas; let i=index" class="list-group-item">
-            {{caja.nombreEstablecimiento}} -- {{caja.nombre}} -- {{caja.nombreUsuarioEstadoCaja}}
-            <button type="button" (click)='asignarACaja(caja)' class="btn btn-primary">Asignar</button>
-        </li>
-    </ul>
-</div>
+<h2 mat-dialog-title class="sofdla-dialog-title">Mover documento a otra caja</h2>
+<mat-dialog-content class="sofdla-dialog-body">
+  <p>Selecciona la caja de destino.</p>
+  <ul class="list-group cajas-destino">
+    <li *ngFor="let caja of cajasActivas; let i=index" class="list-group-item caja-destino">
+      <div class="caja-destino__datos">
+        <strong>{{caja.nombre}}</strong>
+        <span>{{caja.nombreEstablecimiento}}</span>
+        <span>{{caja.nombreUsuarioEstadoCaja}}</span>
+      </div>
+      <button type="button" (click)='asignarACaja(caja)' class="app-chip-button app-chip-button--primary" [attr.aria-label]="'Asignar a ' + caja.nombre">Asignar</button>
+    </li>
+  </ul>
+</mat-dialog-content>

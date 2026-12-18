@@ -1,0 +1,10 @@
+:host { display:block; min-width:0; }
+.persona-dialog { background:#fff; padding:1rem; min-width:0; }
+.persona-dialog .row { row-gap:.75rem; }
+.persona-dialog .form-control { min-height:44px; border:1px solid #64748b; border-radius:8px; }
+.persona-dialog label { color:#475569; font-weight:600; }
+.persona-dialog .btn { min-height:44px; min-width:44px; }
+.persona-dialog .btn-success,.persona-dialog .btn-primary { background:#0f766e; border-color:#0f766e; color:#fff; }
+.persona-dialog .btn:focus-visible,.persona-dialog .form-control:focus-visible { outline:2px solid #0f766e; outline-offset:2px; }
+.contenedorTablas2 { overflow-x:auto; }
+.table th { vertical-align:middle; overflow-wrap:anywhere; }

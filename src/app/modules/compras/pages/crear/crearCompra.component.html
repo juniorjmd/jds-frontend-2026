@@ -1,8 +1,8 @@
 
-<div class="container-fluid  " >
+<div class="container-fluid compra-page" >
     <!-- Título principal -->
     <div class="row" >
-      <div class="col-sm-12" style="color: aliceblue;">    <h4 >Nueva Compra</h4></div></div>
+      <div class="col-sm-12 compra-heading">    <h4 >Nueva Compra</h4></div></div>
       <div class=" container-sub" style="width: 100% !important;margin: 0;padding: 15px;">
 <div *ngIf="establecimientos.length> 0; else ErrorEstablecimiento">
   <div *ngIf="documentoActivo != undefined" class="container-fluid " >
@@ -16,7 +16,7 @@
                                 <span>{{documentoActivo!.clienteNombre!}}</span>
                         </button>
                         <button type="button" class="btn btn-info" 
-                        title="Añadir cliente al Documento" 
+                        title="Añadir cliente al Documento" aria-label="Seleccionar proveedor" 
                         (click)='buscarCliente()'>
                         <i class="bi bi-person"></i>&nbsp;</button>
       
@@ -35,13 +35,13 @@
             <div class="input-group mb-3">
                 <input class="o_input form-control" (keyup.enter)='buscarProducto()' #codProd type="text" [(ngModel)]="codigoProducto"  placeholder="Buscar" aria-label="Buscar"/>
            
-                <button (click)='buscarProducto()' class="btn btn-outline-secondary" type="button">
+                <button (click)='buscarProducto()' class="btn btn-outline-secondary" type="button" aria-label="Buscar producto">
                     <i class="bi bi-search"></i>
                 </button>
             </div></div>
            
             <div class="col-sm-2"> 
-                <span>Fecha de Copra : </span>  
+                <span>Fecha de compra : </span>  
                 <div class="input-group mb-3">
                     <input class="o_input form-control"  (change)="cambiarEstablecimientoDocumento()" type="date" [(ngModel)] = 'documentoActivo.fecha'> 
                 </div></div>
@@ -60,20 +60,20 @@
             </div></div>
             <div class="col-sm-5"> 
              
-                <div class="btn-group" role="group" aria-label="Basic example">
-                    <button type="button" class="btn btn-success" title="Facturar" (click)='asignarPagosACuentaPorCobrar()'><i class="bi bi-check2-all"></i></button>
-                    <button type="button" class="btn btn-primary" title="Crear Documento" (click)='crearDocumento()'><i class="bi bi-plus"></i>&nbsp;<i class="bi bi-file-earmark"></i></button>
-                    <button type="button" class="btn btn-danger" title="Eliminar Documento" (click)='cancelarDocumento()'><i class="bi bi-trash"></i>&nbsp;<i class="bi bi-file-earmark"></i></button>
-                    <button type="button" class="btn btn-warning" title="Busqueda Producto" (click)='busquedaAuxiliarProducto()'><i class="bi bi-search"></i>&nbsp;<i class="bi bi-file-earmark"></i></button>
+                <div class="btn-group" role="group" aria-label="Operaciones de compra">
+                    <button type="button" class="btn btn-success" title="Facturar" aria-label="Facturar" (click)='asignarPagosACuentaPorCobrar()'><i class="bi bi-check2-all"></i></button>
+                    <button type="button" class="btn btn-primary" title="Crear Documento" aria-label="Nuevo documento" (click)='crearDocumento()'><i class="bi bi-plus"></i>&nbsp;<i class="bi bi-file-earmark"></i></button>
+                    <button type="button" class="btn btn-danger" title="Eliminar Documento" aria-label="Cancelar documento" (click)='cancelarDocumento()'><i class="bi bi-trash"></i>&nbsp;<i class="bi bi-file-earmark"></i></button>
+                    <button type="button" class="btn btn-warning" title="Busqueda Producto" aria-label="Buscar producto" (click)='busquedaAuxiliarProducto()'><i class="bi bi-search"></i>&nbsp;<i class="bi bi-file-earmark"></i></button>
                    </div>
       </div>
         <div class="row">
-          <div class="col-sm-12" style="min-height: 400px; overflow:auto;">
+          <div class="col-sm-12 compra-detail">
               <table class="table table-striped">
                   <thead class="thead-inverse">
                       <tr  style="text-align: center;" >
                           <th>&nbsp;</th>
-                          <th>Descripcion</th>
+                          <th>Descripción</th>
                           <th>Precio</th>
                           <th>Descuento</th>
                           <th>IVA</th>
@@ -84,7 +84,7 @@
                   <tbody>
                       <tr *ngFor="let item of documentoActivo!.listado">
                           <td>
-                              <i *ngIf="item.estado_linea_venta == 'A'" class="bi bi-x-circle" style="cursor:pointer" (click)="eliminarLinea(item)"></i>
+                              <button type="button" *ngIf="item.estado_linea_venta == 'A'" class="btn compra-line-action" [attr.aria-label]="'Eliminar ' + item.nombreProducto" (click)="eliminarLinea(item)"><i class="bi bi-x-circle" aria-hidden="true"></i></button>
                           </td>
                           <td>{{item.nombreProducto}}</td>
                           <td style="text-align: right;" >{{item.presioSinIVa|currency}}</td>
@@ -93,7 +93,7 @@
                           <td style="text-align: right;" >{{item.cantidadVendida}}</td>
                           <td style="text-align: right;" >{{item.valorTotal|currency}}</td>
                           <td>
-                              <i *ngIf="item.estado_linea_venta == 'A'" class="bi bi-pencil" style="cursor:pointer" (click)="editar(item)"></i>
+                              <button type="button" *ngIf="item.estado_linea_venta == 'A'" class="btn compra-line-action" [attr.aria-label]="'Editar ' + item.nombreProducto" (click)="editar(item)"><i class="bi bi-pencil" aria-hidden="true"></i></button>
                           </td>
                       </tr>
                   </tbody>
@@ -106,7 +106,7 @@
       </div>
       <div class="row">
           <div class="col-sm-12">
-              <table class="table">
+              <table class="table compra-totals">
                   <thead>
                       <tr>
                           <th>subTotal</th>
@@ -115,7 +115,7 @@
                           <th>Otros impuestos</th>
                           <th>Total</th>
                           <th>Ajuste</th>
-                          <th>TotalFactura</th>
+                          <th>Total factura</th>
                       </tr>
                   </thead>
                   <tbody>

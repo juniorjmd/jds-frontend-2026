@@ -1,21 +1,9 @@
-<div class="row container-fluid container_modal " >
-    <div class="col-sm-12">
-        <h2 class="centrado">Establecer Caja {{caja.descripcion}}</h2>
-    </div>
-</div>
-<hr>
-<div class="row">
-    <div class="col-sm-12">
-        <input type="number" (keyup.enter)="cerrarFormularioTrue()" [(ngModel)]="valorIngresar" class="form-control">
-    </div>
-</div>
-<hr>
-<div class="row">
-    <div class="col-sm-2 "></div>
-    <div class="col-sm-4 ">
-        <button type="button" class="btn btn-primary" (click)="cerrarFormularioTrue()">Establecer</button>
-    </div>
-    <div class="col-sm-4">
-        <button type="button" class="btn btn-danger" (click)="cerrarFormulario()">Cancelar</button>
-    </div>
-</div>
+<h2 mat-dialog-title>Establecer caja {{caja.descripcion}}</h2>
+<mat-dialog-content class="caja-body">
+  <label for="base-caja">Valor inicial de caja</label>
+  <input id="base-caja" type="number" (keyup.enter)="cerrarFormularioTrue()" [(ngModel)]="valorIngresar" class="form-control">
+</mat-dialog-content>
+<mat-dialog-actions align="end" class="caja-actions">
+  <button type="button" class="btn btn-outline-secondary" (click)="cerrarFormulario()">Cancelar</button>
+  <button type="button" class="btn btn-primary" (click)="cerrarFormularioTrue()">Establecer</button>
+</mat-dialog-actions>

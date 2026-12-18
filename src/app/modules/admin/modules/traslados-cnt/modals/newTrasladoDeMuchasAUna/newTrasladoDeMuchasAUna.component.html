@@ -1,59 +1,17 @@
-<div class="container-fluid pt-4 pb-4 modal_container ">
-    <div class="row"   >
-        <div class="col-sm-12" >
-            <h1>Nuevo traslado desde Caja</h1>
-        </div>
-    </div> 
-    <div class="row"   >
-        <div class="col-sm-6" >
-            <h5>Nombre traslado</h5>
-        </div>
-        <div class="col-sm-6" >
-            <input type="text" class="form-control" name="nombreTraslado" id="nombreTraslado"  [(ngModel)]="dataProceso!.nombre" >
-        </div></div> <br>
-        <div class="row"   >
-            <div class="col-sm-6" >
-                <h5>Descripción</h5>
-            </div>
-        <div class="col-sm-6" > 
-            <input type="text" class="form-control" name="nombreTraslado" id="nombreTraslado"  [(ngModel)]="dataProceso!.descripcion" >
-        </div>
-    </div> 
-    <div class="row"  style="margin: 10px;"  >
-        
-        <div class="col-sm-6" >
-            
-            <button type="button"class="btn btn-danger" (click)='buscarCuentaContableOrigen()'>
-                <i class="bi bi-search"></i>  Cuentas Origen
-            </button>
-        </div>
-        <div class="col-sm-6" >
-            <button type="button"class="btn btn-info" (click)='buscarCuentaContableDestino()'>
-                <i class="bi bi-search"></i>  Cuenta Destino
-            </button>
-        </div>
-            
-    </div>
-   
-    <div class="row"   >
-        <div class="col-sm-6" >
-           
-        </div>
-        <div class="col-sm-6" >
-          <button class="btn btn-success" (click)="guardar()">Guardar</button>
-        </div>
-
-    </div> 
-    <div class="row" *ngFor="let item of dataProceso?.cuentas"  >  
-        <div class="col-sm-2" >
-        {{item.cuenta}}
-       </div>
-       <div class="col-sm-4" >
-        {{item.nombre}}
-       </div>
-       <div class="col-sm-1" >
-        {{item.tipo}}
-       </div>
-        
-    </div> 
-</div>
+<h2 mat-dialog-title class="sofdla-dialog-title">Traslado de muchas cuentas a una</h2>
+<mat-dialog-content class="sofdla-dialog-body">
+  <div class="traslado-fields">
+    <div><label for="nombreTraslado">Nombre traslado</label>
+      <input type="text" class="form-control" name="nombreTraslado" id="nombreTraslado" [(ngModel)]="dataProceso!.nombre"></div>
+    <div><label for="descripcionTraslado">Descripción</label>
+      <input type="text" class="form-control" name="nombreTraslado" id="descripcionTraslado" [(ngModel)]="dataProceso!.descripcion"></div>
+    <button type="button" class="app-chip-button" (click)='buscarCuentaContableOrigen()'><i class="bi bi-search" aria-hidden="true"></i> Cuentas origen</button>
+    <button type="button" class="app-chip-button" (click)='buscarCuentaContableDestino()'><i class="bi bi-search" aria-hidden="true"></i> Cuenta destino</button>
+  </div>
+  <div class="traslado-account" *ngFor="let item of dataProceso?.cuentas">
+    <span>{{item.cuenta}}</span><span>{{item.nombre}}</span><span>{{item.tipo}}</span>
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions class="sofdla-dialog-actions">
+  <button class="app-chip-button app-chip-button--primary" (click)="guardar()">Guardar</button>
+</mat-dialog-actions>

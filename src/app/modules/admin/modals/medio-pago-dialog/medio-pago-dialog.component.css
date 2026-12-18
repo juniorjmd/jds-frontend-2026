@@ -1,0 +1,7 @@
+:host { display: flex; flex-direction: column; min-height: 0; max-height: inherit; }
+.medio-dialog__subtitle { color: var(--app-text-soft); margin: 0 0 1rem; }
+.medio-dialog__label { display: block; margin-bottom: .45rem; color: var(--app-text); font-size: .875rem; font-weight: 600; }
+.medio-dialog__account-picker { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; }
+.medio-dialog__account-action { min-width: 44px; min-height: 44px; border: 1px solid var(--app-border); border-radius: 8px; background: transparent; color: var(--app-primary); }
+.medio-dialog__account-action:focus-visible { outline: 2px solid var(--app-primary); outline-offset: 2px; }
+.medio-dialog__textarea { min-height: 90px; resize: vertical; }

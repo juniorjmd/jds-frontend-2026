@@ -1,3 +1,10 @@
-:host {
-  display: block;
-}
+:host { display:block; min-width:0; }
+.movimiento-body { display:grid; gap:1rem; }
+.movimiento-body label { display:block; font-weight:600; margin-bottom:.35rem; }
+.movimiento-importes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.movimiento-cuenta { flex-wrap:wrap; }
+.movimiento-cuenta input { min-width:100px; }
+.movimiento-body input,.movimiento-body button,.movimiento-actions button { min-height:44px; }
+.movimiento-actions .btn-primary { background:#0f766e; border-color:#0f766e; }
+.movimiento-body :focus-visible,.movimiento-actions :focus-visible { outline:2px solid #0f766e; outline-offset:2px; }
+@media(max-width:480px) { .movimiento-importes { grid-template-columns:1fr; } }

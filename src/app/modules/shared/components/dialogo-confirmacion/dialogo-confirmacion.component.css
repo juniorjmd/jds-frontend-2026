@@ -1,0 +1,7 @@
+:host { display: block; }
+h1 { color: var(--app-text); font-size: 1.3rem; font-weight: 700; }
+[mat-dialog-content] { color: var(--app-text-soft); overflow-wrap: anywhere; }
+[mat-dialog-actions] { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; }
+[mat-dialog-actions] button { min-height: 44px; min-width: 72px; border: 1px solid #64748b; border-radius: 8px; }
+[mat-dialog-actions] button:last-child { background: #0f766e; color: #fff; border-color: #0f766e; }
+[mat-dialog-actions] button:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }

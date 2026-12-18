@@ -1,35 +1,220 @@
-.colCliente .btn-group{
-    width: 100% !important;
-} 
-.colCliente .btn-group .btn-info {
-    width: 1% !important;
-} 
-elemt-empdropdown { width: 100% !important;
-}  
-elemt-empdropdown btn-group{
-    width: 100% !important;
-}  
-elemt-docdropdown {
-    width: 100% !important;
-}   
-.borde , .borde_general{
-    border: 1px solid gray; padding-top: 5px;padding-bottom: 5px;
-}
-.borde_general{  border-radius: 10px; background-color: #e4e5eb;
-}
-elemt-docdropdown btn-group{
-    width: 100% !important;
-}   
-@media (max-width: 861px){ 
-    .division{display:inline;}
-}
-@media (min-width: 862px){
-.colDocumentos{max-width: 270px !important;}
-.colVendedor{max-width: 370px !important;}
-.colCliente{max-width: 270px !important;}
-.tablaProductos{
-    min-height: 320px !important; overflow:auto !important;
+:host {
+    display: block;
 }
 
 
+.ventas-shell {
+    --ventas-gap: 0.55rem;
+    display: grid;
+    grid-template-rows: auto auto;
+    gap: var(--ventas-gap);
+    min-height: 0;
 }
+
+.ventas-shell__header {
+    position: relative;
+    overflow: visible;
+    padding: 0.15rem 0 0.2rem !important;
+}
+
+.ventas-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ventas-gap);
+}
+
+.ventas-toolbar-search {
+    flex: 1 1 260px;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.45rem;
+    align-items: center;
+}
+
+.ventas-header-actions__primary {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    width: 100%;
+}
+
+.ventas-header-actions__primary .app-chip-button {
+    min-height: 44px;
+    padding: 0.45rem 0.8rem;
+    font-size: 0.88rem;
+}
+
+.ventas-header-actions__primary .ventas-search__button {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.ventas-shell__grid {
+    display: grid;
+    gap: var(--ventas-gap);
+    align-content: start;
+    min-height: 0;
+}
+
+.ventas-quick-actions-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1080;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+    background: rgba(37, 49, 63, 0.28);
+    backdrop-filter: blur(4px);
+}
+
+.ventas-quick-actions-modal {
+    width: min(720px, 100%);
+    display: grid;
+    gap: 1rem;
+    padding: 1.15rem;
+    border-radius: 12px;
+    max-height: calc(100vh - 2.5rem);
+    overflow-y: auto;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(54, 44, 38, 0.12);
+    box-shadow: 0 28px 64px rgba(42, 28, 20, 0.18);
+}
+
+.ventas-quick-actions-modal__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.ventas-quick-actions-modal__close {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(54, 44, 38, 0.12);
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--app-text-soft);
+}
+
+.ventas-quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+    gap: 0.75rem;
+}
+
+.ventas-shell__main,
+.ventas-shell__side,
+.ventas-shell__summary {
+    display: grid;
+    gap: var(--ventas-gap);
+    min-width: 0;
+    min-height: 0;
+}
+
+.ventas-shell__side {
+    align-content: start;
+    grid-auto-rows: max-content;
+}
+
+.ventas-card__title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--app-text);
+}
+
+.ventas-card__subtitle {
+    margin: 0.35rem 0 0;
+    color: var(--app-text-soft);
+    font-size: 0.92rem;
+}
+
+.ventas-search__button {
+    background: var(--app-primary);
+    color: #fff;
+    min-width: 50px;
+    border-radius: 12px;
+    min-height: 48px;
+    border: 1px solid rgba(54, 44, 38, 0.12);
+}
+
+
+.ventas-search__input {
+    min-width: 0;
+}
+
+.ventas-shell__truck-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+
+@media (min-width: 1200px) {
+    .ventas-shell__grid {
+        grid-template-columns: minmax(0, 2.2fr) minmax(320px, 0.72fr);
+        grid-template-areas:
+            "main side"
+            "summary side";
+        grid-template-rows: auto auto;
+        align-items: start;
+        min-height: 0;
+    }
+
+    .ventas-shell__main {
+        grid-area: main;
+        grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    .ventas-shell__side {
+        grid-area: side;
+        align-self: start;
+    }
+
+    .ventas-shell__summary {
+        grid-area: summary;
+        align-self: start;
+    }
+}
+
+@media (max-width: 767px) {
+    .ventas-toolbar-search {
+        grid-template-columns: 1fr;
+    }
+
+    .ventas-toolbar-search .ventas-search__button,
+    .ventas-search__button {
+        width: 100%;
+    }
+
+    .ventas-header-actions {
+        display: grid;
+    }
+
+    .ventas-toolbar-search {
+        flex-basis: 100%;
+    }
+
+    .ventas-quick-actions-backdrop {
+        padding: 0.85rem;
+    }
+}
+
+.ventas-header-actions__primary .app-chip-button--accent {
+    background: var(--app-primary);
+    color: #fff;
+}
+.ventas-header-actions__primary .app-chip-button--accent:hover,
+.ventas-search__button:hover {
+    background: #115e59;
+    color: #fff;
+}
+.ventas-header-actions__primary button:focus-visible {
+    outline: 2px solid var(--app-primary);
+    outline-offset: 2px;
+}
+
+.ventas-quick-actions-grid .btn { min-height: 48px; white-space: normal; }
+.ventas-quick-actions-modal__close { flex-shrink: 0; }
+.ventas-quick-actions-modal button:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }

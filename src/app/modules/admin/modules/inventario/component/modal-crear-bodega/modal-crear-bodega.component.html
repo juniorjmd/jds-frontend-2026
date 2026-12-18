@@ -1,1 +1,48 @@
-<p>modal-crear-bodega works!</p>
+<div class="modal-header">
+  <h4 class="modal-title">Crear bodega</h4>
+  <button type="button" class="btn-close" aria-label="Close" (click)="close()"></button>
+</div>
+
+<div class="modal-body">
+  <div class="mb-3">
+    <label class="form-label">Nombre</label>
+    <input
+      type="text"
+      class="form-control"
+      [(ngModel)]="bodega.nombre"
+      maxlength="120"
+      autocomplete="off"
+    />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Descripcion</label>
+    <textarea
+      class="form-control"
+      rows="3"
+      [(ngModel)]="bodega.descripcion"
+      maxlength="255"
+    ></textarea>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Tipo</label>
+      <select class="form-select" [(ngModel)]="bodega.tipo">
+        <option *ngFor="let tipo of tipos" [ngValue]="tipo.value">{{ tipo.label }}</option>
+      </select>
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Estado</label>
+      <select class="form-select" [(ngModel)]="bodega.estado">
+        <option *ngFor="let estado of estados" [ngValue]="estado.value">{{ estado.label }}</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div class="modal-footer">
+  <button type="button" class="btn btn-outline-secondary" (click)="close()">Cancelar</button>
+  <button type="button" class="btn btn-success" (click)="save()">Guardar</button>
+</div>

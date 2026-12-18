@@ -1,43 +1,60 @@
-<div class="container-fluid modal_container"> 
-    <div class="row"> 
-        <div class="col-sm-6 ">
-<span>Nombre </span><input type="text" [(ngModel)] = 'item.nombreProducto' class="form-control" > 
-</div> 
-<div class="col-sm-1 ">
-    <button class="btn btn-success"  [disabled]="disable"  (click)="editar()">
-     <i *ngIf="item.estado_linea_venta == 'A'" class="bi bi-pencil" style="cursor:pointer" ></i>
-    </button> 
-         </div></div> <hr>
-        <div class="row"> 
-        
-                <div class="col-sm-1  "><span>Cantidad</span><input (keyup.enter)="cambioValor()"  (blur)="cambioValor()"  type="number" 
-                    [(ngModel)] = 'item.cant_real_descontada' class="form-control" >
-                </div> 
-                    <div class="col-sm-1  ">
-                        <span>Precio sin iva</span><input readonly type="number" [(ngModel)] = 'item.presioSinIVa' class="form-control" >
-                    </div> 
-                    <div class="col-sm-3  ">
-                        <span>Descuento</span> 
-                        <div class="input-group mb-3">  
-                             <input type="number" [(ngModel)] = 'item.descuento' readonly class="form-control" >
-                            <input type="number" [(ngModel)] = 'descuento' (keyup.enter)="cambioValor()"  (blur)="cambioValor()" class="form-control" >
-                        <select class="form-control"  (change)="cambioValor()" [(ngModel)] = 'item.tipoDescuento' >
-                            <option value="porcentaje" >%</option>
-                            <option value="valor"      >valor</option>
-                        </select>
-                         </div>
-                    </div> 
-                    <div class="col-sm-2  ">
-                        <span>IVA(%)</span> 
-                        <div class="input-group mb-3">  
-                         <input   (keyup.enter)="cambioValor()"  (blur)="cambioValor( )"   type="text" [(ngModel)] = 'item.porcent_iva' class="form-control" >
-                                <input readonly type="text" [(ngModel)] = 'item.IVA' class="form-control" ></div>
-                           </div>
-                                <div class="col-sm-2  ">
-                                    <span>Precio de Compra</span> <input  (keyup.enter)="cambioValor('precioCompra')" (blur)="cambioValor('precioCompra')"   type="text" [(ngModel)] = 'item.presioVenta' class="form-control" >  </div>
-                                 
-                                    <div class="col-sm-2  ">
-                                        <span>Total</span> <input readonly type="text" [(ngModel)] = 'item.valorTotal' class="form-control" >  </div>
-                                    </div> 
-        
-        </div> 
+<h2 mat-dialog-title class="sofdla-dialog-title">Editar línea de compra</h2>
+<div mat-dialog-content class="sofdla-dialog-body">
+    <div class="row g-3">
+        <label class="col-12">
+            <span class="form-label d-block fw-semibold">Nombre del producto</span>
+            <input type="text" [(ngModel)]="item.nombreProducto" class="form-control app-input">
+        </label>
+        <label class="col-sm-6">
+            <span class="form-label d-block fw-semibold">Cantidad</span>
+            <input type="number" [(ngModel)]="item.cant_real_descontada" (keyup.enter)="cambioValor()" (blur)="cambioValor()" class="form-control app-input">
+        </label>
+        <label class="col-sm-6">
+            <span class="form-label d-block fw-semibold">Precio sin IVA</span>
+            <input readonly type="number" [(ngModel)]="item.presioSinIVa" class="form-control app-input">
+        </label>
+        <fieldset class="col-12">
+            <legend class="float-none w-auto fs-6 fw-semibold mb-2">Descuento</legend>
+            <div class="row g-3">
+                <label class="col-sm-4">
+                    <span class="form-label d-block">Importe aplicado</span>
+                    <input type="number" readonly [(ngModel)]="item.descuento" class="form-control app-input">
+                </label>
+                <label class="col-sm-4">
+                    <span class="form-label d-block">Valor</span>
+                    <input type="number" [(ngModel)]="descuento" (keyup.enter)="cambioValor()" (blur)="cambioValor()" class="form-control app-input">
+                </label>
+                <label class="col-sm-4">
+                    <span class="form-label d-block">Tipo de descuento</span>
+                    <select [(ngModel)]="item.tipoDescuento" (change)="cambioValor()" class="form-select app-select">
+                        <option value="porcentaje">%</option>
+                        <option value="valor">valor</option>
+                    </select>
+                </label>
+            </div>
+        </fieldset>
+        <label class="col-sm-6">
+            <span class="form-label d-block fw-semibold">IVA (%)</span>
+            <input type="text" [(ngModel)]="item.porcent_iva" (keyup.enter)="cambioValor()" (blur)="cambioValor( )" class="form-control app-input">
+        </label>
+        <label class="col-sm-6">
+            <span class="form-label d-block fw-semibold">Importe del IVA</span>
+            <input readonly type="text" [(ngModel)]="item.IVA" class="form-control app-input">
+        </label>
+        <label class="col-sm-6">
+            <span class="form-label d-block fw-semibold">Precio de compra</span>
+            <input type="text" [(ngModel)]="item.presioVenta" (keyup.enter)="cambioValor('precioCompra')" (blur)="cambioValor('precioCompra')" class="form-control app-input">
+        </label>
+        <label class="col-sm-6">
+            <span class="form-label d-block fw-semibold">Total</span>
+            <input readonly type="text" [(ngModel)]="item.valorTotal" class="form-control app-input">
+        </label>
+    </div>
+</div>
+<div mat-dialog-actions class="sofdla-dialog-actions">
+    <button type="button" class="app-chip-button" [mat-dialog-close]="undefined">Cancelar</button>
+    <button type="button" class="app-chip-button app-chip-button--primary" [disabled]="disable" (click)="editar()">
+        <i *ngIf="item.estado_linea_venta == 'A'" class="bi bi-pencil" aria-hidden="true"></i>
+        Guardar cambios
+    </button>
+</div>

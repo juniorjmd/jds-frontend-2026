@@ -1,5 +1,8 @@
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { ActivatedRouteSnapshot, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
+import { Observable } from 'rxjs';
+import { sessionGuard } from '../guards/session.guard';
 
 import { LoginService } from './login.services';
 import { ConfigService } from './config.service';
@@ -13,6 +16,12 @@ describe('LoginService', () => {
       imports: [HttpClientTestingModule],
       providers: [
         LoginService,
+        {
+          provide: Router,
+          useValue: {
+            createUrlTree: ([path]: string[]) => ({ path } as unknown as UrlTree)
+          }
+        },
         {
           provide: ConfigService,
           useValue: {
@@ -114,6 +123,53 @@ describe('LoginService', () => {
 
     expect(actualResponse.usuario.key_registro).toBe('token-2');
     expect(actualResponse.usuario.nombre).toBe('Admin');
+  });
+
+  it('rejects validation without a local credential', () => {
+    service.ensureSessionValidated().subscribe(valid => expect(valid).toBeFalse());
+    httpMock.expectNone('/auth');
+  });
+
+  it('revalidates the password requirement and clears an expired session', () => {
+    localStorage.setItem('sis41254#2@', 'token');
+    service.ensureSessionValidated().subscribe(valid => expect(valid).toBeTrue());
+    httpMock.expectOne('/auth').flush({ data: { usuario: { id: 1, change_pass: 0 } } });
+    expect(service.requiresPasswordChange()).toBeTrue();
+
+    service.ensureSessionValidated().subscribe(valid => expect(valid).toBeTrue());
+    httpMock.expectOne('/auth').flush({ data: { usuario: { id: 1, change_pass: 1 } } });
+    expect(service.requiresPasswordChange()).toBeFalse();
+
+    service.ensureSessionValidated().subscribe(valid => expect(valid).toBeFalse());
+    httpMock.expectOne('/auth').flush({}, { status: 401, statusText: 'Unauthorized' });
+    expect(localStorage.getItem('sis41254#2@')).toBeNull();
+  });
+
+  it('revokes the server session and clears local credentials even on failure', () => {
+    localStorage.setItem('sis41254#2@', 'token');
+    service.logout().subscribe({ error: () => {} });
+    const request = httpMock.expectOne('/auth');
+    expect(request.request.body._llaveSession).toBe('token');
+    expect(request.request.body.action).toBe('c332258e69e38f18450f9a48c65c89d9e436c561');
+    request.flush({}, { status: 503, statusText: 'Unavailable' });
+    expect(localStorage.getItem('sis41254#2@')).toBeNull();
+  });
+
+  it('redirects protected navigation through login and the mandatory password change', () => {
+    const activate = (path: string) => TestBed.runInInjectionContext(() =>
+      sessionGuard({ routeConfig: { path } } as ActivatedRouteSnapshot, {} as RouterStateSnapshot)
+    ) as Observable<boolean | UrlTree>;
+
+    activate('home').subscribe(result => expect(result).toEqual({ path: '/login' } as unknown as UrlTree));
+    localStorage.setItem('sis41254#2@', 'token');
+    activate('home').subscribe(result => expect(result).toEqual({ path: '/cambiarPass' } as unknown as UrlTree));
+    httpMock.expectOne('/auth').flush({ data: { usuario: { id: 1, change_pass: 0 } } });
+
+    activate('cambiarPass').subscribe(result => expect(result).toBeTrue());
+    httpMock.expectOne('/auth').flush({ data: { usuario: { id: 1, change_pass: 0 } } });
+
+    activate('home').subscribe(result => expect(result).toBeTrue());
+    httpMock.expectOne('/auth').flush({ data: { usuario: { id: 1, change_pass: 1 } } });
   });
 
   it('should extract backend error messages from standard error payload', () => {

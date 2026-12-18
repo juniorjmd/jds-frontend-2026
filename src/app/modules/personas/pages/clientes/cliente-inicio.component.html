@@ -1,4 +1,4 @@
-<div  class="container-fluid pb-2">
+<div  class="container-fluid pb-2 table-responsive">
   <table class="table table-striped">
     <thead>
       <tr>
@@ -8,7 +8,7 @@
         <th scope="col">Correo Electrónico</th>
         <th scope="col">Ciudad</th>
         <th scope="col">País</th>
-        <th scope="col">opc</th>
+        <th scope="col">Acciones</th>
       </tr>
     </thead>
     <tbody class="">
@@ -26,7 +26,7 @@
            
               <i class="bi bi-eye"></i>    
               <i class="bi bi-trash"></i>    
-              <i class="bi bi-pencil"  (click)="mostrarCliente(cliente)"></i>   
+              <button type="button" class="btn cliente-action" aria-label="Editar cliente" (click)="mostrarCliente(cliente)"><i class="bi bi-pencil" aria-hidden="true"></i></button>   
        
     </td>
       </tr>

@@ -1,0 +1,53 @@
+.compras-list-page {
+    display: grid;
+    gap: 1rem;
+    width: 100%;
+}
+
+.compras-list-page__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.compras-list-page__title {
+    margin: 0;
+    color: var(--app-text);
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.compras-list-page__surface {
+    width: 100%;
+}
+
+.compras-list-page__table-wrap {
+    width: 100%;
+    padding: 0 !important;
+}
+
+.compras-list-page__table-wrap .table {
+    width: 100% !important;
+}
+
+.compras-list-page__empty {
+    padding: 1rem 0;
+    color: var(--app-text-soft);
+}
+
+.compras-list-page { min-width: 0; }
+.compras-list-page__title { font-size: 1.4rem; }
+.compras-list-page__surface { min-width: 0; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; }
+.compras-list-page__table-wrap { overflow-x: auto; }
+.table { margin-bottom: 0; }
+.table th { font-size: .85rem; white-space: nowrap; }
+.table td { vertical-align: middle; }
+.table td:nth-child(n+4):nth-child(-n+9) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table td:nth-child(9) { font-weight: 700; color: #134e4a; }
+.compra-list-action { min-width: 44px; min-height: 44px; color: #0f766e; border: 1px solid #cbd5e1; }
+.compras-list-page .btn:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
+.compras-list-page nav .btn { min-height: 44px; }
+.compras-list-page__empty { text-align: center; padding: 2rem; border: 1px dashed #cbd5e1; border-radius: 12px; }
+
+.compras-list-page nav .btn { width: 44px; display: inline-grid; place-items: center; border-radius: 10px; color: #0f766e; border-color: #64748b; }
+.compras-list-page nav .btn:hover:not(:disabled) { background: #0f766e; color: #fff; }

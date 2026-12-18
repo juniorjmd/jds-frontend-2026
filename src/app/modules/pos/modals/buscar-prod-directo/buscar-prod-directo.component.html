@@ -1,10 +1,11 @@
-<div class="container-fluid modal_container" > 
+<h2 mat-dialog-title class="sofdla-dialog-title">Buscar producto</h2>
+<div mat-dialog-content class="sofdla-dialog-body"> 
     <div class="row">
         <div class="col-sm-12"> 
             <div class="row">
            
                 <div class="col-sm-6">
-                    <span>Filtrar por categorias</span>
+                    <span>Filtrar por categorías</span>
                     <elemt-categoriasDropdown    (selectionChange)="buscarPorCategoriaDB($event);" [selectedValue]="categoriaSeleccionada"   ></elemt-categoriasDropdown>
                  
                 </div>
@@ -16,20 +17,20 @@
             </div>
         </div>
     </div>
-    <hr>
+    
     <div class="row">
         <div class="col-sm-12" > 
-            <a class="navbar-brand">Busqueda Producto</a>
-            <div class="d-flex" role="search">
-                <input type="text" [(ngModel)]='textFindProductos' (keyup.enter)="getProductosPorFiltro()" class="form-control" /> 
-                        <button class="btn btn-outline-success" (click)="getProductosPorFiltro()" type="button">Buscar</button>
+            <label for="sofdla-product-search" class="form-label">Nombre o referencia</label>
+            <div class="d-flex gap-2" role="search">
+                <input id="sofdla-product-search" type="text" [(ngModel)]='textFindProductos' (keyup.enter)="getProductosPorFiltro()" class="form-control app-input" /> 
+                        <button class="app-chip-button app-chip-button--primary" (click)="getProductosPorFiltro()" type="button">Buscar</button>
                     </div>
                 </div>  
-    </div><hr>
+    </div>
     <div class="row">
-                <div class="col-sm-12 contenedorTablas2" >
+                <div class="col-sm-12" >
                          
-            <table class="table table-striped" style="min-width: 600px;">   
+            <div class="sofdla-product-results" role="region" aria-label="Resultados de productos" tabindex="0"><table class="table table-striped">   
                 <tr>
                     <th class="centrado">Código</th> 
                     <th class="centrado">Nombre</th>
@@ -40,14 +41,14 @@
                 <tr *ngFor="let prd of listPrdBusqueda"  (click)="enviarProducto(prd)"  style="cursor: pointer;" class="listaPrdBusqueda">
                     <td>{{prd.id}}</td> 
                     <td >
-                        <span [innerHTML]="prd.nombre | lineBreak:16" style="background:none;"></span>
+                        <button type="button" class="sofdla-product-select" (click)="$event.stopPropagation(); enviarProducto(prd)"><span [innerHTML]="prd.nombre | lineBreak:16" style="background:none;"></span></button>
                       </td>
                     <td>{{prd.nombreCategoria}}</td>
                     <td>{{prd.nombreMarca}}</td>
                     <td>{{prd.precioVenta}}</td>
                     
                 </tr>
-            </table><hr>
+            </table></div>
         </div>
-    </div><hr>
+    </div>
 </div>

@@ -1,0 +1,8 @@
+:host, .admin-categorias-dialog__body { display: flex; flex-direction: column; min-height: 0; }
+.admin-categorias-dialog__subtitle { color: var(--app-text-soft); margin: 0 0 1rem; }
+.admin-categorias-dialog__grid { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+.admin-categorias-dialog__field { display: grid; gap: .45rem; min-width: 0; }
+.admin-categorias-dialog__field label { font-weight: 600; color: var(--app-text); }
+.admin-categorias-dialog__field .form-control, .admin-categorias-dialog__field button { min-height: 44px; }
+.admin-categorias-dialog__field textarea { min-height: 90px; }
+@media (min-width: 768px) { .admin-categorias-dialog__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .admin-categorias-dialog__field--full { grid-column: 1 / -1; } }

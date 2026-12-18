@@ -1,8 +1,7 @@
-:host {
-  display: block;
-}
-
-.itemSelected{
-  background-color: rgb(144, 207, 199);
-  color: red;
-}
+:host { display: block; min-width: 0; }
+.selector-scroll { max-height: 400px; overflow: auto; min-width: 0; }
+.table { width: 100%; overflow-wrap: anywhere; }
+.selector-item { display: block; width: 100%; min-height: 44px; text-align: left; border: 0; background: transparent; color: inherit; font: inherit; }
+.selector-item:focus-visible { outline: 2px solid var(--app-primary, #0f766e); outline-offset: -2px; }
+.itemSelected, .ModalItemSelected { background: #ccfbf1; color: #134e4a; }
+.itemSelected > td, .ModalItemSelected > td { background: #ccfbf1; color: #134e4a; }

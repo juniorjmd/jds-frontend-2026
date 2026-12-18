@@ -1,0 +1,111 @@
+<div class="container-fluid establecimientos-shell__container">
+  <section class="establecimientos-shell app-page">
+    <header class="app-panel establecimientos-shell__header">
+      <div class="establecimientos-shell__copy">
+        <span class="app-badge">Establecimientos</span>
+        <h2 class="app-title establecimientos-shell__title">Listado de establecimientos</h2>
+        <p class="establecimientos-shell__description">
+          Administra los establecimientos registrados y entra al formulario dedicado para crear o actualizar cada uno.
+        </p>
+      </div>
+
+      <div class="establecimientos-shell__controls">
+        <div class="establecimientos-shell__filter">
+          <label for="filtroEstablecimientos">Filtrar listado</label>
+          <input
+            id="filtroEstablecimientos"
+            type="text"
+            class="form-control app-input"
+            [(ngModel)]="filtroEstablecimientos"
+            (ngModelChange)="actualizarFiltro()"
+            placeholder="Buscar por nombre, tipo, bodega o estado">
+        </div>
+
+        <button type="button" class="app-chip-button app-chip-button--primary" (click)="crearNuevo()">
+          <i class="bi bi-plus-circle"></i>
+          Nuevo establecimiento
+        </button>
+      </div>
+    </header>
+
+    <section class="app-panel establecimientos-shell__table-panel" *ngIf="establecimientos.length > 0; else establecimientosVacios">
+      <div class="app-toolbar app-toolbar--between establecimientos-shell__table-toolbar">
+        <div class="app-toolbar__group">
+          <span class="app-badge">{{ establecimientosFiltrados.length }} registros</span>
+        </div>
+        <div class="app-toolbar__group">
+          <label class="establecimientos-shell__page-size-label" for="tamanoPaginaEstablecimientos">Mostrar</label>
+          <select
+            id="tamanoPaginaEstablecimientos"
+            class="form-control app-select establecimientos-shell__page-size"
+            [(ngModel)]="tamanoPagina"
+            (ngModelChange)="cambiarTamanoPagina()">
+            <option *ngFor="let size of tamanosPagina" [ngValue]="size">{{ size }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="establecimientos-shell__table-wrap">
+        <table class="table establecimientos-table">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Tipo</th>
+              <th>Bodega stock</th>
+              <th>Fecha creacion</th>
+              <th>Usuario</th>
+              <th>Estado</th>
+              <th class="establecimientos-table__actions-head">Opciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let establ of establecimientosPaginados; trackBy: trackByEstablecimiento" [title]="establ.descripcion">
+              <td>{{ establ.nombre }}</td>
+              <td>{{ establ.nombreTipo || 'Sin tipo' }}</td>
+              <td>{{ establ.NameBodegaStock || 'Sin bodega' }}</td>
+              <td>{{ establ.fecha_creacion | date: 'MMMM d, y, h:mm:ss' }}</td>
+              <td>{{ establ.nombreUsuario || 'Sin usuario' }}</td>
+              <td>
+                <span class="establecimientos-table__state" [class.is-active]="establ.estado === 1" [class.is-inactive]="establ.estado !== 1">
+                  {{ establ.nombreEstado || (establ.estado === 1 ? 'Activo' : 'Inactivo') }}
+                </span>
+              </td>
+              <td class="establecimientos-table__actions">
+                <button
+                  type="button"
+                  class="establecimientos-table__action"
+                  title="Editar establecimiento"
+                  aria-label="Editar establecimiento"
+                  (click)="editar(establ)">
+                  <i class="bi bi-pencil-square"></i>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="establecimientos-shell__pagination" *ngIf="totalPaginas > 1">
+        <button type="button" class="establecimientos-shell__page-btn" (click)="irAPagina(paginaActual - 1)" [disabled]="paginaActual === 1">
+          Anterior
+        </button>
+        <span class="establecimientos-shell__page-indicator">Pagina {{ paginaActual }} de {{ totalPaginas }}</span>
+        <button type="button" class="establecimientos-shell__page-btn" (click)="irAPagina(paginaActual + 1)" [disabled]="paginaActual === totalPaginas">
+          Siguiente
+        </button>
+      </div>
+    </section>
+
+    <ng-template #establecimientosVacios>
+      <section class="app-panel establecimientos-shell__empty">
+        <i class="bi bi-shop establecimientos-shell__empty-icon"></i>
+        <h3>No hay establecimientos para mostrar</h3>
+        <p>Todavia no existen registros o el filtro actual no devuelve coincidencias.</p>
+        <button type="button" class="app-chip-button app-chip-button--primary" (click)="crearNuevo()">
+          <i class="bi bi-plus-circle"></i>
+          Crear primer establecimiento
+        </button>
+      </section>
+    </ng-template>
+  </section>
+</div>

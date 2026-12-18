@@ -3,9 +3,9 @@
         <button type="button"class="btn btn-outline-success "> 
                 <span>{{selectedValue!.nombreCompleto}}</span>
         </button>
-        <button type="button"class="btn btn-outline-primary  dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+        <button type="button"class="btn btn-outline-primary  dropdown-toggle" aria-label="Seleccionar vendedor" data-bs-toggle="dropdown" aria-expanded="false">
         </button>
-       <ul class="dropdown-menu" aria-labelledby="dropdownMenuOffset">
+       <ul class="dropdown-menu">
            <li *ngFor="let option of options" (click)="selectOption(option)">  
                <a class="dropdown-item">
                    <span style="cursor: pointer;">

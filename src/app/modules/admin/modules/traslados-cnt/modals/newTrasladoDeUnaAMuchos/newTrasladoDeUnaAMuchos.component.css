@@ -1,3 +1,6 @@
-:host {
-  display: block;
-}
+:host { display: flex; flex-direction: column; min-height: 0; }
+.traslado-fields { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+.traslado-fields label { display: block; margin-bottom: .4rem; font-weight: 600; }
+.traslado-fields input, .traslado-fields button { min-height: 44px; }
+.traslado-account { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: .5rem; padding: .75rem 0; border-bottom: 1px solid var(--app-border); overflow-wrap: anywhere; }
+@media (min-width: 768px) { .traslado-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } .traslado-account { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); } }

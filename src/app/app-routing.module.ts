@@ -7,11 +7,15 @@ import { MiUsuarioComponent } from './components/mi-usuario/mi-usuario.component
 import { EnviosComponent } from './components/envios/envios.component'; 
 import { ParametrosComponent } from './components/parametros/parametros.component'; 
 
+import { sessionGuard } from './guards/session.guard';
+
  const routes:  Routes = [ 
   { path: 'login', loadChildren: () => import('./modules/login/login.module').then(m => m.LoginModule) },
-  { path: 'cambiarPass',component : MiUsuarioComponent ,},
+  { path: 'cambiarPass', component: MiUsuarioComponent, canActivate: [sessionGuard] },
     { path : 'home' , 
-    component : HomeComponent ,
+    component : HomeComponent,
+    canActivate: [sessionGuard],
+    canActivateChild: [sessionGuard],
       children : [             
         { path : 'admin', loadChildren: () => import('./modules/admin/admin.module').then(m => m.AdminModule) },
         { path : 'vehiculos', loadChildren: () => import('./modules/vehiculos/vehiculos.module').then(m => m.VehiculosModule) },

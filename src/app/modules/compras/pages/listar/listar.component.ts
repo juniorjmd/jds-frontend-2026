@@ -6,6 +6,8 @@ import { cajasServices } from 'src/app/services/Cajas.services';
 import { DatosInicialesService } from 'src/app/services/DatosIniciales.services';
 import { DocumentoService } from 'src/app/services/documento.service';
 import Swal from 'sweetalert2';
+import { ApiResponse } from 'src/app/interfaces/api-response.interface';
+import { GenericRecordsPayload } from 'src/app/interfaces/generic-response.interface';
 
 @Component({
   selector: 'app-listar',
@@ -15,6 +17,11 @@ import Swal from 'sweetalert2';
 export class ListarComprasComponent implements OnInit {
   codFactura:string; 
   documentos : DevolucionModel[] = [];
+  readonly pageSize = 25;
+  pageIndex = 0;
+  hasNextPage = false;
+  loadingDocuments = false;
+
   constructor(  private inicioService:DatosInicialesService,private serviceCaja:cajasServices,
     private documentoService : DocumentoService ) {
        this.codFactura = '';
@@ -100,24 +107,37 @@ export class ListarComprasComponent implements OnInit {
   } 
 
   getDocumentos(){
-  
-    this.documentoService.getCompras( ).subscribe({next:
-      (datos:any)=>{
-        let cont = 0; 
-         this.documentos = []; 
-         CustomConsole.log('getDocumentos', datos.numdata , 'datos', datos );
-         
-    if (datos.numdata > 0 ){ 
-      datos.data!.forEach((dato:any , index :number )=>{  
-       this.documentos.push(dato.objeto);
-       
-      }) 
-   } 
+    this.loadingDocuments = true;
+    this.documentoService.getCompras(this.pageIndex * this.pageSize, this.pageSize).subscribe({next:
+      (datos:ApiResponse<GenericRecordsPayload<DocumentosModel>>)=>{
+    const records = datos.ok ? (datos.data?.records ?? []) : [];
+    this.documentos = records.slice(0, this.pageSize) as DevolucionModel[];
+    this.hasNextPage = records.length > this.pageSize;
+    this.loadingDocuments = false;
+    CustomConsole.log('getDocumentos', datos.data?.count ?? 0, 'datos', datos);
   } ,error:
   (error: any) =>{
-    alert(JSON.stringify(error ));
-  
+    this.loadingDocuments = false;
+    alert(JSON.stringify(error));
   }});
+  }
+
+  previousPage(): void {
+    if (this.loadingDocuments || this.pageIndex === 0) {
+  return;
+    }
+
+    this.pageIndex--;
+    this.getDocumentos();
+  }
+
+  nextPage(): void {
+    if (this.loadingDocuments || !this.hasNextPage) {
+  return;
+    }
+
+    this.pageIndex++;
+    this.getDocumentos();
   }
 
 }

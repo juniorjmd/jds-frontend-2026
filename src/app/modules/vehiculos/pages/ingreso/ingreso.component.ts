@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ServiciosModule } from 'src/app/models/servicios/servicios.module';
 import { TipoVehiculoModule } from 'src/app/models/tipo-vehiculo/tipo-vehiculo.module';
 import { TiposServiciosModule } from 'src/app/models/tipos-servicios/tipos-servicios.module';
@@ -20,16 +20,21 @@ import { FndClienteComponent } from 'src/app/modules/shared/modals/fnd-cliente/f
 import { ClientesModel } from 'src/app/models/clientes/clientes.module';
 import { tap } from 'rxjs';
 import { CustomConsole } from 'src/app/models/CustomConsole';
+import { ApiResponse } from 'src/app/interfaces/api-response.interface';
+import { GenericMultiRecordsPayload, GenericRecordsPayload } from 'src/app/interfaces/generic-response.interface';
+import { VehiculoIngresoResponse, VehiculoPropietarioResponse, VehiculoServiciosCostosResponse, VehiculoTiposResponse, VehiculoTiposServiciosResponse } from 'src/app/interfaces/vehiculos-response.interface';
+import { ModuleBannerService } from 'src/app/services/module-banner.service';
 
 @Component({
   selector: 'app-ingreso',
   templateUrl: './ingreso.component.html',
   styleUrls: ['./ingreso.component.css'],
 })
-export class IngresoComponent implements OnInit {
+export class IngresoComponent implements OnInit, OnDestroy {
   ingreso: VehiculosIngresoServicioModule = new VehiculosIngresoServicioModule(  );
   // serviciosAVehiculos:ServiciosModule[] = [];
   cajaEStablecida: cajaModel = new cajaModel(undefined);
+  mostrarAyudaCabecera = false;
 
   serviciosAmostrar: any[] = [{ id: 0, nombre: 'Escoger tipoServicio' }];
   serviciosAVehiculos: ServiciosCostosModule[] = [];
@@ -42,7 +47,8 @@ export class IngresoComponent implements OnInit {
     private newAbrirDialog: MatDialog,
     private VehiculosService: VehiculosService,
     private empleadosServices: EmpleadosService,
-    private loading: loading
+    private loading: loading,
+    private moduleBannerService: ModuleBannerService
   ) {
     this.establecerCajaInicialDefault();
     this.getTiposServicios();
@@ -76,30 +82,32 @@ export class IngresoComponent implements OnInit {
     let cajaAux: cajaModel;
     this.loading.show();
     this.serviceCaja.getCajasActivasYparametros().subscribe(
-      (datos: any) => {
+      (datos: ApiResponse<GenericMultiRecordsPayload<unknown>>) => {
         CustomConsole.log(datos);
-        let cont: number;
-        if (datos[0].numdata == 1) {
-          datos[0].data!.forEach((dato: caja) => {
+        const [cajasResponse = [], parametrosResponse = []] = datos.data.records as [caja[], ParametrosModel[]];
+        if (cajasResponse.length === 1) {
+          cajasResponse.forEach((dato: caja) => {
             cajaAux = new cajaModel(dato);
 
             this.cajaEStablecida.id = cajaAux.id;
             this.cajaEStablecida.nombre = cajaAux.nombre;
+            this.syncModuleBanner();
           });
           //CustomConsole.log('cajas : ' , this.cajas);
-        } else if (datos[0].numdata > 0) {
-          if (datos[1].numdata > 0) {
+        } else if (cajasResponse.length > 0) {
+          if (parametrosResponse.length > 0) {
             let definir = 0;
-            datos[1].data!.forEach((dato: ParametrosModel) => {
+            parametrosResponse.forEach((dato: ParametrosModel) => {
               if (dato.cod_parametro === 'CAJA_PREDEFINIDA_PARA_INGRESO') {
                 definir = dato.par_numerico!;
               }
             });
-            datos[0].data!.forEach((dato: caja) => {
+            cajasResponse.forEach((dato: caja) => {
               cajaAux = new cajaModel(dato);
               if (definir === cajaAux.id) {
                 this.cajaEStablecida.id = cajaAux.id;
                 this.cajaEStablecida.nombre = cajaAux.nombre;
+                this.syncModuleBanner();
               }
             });
           }
@@ -130,6 +138,7 @@ export class IngresoComponent implements OnInit {
         CustomConsole.log('caja_seleccionada', caja);
         if (typeof caja != 'undefined') {this.cajaEStablecida = caja;
           this.serviceCaja.asignarCaja(caja);
+          this.syncModuleBanner();
         }
       });
   }
@@ -189,20 +198,21 @@ export class IngresoComponent implements OnInit {
           this.loading.show();
           this.VehiculosService.guardarNuevoIngresoServicio(
             this.ingreso
-          ).subscribe((respuesta: any) => {
+          ).subscribe((respuesta: VehiculoIngresoResponse) => {
             CustomConsole.log(respuesta);
 
-            if (respuesta.error === 'ok') {
+            if (respuesta.ok) {
               Swal.fire('datos ingresados con exito');
 
-              this.ingreso.idDocumento = respuesta.idDocumento;
+              this.ingreso.idDocumento = respuesta.data.idDocumento;
               this.ingreso.valor = 0;
               this.ingreso.cod_servicio = 0;
               this.tipo_servicio = 0;
+              this.syncModuleBanner();
               this.cancelar();
             } else {
               try {
-                Swal.fire(respuesta.error, '', 'error');
+                Swal.fire(respuesta.error?.message ?? 'error en el servidor', '', 'error');
               } catch (error: any) {
                 Swal.fire('error en el servidor', '', 'error');
               }
@@ -218,20 +228,21 @@ export class IngresoComponent implements OnInit {
     }
     this.loading.show();
     this.VehiculosService.guardarNuevoIngresoServicio(this.ingreso).subscribe(
-      (respuesta: any) => {
+      (respuesta: VehiculoIngresoResponse) => {
         CustomConsole.log(respuesta);
 
-        if (respuesta.error === 'ok') {
+        if (respuesta.ok) {
           Swal.fire('datos ingresados con exito');
-          this.ingreso.idDocumento = respuesta.idDocumento;
+          this.ingreso.idDocumento = respuesta.data.idDocumento;
           this.ingreso.valor = 0;
           this.ingreso.cod_servicio = 0;
           this.tipo_servicio = 0;
+          this.syncModuleBanner();
           this.cancelar();
           //this.getServiciosVehiculos();
         } else {
           try {
-            Swal.fire(respuesta.error, '', 'error');
+            Swal.fire(respuesta.error?.message ?? 'error en el servidor', '', 'error');
           } catch (error: any) {
             Swal.fire('error en el servidor', '', 'error');
           }
@@ -243,19 +254,22 @@ export class IngresoComponent implements OnInit {
 
   cancelar() {
     this.ingreso = new VehiculosIngresoServicioModule();
+    this.syncModuleBanner();
+  }
+
+  toggleAyudaCabecera(): void {
+    this.mostrarAyudaCabecera = !this.mostrarAyudaCabecera;
   }
 
   getEmpleados() {
     this.empleados = [];
     this.loading.show();
     this.empleadosServices.getEmpleadosLavador()
-    .subscribe({next:     (datos: any) => {
+    .subscribe({next:     (datos: ApiResponse<GenericRecordsPayload<EmpleadoModel>>) => {
         CustomConsole.log(datos);
 
-        if (datos.numdata > 0) {
-          datos.data!.forEach((dato: any, index: number) => {
-            this.empleados.push(dato.objeto);
-          });
+        if (datos.data.count > 0) {
+          this.empleados = datos.data.records;
           CustomConsole.log('getEmpleadosLavador - empleados', this.empleados);
         } else {
           this.empleados = [];
@@ -280,7 +294,7 @@ export class IngresoComponent implements OnInit {
     this.VehiculosService.getVehiculos_propietario(
       this.ingreso.placaVehiculo!
     ).subscribe({next:
-      (datos: any) => {
+      (datos: VehiculoPropietarioResponse) => {
         CustomConsole.log('getVehiculos_propietario',datos);
         let dato: any = {
           placaVehiculo: '',
@@ -295,8 +309,8 @@ export class IngresoComponent implements OnInit {
 		     nombreTipoDoc:'' 
         };
 
-        if (datos.numdata > 0) {
-          dato = datos.data[0]; 
+        if (datos.data.count > 0) {
+          dato = datos.data.records[0]; 
         } 
         CustomConsole.log(dato);
         this.ingreso.propietario = dato.propietario; 
@@ -305,6 +319,7 @@ export class IngresoComponent implements OnInit {
         this.ingreso.idDocumento = (dato.nombreTipoDoc == 'EnBlanco' ) ? dato.idDocumento:undefined;
         this.ingreso.cajaAsignada =(dato.nombreTipoDoc == 'EnBlanco' ) ? dato.cajaAsignada:undefined;
         this.ingreso.nombreCajaAsignada = (dato.nombreTipoDoc == 'EnBlanco' ) ? dato.nombreCajaAsignada:'';
+        this.syncModuleBanner();
         this.getServiciosVehiculos();
         this.loading.hide();
       },error:
@@ -324,10 +339,10 @@ export class IngresoComponent implements OnInit {
     this.tiposServicio[0] = new TiposServiciosModule('', '');
     this.loading.show();
     this.VehiculosService.getTiposServicios().subscribe({next:
-      (datos: any) => {
+      (datos: VehiculoTiposServiciosResponse) => {
         CustomConsole.log(datos); 
-        if (datos.numdata > 0) {
-          this.tiposServicio = datos.data!.map((x:any) => x.obj );
+        if (datos.data.count > 0) {
+          this.tiposServicio = datos.data.records;
           CustomConsole.log('tiposervicio' , this.tiposServicio);
         } else {
           this.tiposServicio = [];
@@ -372,11 +387,11 @@ export class IngresoComponent implements OnInit {
     this.VehiculosService.getServiciosPorTipoVehiculo(
       this.ingreso.cod_tipo_vehiculo
     ).subscribe({next:
-      (datos: any) => {
+      (datos: VehiculoServiciosCostosResponse) => {
         CustomConsole.log(datos);
 
-        if (datos.numdata > 0) {
-          this.serviciosAVehiculos = datos.data.map( (x:any)=>x.obj!);
+        if (datos.data.count > 0) {
+          this.serviciosAVehiculos = datos.data.records;
           CustomConsole.log(this.serviciosAVehiculos);
           this.mostrarServicioPorTipo();
         } else {
@@ -398,11 +413,11 @@ export class IngresoComponent implements OnInit {
     this.tiposVehiculo[0] = new TipoVehiculoModule('', '');
     this.loading.show();
     this.VehiculosService.geTiposVehiculos().subscribe({next:
-      (datos: any) => {
+      (datos: VehiculoTiposResponse) => {
         CustomConsole.log('geTiposVehiculos', datos);
 
-        if (datos.numdata > 0) {
-          this.tiposVehiculo = datos.data  
+        if (datos.data.count > 0) {
+          this.tiposVehiculo = datos.data.records  
           CustomConsole.log(this.tiposVehiculo);
         } else {
           this.tiposVehiculo = [];
@@ -418,6 +433,26 @@ export class IngresoComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.serviceCaja.currentCaja.subscribe({next:(caja)=>  this.cajaEStablecida = (caja!= undefined) ? caja : this.cajaEStablecida })
+    this.syncModuleBanner();
+    this.serviceCaja.currentCaja.subscribe({
+      next: (caja) => {
+        this.cajaEStablecida = (caja != undefined) ? caja : this.cajaEStablecida;
+        this.syncModuleBanner();
+      }
+    })
+  }
+
+  ngOnDestroy(): void {
+    this.moduleBannerService.clear();
+  }
+
+  private syncModuleBanner(): void {
+    this.moduleBannerService.setTitle('Vehiculos', {
+      helpText: 'Registra la placa, valida el propietario y asigna el servicio operativo antes de enviarlo a patios.',
+      meta: [
+        { label: 'Caja vehiculos', value: this.cajaEStablecida.nombre || 'Sin definir' },
+        { label: 'Documento vehiculo', value: String(this.ingreso.idDocumento || 'Nuevo ingreso') }
+      ]
+    });
   }
 }

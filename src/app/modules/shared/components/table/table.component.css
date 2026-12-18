@@ -1,0 +1,9 @@
+:host { display: block; min-width: 0; }
+.table { margin-bottom: 0; color: var(--app-text); }
+.table th { font-size: .85rem; font-weight: 700; white-space: nowrap; }
+.table td { vertical-align: middle; padding: .65rem .75rem; overflow-wrap: anywhere; }
+.table tbody tr:hover > td { background-color: #f0fdfa; }
+.table .form-control { min-height: 40px; border-color: #64748b; }
+.table td a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border: 1px solid #cbd5e1; border-radius: 8px; color: #0f766e; cursor: pointer; }
+.table td a + a { margin-left: .35rem; }
+.table td a:focus-visible, .table input:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }

@@ -40,7 +40,7 @@ export class MiUsuarioComponent implements OnInit {
         next:(val)=>{
           console.log(val);
           Swal.fire('Contraseña cambiada exitosamente').then(() => {
-            this._Router.navigate(['']); // Redirige cuando se cierra el modal
+            this._Router.navigate(['/home/inicio']);
           });
           
         },error: e=> Swal.fire(this._ServLogin.getErrorMessage(e))

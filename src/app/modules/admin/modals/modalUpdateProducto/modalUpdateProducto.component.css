@@ -1,3 +1,7 @@
-:host {
-  display: block;
-}
+:host { display: flex; flex-direction: column; min-height: 0; }
+.producto-dialog__label { display: block; margin-bottom: .45rem; font-weight: 600; color: var(--app-text); }
+.form-control { min-height: 44px; }
+.producto-dialog__switch-group { display: flex; align-items: center; gap: 1rem; }
+.btn-group { display: flex; flex-wrap: wrap; gap: .25rem; }
+.btn-group .btn { min-height: 44px; }
+.btn-group .btn:focus-within { outline: 2px solid var(--app-primary, #0f766e); outline-offset: 2px; }

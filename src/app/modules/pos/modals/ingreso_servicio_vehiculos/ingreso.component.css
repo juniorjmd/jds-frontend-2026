@@ -1,0 +1,10 @@
+:host { display:block; min-width:0; }
+.vehiculo-body { display:grid; gap:.75rem; }
+.vehiculo-body .row { margin:0; }
+.vehiculo-field { display:grid; gap:.35rem; width:100%; padding:0; }
+.vehiculo-field span { font-weight:600; }
+.vehiculo-contexto { color:var(--app-text,#334155); overflow-wrap:anywhere; }
+.vehiculo-field .form-control,.vehiculo-field button,.vehiculo-actions button { min-height:44px; }
+.vehiculo-actions { gap:.5rem; flex-wrap:wrap; }
+.vehiculo-actions .btn-primary { background:#0f766e; border-color:#0f766e; }
+.vehiculo-body :focus-visible,.vehiculo-actions :focus-visible { outline:2px solid #0f766e; outline-offset:2px; }

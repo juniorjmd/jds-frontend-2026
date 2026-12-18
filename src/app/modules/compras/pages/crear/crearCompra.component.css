@@ -1,0 +1,21 @@
+:host { display: block; min-width: 0; }
+.compra-heading { color: var(--app-text); padding-block: .5rem; }
+.compra-heading h4 { font-size: 1.4rem; font-weight: 700; }
+.container-sub { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; }
+.input-group { min-width: 0; }
+.input-group .btn, .form-control, .btn-group .btn { min-height: 44px; }
+.input-group .btn { white-space: normal; overflow-wrap: anywhere; }
+.input-group .btn-group { max-width: 100%; }
+.form-control { border-color: #64748b; min-width: 0; }
+elemt-docdropdown { display: block; width: 100%; min-width: 0; }
+.btn:focus-visible, .form-control:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
+.btn-success { background: #0f766e; border-color: #0f766e; color: white; }
+.compra-detail { min-height: 240px; overflow: auto; }
+.table th { font-size: .85rem; white-space: nowrap; }
+.table td { vertical-align: middle; font-variant-numeric: tabular-nums; }
+.compra-line-action { min-width: 44px; min-height: 44px; border: 1px solid #cbd5e1; color: #0f766e; }
+.compra-line-action:has(.bi-x-circle) { color: #b91c1c; }
+.compra-totals { display: block; overflow-x: auto; }
+.compra-totals td { white-space: nowrap; }
+.compra-totals td:last-child { background: #134e4a; color: white; font-weight: 700; }
+@media (max-width: 767px) { .btn-group { flex-wrap: wrap; } .compra-detail { min-height: 180px; } }

@@ -1,0 +1,11 @@
+:host { display: flex; flex-direction: column; min-height: 0; }
+.contador-dialog__subtitle { margin: 0 0 1rem; color: var(--app-text-muted); }
+.contador-dialog__grid { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+.contador-dialog__grid + .contador-dialog__grid { margin-top: 1rem; }
+.contador-dialog__field { display: grid; gap: .45rem; min-width: 0; }
+.contador-dialog__field span { color: var(--app-text); font-size: .875rem; font-weight: 600; }
+.contador-dialog__field input, .contador-dialog__field select, .contador-dialog__field textarea { min-width: 0; width: 100%; }
+@media (min-width: 768px) {
+  .contador-dialog__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contador-dialog__field--full { grid-column: 1 / -1; }
+}

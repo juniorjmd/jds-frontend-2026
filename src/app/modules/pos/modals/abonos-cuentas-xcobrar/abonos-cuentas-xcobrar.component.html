@@ -1,10 +1,6 @@
-<div class="container-fluid pt-4 pb-4 modal_container" >
+<div class="cartera-dialog" >
     <!-- Título principal -->
-    <div class="row mb-4">
-      <div class="col text-center">
-        <h1 class="display-4">Cuentas por Cobrar</h1>
-      </div>
-    </div>
+    <h2 class="cartera-title">Cuentas por cobrar</h2>
   
     <!-- Información del Cliente -->
     <div class="row mb-3">
@@ -17,8 +13,8 @@
     </div>
   
     <!-- Totales -->
-    <div class="row mb-4">
-      <div class="col-sm-2">
+    <div class="cartera-summary">
+      <div class="cartera-total">
         <div class="card">
           <div class="card-body text-center">
             <h5 class="card-title">Total Deuda</h5>
@@ -27,7 +23,7 @@
         </div>
       </div>
       
-      <div class="col-sm-2">
+      <div class="cartera-total">
         <div class="card">
           <div class="card-body text-center">
             <h5 class="card-title">Total Vencido</h5>
@@ -35,7 +31,7 @@
           </div>
         </div>
       </div>
-      <div class="col-sm-2">
+      <div class="cartera-total">
         <div class="card">
           <div class="card-body text-center">
             <h5 class="card-title">Total Abonos</h5>
@@ -43,15 +39,15 @@
           </div>
         </div>
       </div>
-      <div class="col-sm-4">
+      <div class="cartera-options">
         <div class="card">
           <div class="card-body text-center">
             <h5 class="card-title">Opciones</h5>
             
-                <div class="btn-group" role="group" aria-label="Basic example">
-                <button type="button" class="btn btn-primary" (click)="pagarTodo()" title="Facturar"  >Pagar Todo</button>
-                <button type="button" class="btn btn-success" (click)="enviarAbono()"  title="Crear Documento"  >Enviar Abono</button>
-                <button type="button" class="btn btn-danger" (click)="cancelar()" title="Añadir cliente al Documento" >Cancelar</button>
+                <div class="btn-group" role="group" aria-label="Acciones de abono">
+                <button type="button" class="btn btn-primary" (click)="pagarTodo()" title="Pagar toda la deuda"  >Pagar Todo</button>
+                <button type="button" class="btn btn-primary cartera-confirm" (click)="enviarAbono()"  title="Enviar abono"  >Enviar Abono</button>
+                <button type="button" class="btn btn-outline-secondary" (click)="cancelar()" title="Limpiar todos los abonos" >Cancelar</button>
                </div>
             
           </div>
@@ -60,7 +56,7 @@
     </div>
   
     <!-- Tabla de Cartera -->
-    <div *ngIf="lisCartera != undefined" class="table-responsive" style="height: 350px; overflow-y: auto;">
+    <div *ngIf="lisCartera != undefined" class="table-responsive cartera-scroll" >
       <table class="table table-striped table-bordered">
         <thead class="thead-dark">
           <tr>
@@ -87,9 +83,9 @@
             <td>{{ item.totalAbonos | currency }}</td>
             <td>{{ item.fecha_ultimo_abono | date: 'shortDate' }}</td>
             <td>
-                <div class="btn-group" role="group" aria-label="Basic example">
-              <input type="number"  (keyup.enter)="recalcular(i)"  (blur)="recalcular(i)" class="form-control" [(ngModel)] = "docAbono.listado[i].presioVenta" value="0"/>
-              <button type="button" class="btn btn-danger" (click)="docAbono.listado[i].presioVenta = 0 ;recalcular(i); " title="limpiar abono" >Cancelar</button></div>
+                <div class="btn-group" role="group" aria-label="Importe de abono">
+              <input type="number" [attr.aria-label]="'Abono para ' + item.descripcion" (keyup.enter)="recalcular(i)"  (blur)="recalcular(i)" class="form-control" [(ngModel)] = "docAbono.listado[i].presioVenta" value="0"/>
+              <button type="button" class="btn btn-danger" (click)="docAbono.listado[i].presioVenta = 0 ;recalcular(i); " title="Limpiar abono" >Limpiar</button></div>
             </td>
           </tr>
         </tbody>

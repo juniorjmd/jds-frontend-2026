@@ -1,10 +1,10 @@
-<div class="container border border-1 border-muted rounded">
-    <div class="row pt-1 border-bottom  border-1 border-muted ">
-        <div class="col-10">
-            <h2>Existencia de Inventario</h2>
+<div class="container-fluid inventario-existencias">
+    <div class="inventario-existencias__header">
+        <div class="inventario-existencias__title">
+            <h2>Existencias de inventario</h2>
         </div>
-        <div class="col-2">
-            <button tooltip='Nueva existencias' class="btn btn-success rounded-circle custom-button" (click)="openModal()">+</button>
+        <div class="inventario-existencias__actions">
+            <button type="button" tooltip='Nueva existencia' aria-label="Nueva existencia" class="btn inventario-existencias__add" (click)="openModal()"><i class="bi bi-plus-lg" aria-hidden="true"></i> Nueva existencia</button>
         </div>
     </div>
 

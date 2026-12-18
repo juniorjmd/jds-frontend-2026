@@ -1,46 +1,76 @@
-.custom-dropdown {
-    position: relative;
-    display: inline-block;
-    width: 200px;
-  }
-  
-  .selected {
-    padding: 10px;
-    border: 1px solid #ccc;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  
-  .options {
-    list-style-type: none;
-    padding: 0;
-    margin: 0;
-    border: 1px solid #ccc;
-    border-top: none;
-    position: absolute;
+:host {
+    display: block;
     width: 100%;
-    background: white;
-    z-index: 1;
-  }
-  
-  .options li {
-    padding: 10px;
+}
+
+.app-doc-dropdown {
+    width: 100%;
+}
+
+.app-doc-dropdown__group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 52px 44px;
+}
+
+.app-doc-dropdown__value,
+.app-doc-dropdown__action,
+.app-doc-dropdown__toggle {
+    min-height: 48px;
+    border: 1px solid #64748b;
+    background: rgba(255, 255, 255, 0.94);
+    color: #0f172a;
+}
+
+.app-doc-dropdown__value {
+    border-radius: 12px 0 0 12px;
+    text-align: left;
+    font-weight: 700;
+    padding: 0.7rem 0.95rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.app-doc-dropdown__action {
+    border-left: 0;
+    color: #0f766e;
+}
+
+.app-doc-dropdown__toggle {
+    border-left: 0;
+    border-radius: 0 12px 12px 0;
+    color: #0f766e;
+}
+
+.app-doc-dropdown__value:hover,
+.app-doc-dropdown__action:hover,
+.app-doc-dropdown__toggle:hover,
+.app-doc-dropdown__value:focus,
+.app-doc-dropdown__action:focus,
+.app-doc-dropdown__toggle:focus {
+    background: #ffffff;
+    box-shadow: none;
+}
+
+.app-doc-dropdown__menu {
+    width: 100%;
+    padding: 0.45rem;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.12);
+}
+
+.app-doc-dropdown__item {
+    border-radius: 10px;
+    padding: 0.7rem 0.85rem;
+    color: #0f172a;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-  }
+    white-space: normal;
+}
   
-  .options li:hover {
-    background: #f0f0f0;
-  }
-  
-  .options i {
-    margin-right: 10px;
-  }
-  
-  .arrow {
-    margin-left: auto;
-  }
-  
+
+.btn:focus-visible, .dropdown-item:focus-visible { outline: 2px solid #0f766e; outline-offset: -2px; }
+.dropdown-menu { max-height: min(400px, 60vh); overflow-y: auto; }
+.dropdown-item { white-space: normal; overflow-wrap: anywhere; min-height: 44px; }
+.dropdown-item:hover { background: #f0fdfa; color: #134e4a; }

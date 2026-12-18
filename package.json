@@ -5,6 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:wamp": "ng build --configuration=production,wamp",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "ng lint"
